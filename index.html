@@ -463,7 +463,7 @@ iframe.build-preview{width:100%;height:440px;border:1px solid var(--line);border
         </div>
         <div class="progress" id="vidProg"><i></i></div>
         <div id="vidResult" style="margin-top:14px"></div>
-        <div class="note"><b>בשקיפות:</b> במצב וידאו AI כל סצנה נוצרת כתמונת AI בשרת חיצוני חינמי (Pollinations, בלי מפתח ובלי הרשמה; תמונה אחת ב־45 שניות, עד 768 פיקסלים בצד הארוך, עם לוגו קטן שלהם ובלי הבטחת זמינות), והתנועה, המעברים וההקלטה נעשים כאן בדפדפן (Canvas + MediaRecorder) — קובץ וידאו אמיתי, גם באורך דקה. ההקלטה מתבצעת בזמן אמת, אז סרטון של 60 שניות לוקח דקה להקליט. מודל וידאו מלא שמייצר תנועה מטקסט דורש מפתח API בתשלום או הרשמה לשירות וידאו. במצב המקומי הסרטון מונפש כולו בדפדפן בלי שרת ובלי המתנה.</div>
+        <div class="note"><b>בשקיפות:</b> במצב וידאו AI כל סצנה נוצרת כתמונת AI בשרת חיצוני חינמי (Pollinations, בלי מפתח ובלי הרשמה; תמונה אחת ב־45 שניות, עד 768 פיקסלים בצד הארוך, עם לוגו קטן שלהם ובלי הבטחת זמינות — כשהשרת עמוס המערכת מנסה שוב אוטומטית עד 8 פעמים לכל סצנה, ואם סצנה בכל זאת נכשלת הסרטון ממשיך עם הסצנות שהצליחו), והתנועה, המעברים וההקלטה נעשים כאן בדפדפן (Canvas + MediaRecorder) — קובץ וידאו אמיתי, גם באורך דקה. ההקלטה מתבצעת בזמן אמת, אז סרטון של 60 שניות לוקח דקה להקליט. מודל וידאו מלא שמייצר תנועה מטקסט דורש מפתח API בתשלום או הרשמה לשירות וידאו. במצב המקומי הסרטון מונפש כולו בדפדפן בלי שרת ובלי המתנה.</div>
       </div>
       <div class="box">
         <div class="vidwrap"><canvas class="stage" id="vidCanvas" width="540" height="960"></canvas></div>
@@ -499,7 +499,7 @@ iframe.build-preview{width:100%;height:440px;border:1px solid var(--line);border
         </div>
         <div class="progress" id="imgProg"><i></i></div>
         <div class="ai-status" id="imgAiStatus" aria-live="polite"></div>
-        <div class="note" id="imgNote"><b>בשקיפות:</b> במצב AI התיאור שלך משודרג אוטומטית עם הוראות איכות וסגנון באנגלית ונשלח לשרת חיצוני חינמי (Pollinations, בלי מפתח ובלי הרשמה), ושם התמונה נוצרת. מגבלות המסלול החינמי: תמונה אחת בכל 45 שניות, עד 768 פיקסלים בצד הארוך, לוגו קטן של Pollinations על התמונה, ובלי הבטחת זמינות — לפעמים צריך לחכות ולנסות שוב. במצב המקומי התמונה מצוירת בקנבס בדפדפן ושום דבר לא נשלח החוצה.</div>
+        <div class="note" id="imgNote"><b>בשקיפות:</b> במצב AI התיאור שלך משודרג אוטומטית עם הוראות איכות וסגנון באנגלית ונשלח לשרת חיצוני חינמי (Pollinations, בלי מפתח ובלי הרשמה), ושם התמונה נוצרת. מגבלות המסלול החינמי: תמונה אחת בכל 45 שניות, עד 768 פיקסלים בצד הארוך, לוגו קטן של Pollinations על התמונה, ובלי הבטחת זמינות — כשהשרת עמוס (שגיאה 503) המערכת מנסה שוב אוטומטית עד 8 פעמים עם המתנה מדורגת, ואפשר לבטל בכל רגע. במצב המקומי התמונה מצוירת בקנבס בדפדפן ושום דבר לא נשלח החוצה.</div>
       </div>
       <div class="box">
         <img class="ai-result" id="imgAiResult" alt="תמונת AI שנוצרה בשרת החיצוני">
@@ -1517,52 +1517,132 @@ function aiStatus(el,kind,html){
   el.className="ai-status on"+(kind?" "+kind:"");
   el.innerHTML=html;
 }
-function aiProgressStart(progEl,statusEl,label){
-  var started=Date.now();
+/* Live status for one AI job: fetching / waiting-to-retry / cooldown, with a cancel button.
+   The message span is updated in place so the cancel button is never recreated mid-tap. */
+function aiProgressStart(progEl,statusEl,label,onCancel){
+  var started=Date.now(),mode="fetch",curLabel=label,waitLeft=0,nextAttempt=0,waitPrefix="",cancelled=false;
   progEl.style.display="block";
   var bar=progEl.firstElementChild;
-  function tick(){
+  statusEl.className="ai-status on";
+  statusEl.innerHTML='<span class="spin"></span><span data-ai-msg></span>'
+    +(onCancel?'<br><button class="btn ghost small" data-ai-cancel="1">בטל יצירה</button>':"");
+  var msg=statusEl.querySelector("[data-ai-msg]");
+  var btn=statusEl.querySelector("[data-ai-cancel]");
+  if(btn)btn.onclick=function(){cancelled=true;if(onCancel)onCancel()};
+  function render(){
     var sec=Math.floor((Date.now()-started)/1000);
-    bar.style.width=Math.min(92,6+sec*2.2)+"%";
-    aiStatus(statusEl,"",'<span class="spin"></span>'+esc(label)+" · עברו "+sec+" שניות. יצירת תמונה בשרת החינמי לוקחת בדרך כלל 10–60 שניות, אל תסגור את הדף.");
+    if(mode!=="wait")bar.style.width=Math.min(92,6+sec*2.2)+"%";
+    if(mode==="wait")msg.textContent=waitPrefix+"השרת עמוס, מנסה שוב בעוד "+waitLeft+" שניות… ניסיון "+nextAttempt+" מתוך "+AI_MAX_ATTEMPTS+". אפשר לבטל בכל רגע.";
+    else if(mode==="cooldown")msg.textContent=waitPrefix+"ממתין לתור בשרת החינמי (תמונה אחת ב־45 שניות) — מתחיל בעוד "+waitLeft+" שניות… אפשר לבטל בכל רגע.";
+    else msg.textContent=curLabel+" · עברו "+sec+" שניות. יצירת תמונה בשרת החינמי לוקחת בדרך כלל 10–60 שניות, ואם השרת עמוס ננסה שוב אוטומטית. אל תסגור את הדף.";
   }
-  tick();
-  var iv=setInterval(tick,1000);
-  return function(){clearInterval(iv);bar.style.width="100%";setTimeout(function(){progEl.style.display="none";bar.style.width="0"},450)};
+  render();
+  var iv=setInterval(render,1000);
+  return{
+    stop:function(){clearInterval(iv);bar.style.width="100%";setTimeout(function(){progEl.style.display="none";bar.style.width="0"},450)},
+    setLabel:function(l){curLabel=l;mode="fetch";render()},
+    showWait:function(left,attempt,prefix){mode="wait";waitLeft=left;nextAttempt=attempt;waitPrefix=prefix||"";render()},
+    showCooldown:function(left,prefix){mode="cooldown";waitLeft=left;waitPrefix=prefix||"";render()},
+    isCancelled:function(){return cancelled}
+  };
 }
-/* Fetches one AI image. Resolves {blob,url,width,height,seed}. Rejects {code,message,waitSec}. */
-function fetchAiImage(prompt,width,height){
+var AI_MAX_ATTEMPTS=8;
+var AI_RETRY_WAITS=[10,15,20,30,30,45,60]; /* seconds before attempts 2..8 */
+var aiActiveAbort=null; /* cancels the in-flight fetch/wait, set by fetchAiImage */
+function aiRetryAfterSec(res){
+  var ra=res.headers.get("Retry-After");
+  if(!ra)return 0;
+  var n=parseInt(ra,10);
+  if(!isNaN(n))return Math.max(0,n);
+  var t=Date.parse(ra);
+  return isNaN(t)?0:Math.max(0,Math.ceil((t-Date.now())/1000));
+}
+/* Fetches one AI image from Pollinations, retrying automatically when the free
+   server is overloaded (503/402/429/5xx, network errors, bad payloads):
+   up to 8 attempts with graduated waits, honouring Retry-After, with a Hebrew
+   countdown + cancel button in the job status. Also waits out the 45s
+   cooldown instead of failing. Resolves {blob,url,width,height,seed,attempts}.
+   Rejects {code,message} — code "cancelled" when the user stopped it.
+   opts: {job, context, isCancelled} */
+function fetchAiImage(prompt,width,height,opts){
+  opts=opts||{};
+  var job=opts.job||null,context=opts.context||"";
   return new Promise(function(resolve,reject){
     if(aiBusy){reject({code:"busy",message:"כבר נוצרת תמונה בשרת — חכה שהיא תסתיים."});return}
-    var wait=aiCooldownLeft();
-    if(wait>0){reject({code:"cooldown",waitSec:wait,message:"השרת החינמי מאפשר תמונה אחת בכל 45 שניות. נסה שוב בעוד "+wait+" שניות."});return}
-    aiBusy=true;aiLastRequestAt=Date.now();
-    var seed=Math.floor(Math.random()*1000000000);
-    var url="https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt)+"?width="+width+"&height="+height+"&seed="+seed;
-    var ctrl=("AbortController" in window)?new AbortController():null;
-    var timer=setTimeout(function(){if(ctrl)ctrl.abort()},150000);
-    fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(res){
-      clearTimeout(timer);
-      if(res.status===429){
-        var ra=parseInt(res.headers.get("Retry-After")||"",10);
-        var w=isNaN(ra)?aiCooldownLeft()||45:ra;
-        aiLastRequestAt=Date.now()-(AI_COOLDOWN_MS-w*1000);
-        throw{code:"rate",waitSec:w,message:"השרת החינמי הגביל את הקצב (תמונה אחת ב־45 שניות). נסה שוב בעוד "+w+" שניות."};
-      }
-      if(!res.ok)throw{code:"http",message:"השרת החיצוני החזיר שגיאה ("+res.status+"). נסה שוב בעוד דקה, או עבור לציור מקומי."};
-      return res.blob();
-    }).then(function(blob){
-      aiBusy=false;
-      if(!blob||blob.size<1000||(blob.type&&blob.type.indexOf("image/")!==0)){
-        reject({code:"bad",message:"השרת לא החזיר תמונה תקינה. נסה שוב בעוד רגע, או עבור לציור מקומי."});return;
-      }
-      resolve({blob:blob,url:URL.createObjectURL(blob),width:width,height:height,seed:seed});
-    }).catch(function(err){
-      clearTimeout(timer);aiBusy=false;
-      if(err&&err.code){reject(err);return}
-      if(err&&err.name==="AbortError"){reject({code:"timeout",message:"השרת לא ענה תוך 150 שניות (המסלול החינמי עמוס לפעמים). נסה שוב, או עבור לציור מקומי."});return}
-      reject({code:"network",message:"לא הצלחתי להגיע לשרת החיצוני. בדוק חיבור לאינטרנט ונסה שוב, או עבור לציור מקומי."});
-    });
+    aiBusy=true;
+    var cancelled=false,ctrl=null,waitReject=null;
+    function isCancelled(){return cancelled||(job&&job.isCancelled())||(opts.isCancelled&&opts.isCancelled())}
+    function cancelledErr(){return{code:"cancelled",message:"היצירה בוטלה."}}
+    aiActiveAbort=function(){
+      cancelled=true;
+      if(ctrl)try{ctrl.abort()}catch(e){}
+      if(waitReject)waitReject(cancelledErr());
+    };
+    function done(fn,val){aiBusy=false;aiActiveAbort=null;fn(val)}
+    function sleep(sec,onTick){
+      return new Promise(function(res,rej){
+        var end=Date.now()+sec*1000;
+        waitReject=rej;
+        (function tick(){
+          if(isCancelled()){waitReject=null;rej(cancelledErr());return}
+          var left=Math.ceil((end-Date.now())/1000);
+          if(left<=0){waitReject=null;res();return}
+          if(onTick)onTick(left);
+          setTimeout(tick,250);
+        })();
+      });
+    }
+    function attempt(n){
+      if(isCancelled()){done(reject,cancelledErr());return}
+      if(job)job.setLabel(context+"יוצר תמונה בשרת החיצוני (Pollinations, "+width+"×"+height+")"+(n>1?" · ניסיון "+n+" מתוך "+AI_MAX_ATTEMPTS:""));
+      aiLastRequestAt=Date.now();
+      var seed=Math.floor(Math.random()*1000000000);
+      var url="https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt)+"?width="+width+"&height="+height+"&seed="+seed;
+      ctrl=("AbortController" in window)?new AbortController():null;
+      var timedOut=false;
+      var timer=setTimeout(function(){timedOut=true;if(ctrl)ctrl.abort()},150000);
+      fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(res){
+        if(!res.ok){
+          throw{code:"http",status:res.status,retryAfter:aiRetryAfterSec(res),
+            retryable:[402,429,500,502,503,504].indexOf(res.status)>-1};
+        }
+        return res.blob();
+      }).then(function(blob){
+        clearTimeout(timer);
+        if(!blob||blob.size<1000||(blob.type&&blob.type.indexOf("image/")!==0)){
+          throw{code:"bad",retryable:true};
+        }
+        done(resolve,{blob:blob,url:URL.createObjectURL(blob),width:width,height:height,seed:seed,attempts:n});
+      }).catch(function(err){
+        clearTimeout(timer);
+        if(isCancelled()){done(reject,cancelledErr());return}
+        var retryable=false,what="";
+        if(err&&err.code==="http"){retryable=!!err.retryable;what="שגיאה "+err.status}
+        else if(err&&err.code==="bad"){retryable=true;what="תשובה לא תקינה מהשרת"}
+        else if(timedOut||(err&&err.name==="AbortError")){retryable=true;what="השרת לא ענה בזמן"}
+        else{retryable=true;what="שגיאת רשת"}
+        if(retryable&&n<AI_MAX_ATTEMPTS){
+          var waitSec=Math.min(180,Math.max(AI_RETRY_WAITS[n-1]||60,(err&&err.retryAfter)||0));
+          sleep(waitSec,function(left){if(job)job.showWait(left,n+1,context)})
+            .then(function(){attempt(n+1)})
+            .catch(function(e){done(reject,e&&e.code==="cancelled"?e:cancelledErr())});
+          return;
+        }
+        if(retryable){
+          done(reject,{code:(err&&err.code)||"network",status:err&&err.status,
+            message:"השרת החיצוני עדיין עמוס גם אחרי "+AI_MAX_ATTEMPTS+" ניסיונות ("+what+"). אפשר לנסות שוב עוד מעט, או לעבור למצב מקומי בלי שרת."});
+          return;
+        }
+        done(reject,{code:"http",status:err&&err.status,
+          message:"השרת החיצוני החזיר שגיאה ("+(err&&err.status)+"). נסה שוב בעוד דקה, או עבור למצב מקומי בלי שרת."});
+      });
+    }
+    var cooldown=aiCooldownLeft();
+    if(cooldown>0){
+      sleep(cooldown,function(left){if(job)job.showCooldown(left,context)})
+        .then(function(){attempt(1)})
+        .catch(function(e){done(reject,e&&e.code==="cancelled"?e:cancelledErr())});
+    }else attempt(1);
   });
 }
 function aiErrorHtml(err,localLabel){
@@ -1769,23 +1849,32 @@ function generateVidScenes(){
   vidSetBusy(true);
   var prog=$("vidAiProg");prog.style.display="block";
   var bar=prog.firstElementChild;
-  var imgs=[];
+  var imgs=[],failures=0,lastErr=null;
   var chain=Promise.resolve();
   var makeStep=function(idx){
     return function(){
       if(vidCancel)throw{code:"cancelled",message:"היצירה בוטלה."};
       bar.style.width=Math.round(idx/count*100)+"%";
       return waitForAiSlot($("vidAiStatus"),"סצנה "+(idx+1)+" מתוך "+count+" מוכנה להיווצר").then(function(){
-        var stop=aiProgressStart(prog,$("vidAiStatus"),"יוצר סצנה "+(idx+1)+" מתוך "+count+" בשרת החיצוני (Pollinations, "+aspect.aiW+"×"+aspect.aiH+")");
+        var job=aiProgressStart(prog,$("vidAiStatus"),"יוצר סצנה "+(idx+1)+" מתוך "+count+" בשרת החיצוני (Pollinations, "+aspect.aiW+"×"+aspect.aiH+")",
+          function(){vidCancel=true;if(aiActiveAbort)aiActiveAbort()});
         var prompt=buildAiPrompt(desc,vidQuality,"cinematic")+", "+SCENE_VARIATIONS[idx%SCENE_VARIATIONS.length];
-        return fetchAiImage(prompt,aspect.aiW,aspect.aiH).then(function(res){
+        return fetchAiImage(prompt,aspect.aiW,aspect.aiH,
+          {job:job,context:"סצנה "+(idx+1)+" מתוך "+count+" — ",isCancelled:function(){return vidCancel}}).then(function(res){
           return new Promise(function(resolve,reject){
             var img=new Image();
-            img.onload=function(){stop();imgs[idx]=img;vidScenesImgs=imgs.slice();drawVideoFrame(count>1?idx/count+0.02:0.35);resolve()};
-            img.onerror=function(){stop();reject({code:"load",message:"הסצנה הגיעה אבל לא נטענה לתצוגה. נסה שוב."})};
+            img.onload=function(){job.stop();imgs.push(img);vidScenesImgs=imgs.slice();drawVideoFrame(count>1?idx/count+0.02:0.35);resolve()};
+            img.onerror=function(){job.stop();reject({code:"load",message:"הסצנה הגיעה אבל לא נטענה לתצוגה."})};
             img.src=res.url;
           });
-        }).catch(function(err){stop();throw err});
+        }).catch(function(err){job.stop();throw err});
+      }).catch(function(err){
+        if(err&&err.code==="cancelled")throw err;
+        /* A scene that failed even after all retries does not cancel the
+           video: keep going with the remaining scenes and finish with
+           whatever succeeded. */
+        failures++;lastErr=err;
+        aiStatus($("vidAiStatus"),"","⚠️ סצנה "+(idx+1)+" לא נוצרה גם אחרי "+AI_MAX_ATTEMPTS+" ניסיונות — השרת עמוס. ממשיך עם שאר הסצנות…");
       });
     };
   };
@@ -1794,16 +1883,21 @@ function generateVidScenes(){
     bar.style.width="100%";
     setTimeout(function(){prog.style.display="none";bar.style.width="0"},500);
     vidSetBusy(false);
+    if(!imgs.length)throw lastErr||{code:"http",message:"השרת החיצוני לא החזיר אף סצנה."};
     vidScenesImgs=imgs;vidScenesKey=vidScenesKeyFor();
-    aiStatus($("vidAiStatus"),"ok","✓ "+count+" סצנות AI הגיעו מהשרת. לחץ ▶ לתצוגה עם מעברים חלקים, או ● להקלטת הסרטון המלא ("+$("vidDur").value+" שניות) והורדה.");
+    if(failures){
+      aiStatus($("vidAiStatus"),"","⚠️ נוצרו "+imgs.length+" מתוך "+count+" סצנות — השרת היה עמוס מדי לשאר, גם אחרי ניסיונות חוזרים. הסרטון יעבוד עם "+imgs.length+" הסצנות שהצליחו: לחץ ▶ לתצוגה או ● להקלטה ("+$("vidDur").value+" שניות), או נסה ״צור סצנות AI״ שוב מאוחר יותר.");
+    }else{
+      aiStatus($("vidAiStatus"),"ok","✓ "+count+" סצנות AI הגיעו מהשרת. לחץ ▶ לתצוגה עם מעברים חלקים, או ● להקלטת הסרטון המלא ("+$("vidDur").value+" שניות) והורדה.");
+    }
     drawVideoFrame(0.35);
-    addRecent("🎬","סרטון AI ("+count+" סצנות): "+desc.slice(0,36),"video");
+    addRecent("🎬","סרטון AI ("+imgs.length+" סצנות): "+desc.slice(0,36),"video");
     toast("הסצנות מוכנות 🎬 עכשיו אפשר להקליט את הסרטון");
     return imgs;
   }).catch(function(err){
     prog.style.display="none";bar.style.width="0";
     vidSetBusy(false);
-    if(imgs.filter(Boolean).length){vidScenesImgs=imgs.filter(Boolean);drawVideoFrame(0.35)}
+    if(imgs.length){vidScenesImgs=imgs.slice();drawVideoFrame(0.35)}
     if(err&&err.code!=="empty"&&err.code!=="cancelled"){
       aiStatus($("vidAiStatus"),"err",aiErrorHtml(err,"עבור לאנימציה מקומית בלי שרת"));
       aiStartCountdown($("vidAiStatus"),function(){
@@ -1812,7 +1906,9 @@ function generateVidScenes(){
         drawVideoFrame(0.35);toast("עברנו לאנימציה מקומית");
       });
     }else if(err&&err.code==="cancelled"){
-      aiStatus($("vidAiStatus"),"","היצירה נעצרה. הסצנות שכבר נוצרו נשמרו בתצוגה.");
+      aiStatus($("vidAiStatus"),"",imgs.length
+        ?"היצירה נעצרה. "+imgs.length+" סצנות שכבר נוצרו נשמרו בתצוגה ואפשר להקליט איתן."
+        :"היצירה נעצרה.");
     }
     throw err;
   });
@@ -1820,7 +1916,9 @@ function generateVidScenes(){
 $("vidAiGen").onclick=function(){generateVidScenes().catch(function(){})};
 function ensureVidReady(){
   if(vidMode!=="ai")return Promise.resolve();
-  if(vidScenesImgs.length>=Math.max(1,+$("vidScenes").value||1)&&vidScenesKey===vidScenesKeyFor())return Promise.resolve();
+  /* Scenes already created for these exact settings (even if only some of
+     them made it through a busy server) are enough to play/record. */
+  if(vidScenesImgs.length>0&&vidScenesKey===vidScenesKeyFor())return Promise.resolve();
   return generateVidScenes();
 }
 function playVideo(onDone){
@@ -1839,6 +1937,7 @@ function playVideo(onDone){
 }
 $("vidStop").onclick=function(){
   vidCancel=true;
+  if(aiActiveAbort)aiActiveAbort();
   cancelAnimationFrame(vidAnim);
   $("vidProg").style.display="none";
   if(vidRecording&&vidRecorder&&vidRecorder.state!=="inactive"){vidRecorder.stop()}
@@ -1999,14 +2098,15 @@ function generateAiImageStudio(){
   var desc=$("imgPrompt").value.trim();
   if(!desc){toast("כתוב קודם מה לצייר");return}
   var size=aiSizeFor($("imgSize").value);
-  var stop=aiProgressStart($("imgProg"),$("imgAiStatus"),"יוצר תמונת AI בשרת החיצוני (Pollinations, "+size.w+"×"+size.h+")");
+  var job=aiProgressStart($("imgProg"),$("imgAiStatus"),"יוצר תמונת AI בשרת החיצוני (Pollinations, "+size.w+"×"+size.h+")",
+    function(){if(aiActiveAbort)aiActiveAbort()});
   $("imgGen").disabled=true;$("imgVar").disabled=true;
-  fetchAiImage(buildAiPrompt(desc,imgStyle,imgQuality),size.w,size.h).then(function(res){
-    stop();$("imgGen").disabled=false;$("imgVar").disabled=false;
+  fetchAiImage(buildAiPrompt(desc,imgStyle,imgQuality),size.w,size.h,{job:job}).then(function(res){
+    job.stop();$("imgGen").disabled=false;$("imgVar").disabled=false;
     imgAiBlob=res.blob;imgAiUrl=res.url;imgDrawn=true;
     var im=$("imgAiResult");im.src=res.url;im.alt="תמונת AI: "+desc;im.classList.add("on");
     $("imgCanvas").style.display="none";
-    aiStatus($("imgAiStatus"),"ok","✓ התמונה נוצרה בשרת החיצוני ("+res.width+"×"+res.height+"). אפשר להוריד אותה למטה. לווריאציה חדשה חכה 45 שניות מהיצירה ולחץ ״וריאציה״.");
+    aiStatus($("imgAiStatus"),"ok","✓ התמונה נוצרה בשרת החיצוני ("+res.width+"×"+res.height+")"+(res.attempts>1?" אחרי "+res.attempts+" ניסיונות — השרת היה עמוס":"")+". אפשר להוריד אותה למטה. לווריאציה חדשה פשוט לחץ ״וריאציה״ — אם השרת צריך הפסקה, המערכת תחכה אוטומטית.");
     var thumb=document.createElement("img");
     thumb.src=res.url;thumb.alt=desc;thumb.title="תמונת AI — לחץ להצגה";
     thumb.onclick=function(){im.src=thumb.src;im.classList.add("on");$("imgCanvas").style.display="none";imgAiUrl=thumb.src};
@@ -2015,7 +2115,11 @@ function generateAiImageStudio(){
     addRecent("🖼️","תמונת AI: "+desc,"image");
     toast("תמונת ה-AI מוכנה ✦");
   }).catch(function(err){
-    stop();$("imgGen").disabled=false;$("imgVar").disabled=false;
+    job.stop();$("imgGen").disabled=false;$("imgVar").disabled=false;
+    if(err&&err.code==="cancelled"){
+      aiStatus($("imgAiStatus"),"","היצירה בוטלה. אפשר לנסות שוב כשתרצה, או לעבור לציור מקומי בקנבס.");
+      return;
+    }
     aiStatus($("imgAiStatus"),"err",aiErrorHtml(err,"עבור לציור מקומי בקנבס"));
     aiStartCountdown($("imgAiStatus"),function(){setImgMode("local");genImage();toast("עברנו לציור מקומי בקנבס")});
   });
