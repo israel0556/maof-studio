@@ -52,7 +52,7 @@ a{color:var(--gold2)}
 .card.wide .card-txt{flex:1;min-width:0}
 .card.wide .go{margin-top:0;padding-top:0;white-space:nowrap}
 @media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.grid{gap:12px}.card{padding:18px;min-height:172px;border-radius:20px}.card .ic{font-size:32px;width:58px;height:58px;border-radius:16px;margin-bottom:12px}.card h3{font-size:19px}.card p{font-size:13.5px;line-height:1.5}.card .go{font-size:14.5px;padding-top:12px}.card.wide{gap:14px}.card.wide .go{display:none}}
+@media(max-width:560px){.topbar{flex-wrap:wrap}.badge{white-space:normal;font-size:12px;padding:6px 10px}.grid{gap:12px}.card{padding:18px;min-height:172px;border-radius:20px}.card .ic{font-size:32px;width:58px;height:58px;border-radius:16px;margin-bottom:12px}.card h3{font-size:19px}.card p{font-size:13.5px;line-height:1.5}.card .go{font-size:14.5px;padding-top:12px}.card.wide{gap:14px}.card.wide .go{display:none}}
 h2.sec{font-family:"Frank Ruhl Libre",serif;font-size:30px;margin:44px 0 6px}
 .sub{color:var(--muted);margin:0 0 18px;line-height:1.6}
 .panel{display:none;animation:rise .45s ease both}
@@ -115,6 +115,16 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:36px}
 .av-thumb.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(212,175,55,.45)}
 label.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 footer{text-align:center;color:#7d6f4f;font-size:14px;margin-top:56px;line-height:1.8}
+.ai-status{display:none;margin-top:14px;border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:rgba(212,175,55,.06);line-height:1.65;font-size:14.5px}
+.ai-status.on{display:block}
+.ai-status.err{border-color:rgba(255,120,120,.55);background:rgba(255,90,90,.07)}
+.ai-status.ok{border-color:rgba(126,226,160,.5)}
+.ai-status .btn{margin-top:10px}
+img.ai-result{width:100%;border-radius:18px;border:1px solid var(--line);display:none;background:#0b0906}
+img.ai-result.on{display:block}
+.mode-tag{display:inline-block;border:1px solid rgba(126,226,160,.55);color:var(--ok);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800;vertical-align:middle;margin-inline-start:6px}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(212,175,55,.3);border-top-color:var(--gold2);border-radius:50%;animation:spin 0.8s linear infinite;vertical-align:-3px;margin-inline-end:7px}
+@keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -122,14 +132,14 @@ footer{text-align:center;color:#7d6f4f;font-size:14px;margin-top:56px;line-heigh
 <div class="wrap">
   <div class="topbar">
     <div class="logo"><div class="logo-mark">✦</div><div>מעוף AI סטודיו<small>MAOF AI STUDIO</small></div></div>
-    <div class="badge">שישה סטודיואים · עובד בדפדפן</div>
+    <div class="badge">שישה סטודיואים · AI חיצוני לתמונות וסרטונים</div>
   </div>
 
   <!-- HOME -->
   <section class="panel on" id="panel-home">
     <div class="hero">
       <h1>מה תרצה <span class="g">ליצור היום?</span></h1>
-      <p>בחר סטודיו והתחל ליצור — אתר, אווטאר, סרטון, תמונה, קריינות או בוט. הכול נוצר באמת כאן בדפדפן, וניתן להורדה.</p>
+      <p>בחר סטודיו והתחל ליצור — אתר, אווטאר, סרטון, תמונה, קריינות או בוט. תמונות וסרטונים נוצרים בשרת AI חיצוני חינמי, והשאר בדפדפן — הכול ניתן להורדה.</p>
     </div>
 
     <div class="grid" id="cards"></div>
@@ -255,9 +265,18 @@ footer{text-align:center;color:#7d6f4f;font-size:14px;margin-top:56px;line-heigh
   <!-- VIDEO -->
   <section class="panel" id="panel-video">
     <button class="back-btn" data-back>→ חזרה לבית</button>
-    <div class="studio-head"><div class="ic">🎬</div><div><h2>יוצר סרטונים</h2><p>סרטון אנימציה אמיתי עם כותרות נעות, חלקיקי זהב והקלטה לקובץ WebM להורדה ושיתוף.</p></div></div>
+    <div class="studio-head"><div class="ic">🎬</div><div><h2>יוצר סרטונים <span class="mode-tag">שרת AI חיצוני</span></h2><p>במצב וידאו AI נוצרת קודם תמונת AI אמיתית בשרת חיצוני לפי התיאור שלך, ואז היא מונפשת כאן עם תנועת מצלמה, כותרות וצבעים — ומוקלטת לקובץ WebM אמיתי להורדה.</p></div></div>
     <div class="cols">
       <div class="box">
+        <label class="f">מצב יצירה</label>
+        <div class="seg" id="vidMode"></div>
+        <div id="vidAiBox">
+          <label class="f" for="vidPrompt">תיאור התמונה לסרטון (נשלח לשרת ה-AI)</label>
+          <textarea class="inp" id="vidPrompt" rows="3" placeholder="לדוגמה: שקיעה זהובה מעל הרים וים, שמיים סגולים, אווירה קולנועית">שקיעה זהובה מעל הרים וים, שמיים סגולים וזהובים, אווירה קולנועית</textarea>
+          <button class="btn ghost" id="vidAiGen" style="width:100%;margin-top:10px">✦ צור תמונת AI לסרטון</button>
+          <div class="progress" id="vidAiProg"><i></i></div>
+          <div class="ai-status" id="vidAiStatus" aria-live="polite"></div>
+        </div>
         <label class="f" for="vidTemplate">תבנית</label>
         <select class="inp" id="vidTemplate">
           <option value="promo">מבצע / פרסומת</option>
@@ -281,7 +300,7 @@ footer{text-align:center;color:#7d6f4f;font-size:14px;margin-top:56px;line-heigh
         </div>
         <div class="progress" id="vidProg"><i></i></div>
         <div id="vidResult" style="margin-top:14px"></div>
-        <div class="note"><b>בשקיפות:</b> הסרטון מונפש ומוקלט מקומית בדפדפן (Canvas + MediaRecorder) — קובץ וידאו אמיתי. ליצירת וידאו AI פוטו־ריאליסטי מטקסט נדרש מודל וידאו חיצוני בשרת.</div>
+        <div class="note"><b>בשקיפות:</b> במצב וידאו AI התמונה נוצרת בשרת חיצוני חינמי (Pollinations, בלי מפתח ובלי הרשמה; עד תמונה אחת ב־45 שניות, עד 768×768, עם לוגו קטן שלהם ובלי הבטחת זמינות), והאנימציה וההקלטה נעשות כאן בדפדפן (Canvas + MediaRecorder) — קובץ וידאו אמיתי. מודל וידאו מלא שמייצר תנועה מטקסט דורש מפתח API בתשלום או הרשמה לשירות וידאו. במצב המקומי הסרטון מונפש כולו בדפדפן בלי שרת.</div>
       </div>
       <div class="box">
         <div class="vidwrap"><canvas class="stage" id="vidCanvas" width="540" height="960"></canvas></div>
@@ -293,25 +312,30 @@ footer{text-align:center;color:#7d6f4f;font-size:14px;margin-top:56px;line-heigh
   <!-- IMAGE -->
   <section class="panel" id="panel-image">
     <button class="back-btn" data-back>→ חזרה לבית</button>
-    <div class="studio-head"><div class="ic">🖼️</div><div><h2>יוצר תמונות</h2><p>אמנות גנרטיבית מהתיאור שלך — כל מילה משפיעה על הציור. וריאציות בלחיצה והורדת PNG.</p></div></div>
+    <div class="studio-head"><div class="ic">🖼️</div><div><h2>יוצר תמונות <span class="mode-tag">שרת AI חיצוני</span></h2><p>תמונת AI אמיתית משרת חיצוני חינמי לפי התיאור שלך — עם סגנונות, וריאציות והורדה. אפשר גם לעבור לציור מקומי בקנבס.</p></div></div>
     <div class="cols">
       <div class="box">
+        <label class="f">מצב יצירה</label>
+        <div class="seg" id="imgMode"></div>
         <label class="f" for="imgPrompt">מה לצייר?</label>
-        <textarea class="inp" id="imgPrompt" rows="3" placeholder="שקיעה מעל הרים וים, שמיים סגולים וזהובים"></textarea>
+        <textarea class="inp" id="imgPrompt" rows="3" placeholder="שקיעה מעל הרים וים, שמיים סגולים וזהובים">שקיעה מעל הרים וים, שמיים סגולים וזהובים</textarea>
         <label class="f">סגנון</label><div class="seg" id="imgStyle"></div>
         <label class="f" for="imgSize">גודל</label>
-        <select class="inp" id="imgSize"><option value="1024x1024">ריבוע 1024×1024</option><option value="1024x576">רחב 16:9</option><option value="768x1024">אנכי 3:4</option></select>
+        <select class="inp" id="imgSize"><option value="1024x1024">ריבוע (AI: עד 768×768)</option><option value="1024x576">רחב 16:9 (AI: 768×432)</option><option value="768x1024">אנכי 3:4 (AI: 576×768)</option></select>
         <div style="height:16px"></div>
         <div class="row">
-          <button class="btn" id="imgGen" style="flex:1">צייר תמונה ✦</button>
+          <button class="btn" id="imgGen" style="flex:1">צור תמונת AI ✦</button>
           <button class="btn ghost" id="imgVar">וריאציה</button>
         </div>
-        <div class="note"><b>בשקיפות:</b> התמונה מצוירת מקומית בקנבס ממנוע גנרטיבי שמגיב למילות התיאור (שקיעה, ים, הרים, חלל…). לתמונות AI פוטו־ריאליסטיות נדרש חיבור למודל תמונות חיצוני בשרת.</div>
+        <div class="progress" id="imgProg"><i></i></div>
+        <div class="ai-status" id="imgAiStatus" aria-live="polite"></div>
+        <div class="note" id="imgNote"><b>בשקיפות:</b> במצב AI התיאור נשלח לשרת חיצוני חינמי (Pollinations, בלי מפתח ובלי הרשמה) והתמונה נוצרת שם. מגבלות המסלול החינמי: תמונה אחת בכל 45 שניות, עד 768×768, לוגו קטן של Pollinations על התמונה, ובלי הבטחת זמינות — לפעמים צריך לחכות ולנסות שוב. במצב המקומי התמונה מצוירת בקנבס בדפדפן ושום דבר לא נשלח החוצה.</div>
       </div>
       <div class="box">
+        <img class="ai-result" id="imgAiResult" alt="תמונת AI שנוצרה בשרת החיצוני">
         <canvas class="stage" id="imgCanvas" width="1024" height="1024"></canvas>
         <div class="row" style="margin-top:14px">
-          <button class="btn" id="imgDownload" style="flex:1">הורד PNG</button>
+          <button class="btn" id="imgDownload" style="flex:1">הורד תמונה</button>
         </div>
         <div class="thumbs" id="imgThumbs"></div>
       </div>
@@ -440,8 +464,8 @@ var STUDIOS=[
  {id:"home",icon:"🏠",name:"בית"},
  {id:"site",icon:"🌐",name:"בונה אתרים",desc:"תאר בעברית וקבל אתר חי עם תצוגה מקדימה, עריכה בצ'אט, פרסום והורדת HTML."},
  {id:"avatar",icon:"🧑‍🎨",name:"יוצר אווטאר",desc:"העלה סלפי וקבל אווטאר של בן אדם אמיתי — רקע יוקרתי, שיפור תאורה ומסגרת זהב, להורדה כ-PNG."},
- {id:"video",icon:"🎬",name:"יוצר סרטונים",desc:"סרטון אנימציה אנכי עם כותרות נעות, מוקלט לקובץ וידאו אמיתי להורדה."},
- {id:"image",icon:"🖼️",name:"יוצר תמונות",desc:"אמנות גנרטיבית מהמילים שלך, עם סגנונות, וריאציות והורדת PNG."},
+ {id:"video",icon:"🎬",name:"יוצר סרטונים",desc:"וידאו AI: תמונה אמיתית משרת חיצוני, מונפשת עם תנועת מצלמה ומוקלטת לקובץ וידאו להורדה."},
+ {id:"image",icon:"🖼️",name:"יוצר תמונות",desc:"תמונת AI אמיתית משרת חיצוני חינמי מהתיאור שלך, עם סגנונות, וריאציות והורדה."},
  {id:"voice",icon:"🎙️",name:"קריינות AI",desc:"הקראה אמיתית של כל טקסט בקולות המכשיר, עם שליטה במהירות ובגובה."},
  {id:"bot",icon:"🤖",name:"בונה בוטים",desc:"בוט עם אישיות וכללים משלך, צ'אט בדיקה חי וייצוא כקובץ עצמאי."},
  {id:"creations",icon:"🎨",name:"היצירות שלי",desc:"כל מה שיצרת עד עכשיו, שמור במכשיר הזה — פתח כל יצירה בסטודיו שלה."}
@@ -454,7 +478,7 @@ function show(id){
   document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id==="panel-"+id)});
   window.scrollTo({top:0,behavior:"smooth"});
   if(id==="video")drawVideoFrame(0.35);
-  if(id==="image"&&!imgDrawn)genImage();
+  if(id==="image"&&!imgDrawn)drawImgPlaceholder();
 }
 document.querySelectorAll("[data-card]").forEach(function(b){b.onclick=function(){show(b.dataset.card)}});
 document.querySelectorAll("[data-back]").forEach(function(b){b.onclick=function(){show("home")}});
@@ -931,9 +955,106 @@ $("avDownload").onclick=function(){
 avLoadImage(AV_EXAMPLES[0].src,true);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){drawAvatar()});
 
+/* ================= EXTERNAL AI IMAGE SERVER (Pollinations, free, no key) ================= */
+var AI_COOLDOWN_MS=45000, aiLastRequestAt=0, aiBusy=false;
+function aiCooldownLeft(){return Math.max(0,Math.ceil((aiLastRequestAt+AI_COOLDOWN_MS-Date.now())/1000))}
+var AI_HE_WORDS=[["שקיעה","sunset"],["זריחה","sunrise"],["הרים","mountains"],["הר ","mountain "],["ים","sea ocean"],["חוף","beach"],["יער","forest"],["טבע","nature"],["חלל","outer space"],["כוכבים","stars"],["גלקסיה","galaxy"],["ירח","moon"],["שמש","sun"],["שמיים","sky"],["עננים","clouds"],["עיר","city"],["רחוב","street"],["בית","house"],["גינה","garden"],["פרחים","flowers"],["פרח","flower"],["כלב","dog"],["חתול","cat"],["סוס","horse"],["ציפור","bird"],["איש","man"],["אישה","woman"],["ילד","child"],["זהב","golden"],["זהוב","golden"],["סגול","purple"],["כחול","blue"],["ירוק","green"],["אדום","red"],["ורוד","pink"],["אש","fire"],["שלג","snow"],["גשם","rain"],["מדבר","desert"],["נהר","river"],["אגם","lake"],["מפל","waterfall"],["טירה","castle"],["ספינה","ship"],["מכונית","car"],["מטוס","airplane"],["אוכל","food"],["קפה","coffee"],["לילה","night"],["בוקר","morning"],["קסום","magical"],["עתידני","futuristic"],["ריאליסטי","photorealistic"]];
+var AI_STYLE_SUFFIX={
+ landscape:"photorealistic landscape, detailed, cinematic lighting, high quality",
+ waves:"ocean waves, photorealistic, dramatic light, detailed water",
+ geometric:"geometric abstract art, bold shapes, modern design poster",
+ space:"deep space scene, nebula, stars, cinematic sci-fi, detailed",
+ blobs:"abstract digital art, flowing shapes, rich colors, detailed",
+ video:"cinematic vertical composition, dramatic golden light, photorealistic, detailed, high quality"
+};
+function buildAiPrompt(hebrew,styleKey){
+  var extra=[];
+  AI_HE_WORDS.forEach(function(pair){if(hebrew.indexOf(pair[0])>-1&&extra.indexOf(pair[1])<0)extra.push(pair[1])});
+  var parts=[hebrew];
+  if(extra.length)parts.push(extra.join(", "));
+  if(AI_STYLE_SUFFIX[styleKey])parts.push(AI_STYLE_SUFFIX[styleKey]);
+  return parts.join(", ");
+}
+function aiStatus(el,kind,html){
+  el.className="ai-status on"+(kind?" "+kind:"");
+  el.innerHTML=html;
+}
+function aiProgressStart(progEl,statusEl,label){
+  var started=Date.now();
+  progEl.style.display="block";
+  var bar=progEl.firstElementChild;
+  function tick(){
+    var sec=Math.floor((Date.now()-started)/1000);
+    bar.style.width=Math.min(92,6+sec*2.2)+"%";
+    aiStatus(statusEl,"",'<span class="spin"></span>'+esc(label)+" · עברו "+sec+" שניות. יצירת תמונה בשרת החינמי לוקחת בדרך כלל 10–60 שניות, אל תסגור את הדף.");
+  }
+  tick();
+  var iv=setInterval(tick,1000);
+  return function(){clearInterval(iv);bar.style.width="100%";setTimeout(function(){progEl.style.display="none";bar.style.width="0"},450)};
+}
+/* Fetches one AI image. Resolves {blob,url,width,height,seed}. Rejects {code,message,waitSec}. */
+function fetchAiImage(prompt,width,height){
+  return new Promise(function(resolve,reject){
+    if(aiBusy){reject({code:"busy",message:"כבר נוצרת תמונה בשרת — חכה שהיא תסתיים."});return}
+    var wait=aiCooldownLeft();
+    if(wait>0){reject({code:"cooldown",waitSec:wait,message:"השרת החינמי מאפשר תמונה אחת בכל 45 שניות. נסה שוב בעוד "+wait+" שניות."});return}
+    aiBusy=true;aiLastRequestAt=Date.now();
+    var seed=Math.floor(Math.random()*1000000000);
+    var url="https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt)+"?width="+width+"&height="+height+"&seed="+seed;
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var timer=setTimeout(function(){if(ctrl)ctrl.abort()},150000);
+    fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(res){
+      clearTimeout(timer);
+      if(res.status===429){
+        var ra=parseInt(res.headers.get("Retry-After")||"",10);
+        var w=isNaN(ra)?aiCooldownLeft()||45:ra;
+        aiLastRequestAt=Date.now()-(AI_COOLDOWN_MS-w*1000);
+        throw{code:"rate",waitSec:w,message:"השרת החינמי הגביל את הקצב (תמונה אחת ב־45 שניות). נסה שוב בעוד "+w+" שניות."};
+      }
+      if(!res.ok)throw{code:"http",message:"השרת החיצוני החזיר שגיאה ("+res.status+"). נסה שוב בעוד דקה, או עבור לציור מקומי."};
+      return res.blob();
+    }).then(function(blob){
+      aiBusy=false;
+      if(!blob||blob.size<1000||(blob.type&&blob.type.indexOf("image/")!==0)){
+        reject({code:"bad",message:"השרת לא החזיר תמונה תקינה. נסה שוב בעוד רגע, או עבור לציור מקומי."});return;
+      }
+      resolve({blob:blob,url:URL.createObjectURL(blob),width:width,height:height,seed:seed});
+    }).catch(function(err){
+      clearTimeout(timer);aiBusy=false;
+      if(err&&err.code){reject(err);return}
+      if(err&&err.name==="AbortError"){reject({code:"timeout",message:"השרת לא ענה תוך 150 שניות (המסלול החינמי עמוס לפעמים). נסה שוב, או עבור לציור מקומי."});return}
+      reject({code:"network",message:"לא הצלחתי להגיע לשרת החיצוני. בדוק חיבור לאינטרנט ונסה שוב, או עבור לציור מקומי."});
+    });
+  });
+}
+function aiErrorHtml(err,localLabel){
+  var wait=err&&err.waitSec?err.waitSec:0;
+  return "⚠️ "+esc(err&&err.message?err.message:"משהו השתבש בשרת החיצוני.")
+    +(wait?'<br><span data-ai-countdown="'+wait+'">אפשר לנסות שוב בעוד '+wait+" שניות.</span>":"")
+    +'<br><button class="btn ghost small" data-ai-local="1">'+esc(localLabel)+"</button>";
+}
+function aiStartCountdown(statusEl,onLocal){
+  var span=statusEl.querySelector("[data-ai-countdown]");
+  var btn=statusEl.querySelector("[data-ai-local]");
+  if(btn)btn.onclick=onLocal;
+  if(!span)return;
+  var left=parseInt(span.dataset.aiCountdown,10);
+  var iv=setInterval(function(){
+    left--;
+    if(left<=0){clearInterval(iv);span.textContent="אפשר לנסות שוב עכשיו ✓";return}
+    if(!document.body.contains(span)){clearInterval(iv);return}
+    span.textContent="אפשר לנסות שוב בעוד "+left+" שניות.";
+  },1000);
+}
+
 /* ================= VIDEO ================= */
 var VID_THEMES={gold:["#0d0b07","#c9a227","#f5d67b"],blue:["#071426","#2563eb","#93c5fd"],purple:["#160a2e","#7c3aed","#d8b4fe"],red:["#260707","#dc2626","#fca5a5"],teal:["#04211d","#0d9488","#5eead4"]};
-var vidTheme="gold",vidAnim=null;
+var vidTheme="gold",vidAnim=null,vidMode="ai",vidAiImg=null,vidAiBlob=null,vidAiPromptUsed="";
+seg($("vidMode"),[["ai","🎬 וידאו AI — תמונה משרת חיצוני"],["local","אנימציה מקומית"]],vidMode,function(v){
+  vidMode=v;
+  $("vidAiBox").style.display=v==="ai"?"block":"none";
+  drawVideoFrame(0.35);
+});
 $("vidColors").innerHTML=Object.keys(VID_THEMES).map(function(k){
   return '<button class="sw'+(k==="gold"?" on":"")+'" data-vt="'+k+'" style="background:linear-gradient(135deg,'+VID_THEMES[k][2]+","+VID_THEMES[k][1]+')"></button>';
 }).join("");
@@ -955,9 +1076,29 @@ function wrapText(ctx,text,x,y,maxW,lh){
 function drawVideoFrame(t){
   var cv=$("vidCanvas"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
   var th=VID_THEMES[vidTheme];
-  var g=ctx.createRadialGradient(W/2,H*0.32,60,W/2,H*0.5,H*0.75);
-  g.addColorStop(0,th[1]+"55");g.addColorStop(0.55,th[0]);g.addColorStop(1,"#000");
-  ctx.fillStyle=th[0];ctx.fillRect(0,0,W,H);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  var hasAi=vidMode==="ai"&&vidAiImg&&vidAiImg.complete&&vidAiImg.naturalWidth>0;
+  if(hasAi){
+    /* Ken Burns: slow zoom-in with a gentle sideways camera drift over the AI image */
+    var iw=vidAiImg.naturalWidth,ih=vidAiImg.naturalHeight;
+    var zoom=1.08+0.22*t;
+    var base=Math.max(W/iw,H/ih)*zoom;
+    var dw=iw*base,dh=ih*base;
+    var dx=(W-dw)/2+(t-0.5)*Math.min(46,Math.max(0,(dw-W)/2));
+    var dy=(H-dh)/2-(t-0.5)*Math.min(60,Math.max(0,(dh-H)/2));
+    ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+    ctx.drawImage(vidAiImg,dx,dy,dw,dh);
+    var shade=ctx.createLinearGradient(0,0,0,H);
+    shade.addColorStop(0,"rgba(0,0,0,.34)");shade.addColorStop(0.42,"rgba(0,0,0,.05)");
+    shade.addColorStop(0.72,"rgba(0,0,0,.42)");shade.addColorStop(1,"rgba(0,0,0,.78)");
+    ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+    var tint=ctx.createRadialGradient(W/2,H*0.3,60,W/2,H*0.5,H*0.75);
+    tint.addColorStop(0,th[1]+"33");tint.addColorStop(1,"rgba(0,0,0,0)");
+    ctx.fillStyle=tint;ctx.fillRect(0,0,W,H);
+  }else{
+    var g=ctx.createRadialGradient(W/2,H*0.32,60,W/2,H*0.5,H*0.75);
+    g.addColorStop(0,th[1]+"55");g.addColorStop(0.55,th[0]);g.addColorStop(1,"#000");
+    ctx.fillStyle=th[0];ctx.fillRect(0,0,W,H);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  }
   var R=rng(42);
   for(var i=0;i<70;i++){
     var px=R()*W,py=(R()*H+t*120*(0.4+R()))%H,pr=1+R()*2.6;
@@ -965,16 +1106,24 @@ function drawVideoFrame(t){
     ctx.fillStyle=th[2];ctx.beginPath();ctx.arc(px,py,pr,0,7);ctx.fill();
   }
   ctx.globalAlpha=1;
-  var tpl=$("vidTemplate").value;
-  var icon={promo:"🔥",quote:"✦",launch:"🚀",event:"🎉"}[tpl];
   ctx.textAlign="center";
-  var pop=Math.min(1,t*3),ease=1-Math.pow(1-pop,3);
-  ctx.save();ctx.translate(W/2,H*0.3);ctx.scale(0.5+0.5*ease,0.5+0.5*ease);
-  ctx.font="110px serif";ctx.fillText(icon,0,40);ctx.restore();
-  ctx.strokeStyle=th[1];ctx.lineWidth=3;
-  ctx.beginPath();ctx.arc(W/2,H*0.3,96+Math.sin(t*4)*5,0,7);ctx.stroke();
+  if(vidMode==="ai"&&!hasAi){
+    ctx.fillStyle="rgba(247,234,208,.92)";ctx.font="800 34px Heebo, sans-serif";
+    wrapText(ctx,"תמונת ה-AI מהשרת תופיע כאן",W/2,H*0.26,W-90,46);
+    ctx.fillStyle=th[2];ctx.font="700 26px Heebo, sans-serif";
+    wrapText(ctx,"כתוב תיאור ולחץ ״צור תמונת AI״, או פשוט לחץ הקלט",W/2,H*0.26+96,W-100,36);
+  }else if(vidMode==="local"){
+    var tpl=$("vidTemplate").value;
+    var icon={promo:"🔥",quote:"✦",launch:"🚀",event:"🎉"}[tpl];
+    var pop=Math.min(1,t*3),ease=1-Math.pow(1-pop,3);
+    ctx.save();ctx.translate(W/2,H*0.3);ctx.scale(0.5+0.5*ease,0.5+0.5*ease);
+    ctx.font="110px serif";ctx.fillText(icon,0,40);ctx.restore();
+    ctx.strokeStyle=th[1];ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(W/2,H*0.3,96+Math.sin(t*4)*5,0,7);ctx.stroke();
+  }
   var slide=Math.min(1,Math.max(0,(t-0.12)*3));slide=1-Math.pow(1-slide,3);
   ctx.save();ctx.globalAlpha=slide;ctx.translate(0,(1-slide)*46);
+  ctx.shadowColor="rgba(0,0,0,.75)";ctx.shadowBlur=hasAi?16:0;
   ctx.fillStyle="#fff";ctx.font="900 54px Heebo, sans-serif";
   var endY=wrapText(ctx,$("vidTitle").value||"הכותרת שלך",W/2,H*0.52,W-90,66);
   ctx.fillStyle=th[2];ctx.font="700 32px Heebo, sans-serif";
@@ -983,12 +1132,57 @@ function drawVideoFrame(t){
   var bar=Math.min(1,Math.max(0,(t-0.3)*2.4));
   ctx.fillStyle=th[1];ctx.beginPath();
   var bw=210*bar;ctx.roundRect(W/2-bw/2,H*0.78,bw,8,4);ctx.fill();
-  ctx.fillStyle="rgba(255,255,255,.85)";ctx.font="800 28px Heebo, sans-serif";
+  ctx.save();ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=hasAi?12:0;
+  ctx.fillStyle="rgba(255,255,255,.92)";ctx.font="800 28px Heebo, sans-serif";
   ctx.fillText($("vidBrand").value||"",W/2,H*0.9);
+  ctx.restore();
 }
 ["vidTitle","vidSub","vidBrand","vidTemplate"].forEach(function(id){
   $(id).addEventListener("input",function(){drawVideoFrame(0.35)});
 });
+function vidSetBusy(busy){
+  $("vidAiGen").disabled=busy;$("vidPlay").disabled=busy;$("vidRecord").disabled=busy;
+}
+function generateVidAiImage(){
+  var desc=$("vidPrompt").value.trim();
+  if(!desc){toast("כתוב קודם תיאור לתמונת הסרטון");return Promise.reject({code:"empty"})}
+  var stop=aiProgressStart($("vidAiProg"),$("vidAiStatus"),"יוצר תמונת AI בשרת החיצוני (Pollinations)");
+  vidSetBusy(true);
+  return fetchAiImage(buildAiPrompt(desc,"video"),576,768).then(function(res){
+    return new Promise(function(resolve,reject){
+      var img=new Image();
+      img.onload=function(){
+        vidAiImg=img;vidAiBlob=res.blob;vidAiPromptUsed=desc;
+        stop();vidSetBusy(false);
+        aiStatus($("vidAiStatus"),"ok","✓ תמונת ה-AI הגיעה מהשרת ("+res.width+"×"+res.height+"). עכשיו לחץ ▶ לתצוגה עם תנועת מצלמה, או ● להקלטה והורדה. לתמונה אחרת שנה את התיאור וצור שוב — אחרי 45 שניות מהיצירה הקודמת.");
+        drawVideoFrame(0.35);
+        addRecent("🎬","תמונת AI לסרטון: "+desc.slice(0,40),"video");
+        toast("תמונת ה-AI לסרטון מוכנה 🎬");
+        resolve(res);
+      };
+      img.onerror=function(){stop();vidSetBusy(false);aiStatus($("vidAiStatus"),"err","⚠️ התמונה הגיעה אבל לא נטענה לתצוגה. נסה שוב.");reject({code:"load"})};
+      img.src=res.url;
+    });
+  }).catch(function(err){
+    stop();vidSetBusy(false);
+    if(err&&err.code!=="empty"){
+      aiStatus($("vidAiStatus"),"err",aiErrorHtml(err,"עבור לאנימציה מקומית בלי שרת"));
+      aiStartCountdown($("vidAiStatus"),function(){
+        vidMode="local";$("vidAiBox").style.display="none";
+        $("vidMode").querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.v==="local")});
+        drawVideoFrame(0.35);toast("עברנו לאנימציה מקומית");
+      });
+    }
+    throw err;
+  });
+}
+$("vidAiGen").onclick=function(){generateVidAiImage().catch(function(){})};
+function ensureVidReady(){
+  if(vidMode!=="ai")return Promise.resolve();
+  var desc=$("vidPrompt").value.trim();
+  if(vidAiImg&&desc===vidAiPromptUsed)return Promise.resolve();
+  return generateVidAiImage();
+}
 function playVideo(onDone){
   cancelAnimationFrame(vidAnim);
   var dur=+$("vidDur").value*1000,start=performance.now();
@@ -1002,33 +1196,54 @@ function playVideo(onDone){
   }
   vidAnim=requestAnimationFrame(frame);
 }
-$("vidPlay").onclick=function(){playVideo()};
+$("vidPlay").onclick=function(){ensureVidReady().then(function(){playVideo()}).catch(function(){})};
 $("vidRecord").onclick=function(){
   var cv=$("vidCanvas");
   if(!cv.captureStream||typeof MediaRecorder==="undefined"){toast("הדפדפן הזה לא תומך בהקלטת וידאו");return}
-  var stream=cv.captureStream(30),chunks=[];
-  var mime=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].find(function(m){return MediaRecorder.isTypeSupported(m)})||"";
-  var rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:{});
-  rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
-  rec.onstop=function(){
-    var blob=new Blob(chunks,{type:"video/webm"});
-    var url=URL.createObjectURL(blob);
-    $("vidResult").innerHTML='<video src="'+url+'" controls playsinline style="width:100%;border-radius:14px;border:1px solid var(--line)"></video>'
-      +'<a class="btn" style="display:block;text-align:center;margin-top:10px;text-decoration:none" href="'+url+'" download="maof-video.webm">⬇ הורד את הסרטון (WebM)</a>';
-    addRecent("🎬","סרטון: "+($("vidTitle").value||""),"video");
-    toast("הסרטון מוכן! 🎬");
-    $("vidRecord").disabled=false;$("vidPlay").disabled=false;
-  };
-  $("vidRecord").disabled=true;$("vidPlay").disabled=true;
-  toast("מקליט… אל תסגור את הדף");
-  rec.start(200);
-  playVideo(function(){setTimeout(function(){rec.stop()},250)});
+  ensureVidReady().then(function(){
+    var stream=cv.captureStream(30),chunks=[];
+    var mime=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].find(function(m){return MediaRecorder.isTypeSupported(m)})||"";
+    var rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:{});
+    rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
+    rec.onstop=function(){
+      var blob=new Blob(chunks,{type:"video/webm"});
+      var url=URL.createObjectURL(blob);
+      $("vidResult").innerHTML='<video src="'+url+'" controls playsinline style="width:100%;border-radius:14px;border:1px solid var(--line)"></video>'
+        +'<a class="btn" style="display:block;text-align:center;margin-top:10px;text-decoration:none" href="'+url+'" download="maof-video.webm">⬇ הורד את הסרטון (WebM)</a>';
+      addRecent("🎬","סרטון: "+($("vidTitle").value||""),"video");
+      toast("הסרטון מוכן! 🎬");
+      $("vidRecord").disabled=false;$("vidPlay").disabled=false;
+    };
+    $("vidRecord").disabled=true;$("vidPlay").disabled=true;
+    toast("מקליט… אל תסגור את הדף");
+    rec.start(200);
+    playVideo(function(){setTimeout(function(){rec.stop()},250)});
+  }).catch(function(){});
 };
 drawVideoFrame(0.35);
 
 /* ================= IMAGE ================= */
-var imgStyle="landscape",imgSeed=1,imgDrawn=false;
-seg($("imgStyle"),[["landscape","נוף"],["waves","גלים"],["geometric","גיאומטרי"],["space","חלל"],["blobs","מופשט"]],imgStyle,function(v){imgStyle=v;genImage()});
+var imgStyle="landscape",imgSeed=1,imgDrawn=false,imgMode="ai",imgAiBlob=null,imgAiUrl=null;
+function drawImgPlaceholder(){
+  var cv=$("imgCanvas"),ctx=cv.getContext("2d");
+  cv.width=768;cv.height=768;
+  var g=ctx.createRadialGradient(384,300,60,384,420,640);
+  g.addColorStop(0,"#4d3a12");g.addColorStop(0.5,"#211806");g.addColorStop(1,"#070503");
+  ctx.fillStyle=g;ctx.fillRect(0,0,768,768);
+  ctx.fillStyle="#f5d67b";ctx.textAlign="center";ctx.font="90px serif";ctx.fillText("✦",384,320);
+  ctx.fillStyle="#f7ead0";ctx.font="900 40px Heebo, sans-serif";
+  ctx.fillText("תמונת ה-AI שלך תופיע כאן",384,410);
+  ctx.fillStyle="#b8a888";ctx.font="700 27px Heebo, sans-serif";
+  ctx.fillText("כתוב תיאור ולחץ ״צור תמונת AI״",384,462);
+}
+function setImgMode(v){
+  imgMode=v;
+  $("imgMode").querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});
+  $("imgGen").textContent=v==="ai"?"צור תמונת AI ✦":"צייר מקומית בקנבס ✦";
+  if(v==="local"&&!imgDrawn){genImage()}
+}
+seg($("imgMode"),[["ai","✦ AI אמיתי (שרת חיצוני)"],["local","ציור מקומי בקנבס"]],imgMode,function(v){setImgMode(v)});
+seg($("imgStyle"),[["landscape","נוף"],["waves","גלים"],["geometric","גיאומטרי"],["space","חלל"],["blobs","מופשט"]],imgStyle,function(v){imgStyle=v;if(imgMode==="local")genImage()});
 function paletteFor(p,R){
   if(/שקיעה|זהב|חם/.test(p))return["#2b1055","#7597de","#ff7e5f","#feb47b","#f5d67b"];
   if(/ים|כחול|מים|אוקיינוס/.test(p))return["#02111f","#0a3d62","#1e90c9","#6fd3e7","#e8fbff"];
@@ -1040,6 +1255,7 @@ function paletteFor(p,R){
   return all[Math.floor(R()*all.length)];
 }
 function genImage(){
+  $("imgAiResult").classList.remove("on");$("imgCanvas").style.display="block";
   var prompt=$("imgPrompt").value.trim()||"נוף זהוב";
   var size=$("imgSize").value.split("x"),W=+size[0],H=+size[1];
   var cv=$("imgCanvas");cv.width=W;cv.height=H;
@@ -1116,9 +1332,49 @@ function genImage(){
   var box=$("imgThumbs");box.insertBefore(thumb,box.firstChild);
   while(box.children.length>8)box.removeChild(box.lastChild);
 }
-$("imgGen").onclick=function(){imgSeed=1;genImage();addRecent("🖼️","תמונה: "+($("imgPrompt").value.trim()||"ללא כותרת"),"image");toast("התמונה צוירה ✦")};
-$("imgVar").onclick=function(){imgSeed++;genImage();toast("וריאציה חדשה 🎨")};
+function aiSizeFor(selectVal){
+  var parts=selectVal.split("x"),w=+parts[0],h=+parts[1];
+  var scale=Math.min(1,768/Math.max(w,h));
+  return{w:Math.round(w*scale/8)*8,h:Math.round(h*scale/8)*8};
+}
+function generateAiImageStudio(){
+  var desc=$("imgPrompt").value.trim();
+  if(!desc){toast("כתוב קודם מה לצייר");return}
+  var size=aiSizeFor($("imgSize").value);
+  var stop=aiProgressStart($("imgProg"),$("imgAiStatus"),"יוצר תמונת AI בשרת החיצוני (Pollinations, "+size.w+"×"+size.h+")");
+  $("imgGen").disabled=true;$("imgVar").disabled=true;
+  fetchAiImage(buildAiPrompt(desc,imgStyle),size.w,size.h).then(function(res){
+    stop();$("imgGen").disabled=false;$("imgVar").disabled=false;
+    imgAiBlob=res.blob;imgAiUrl=res.url;imgDrawn=true;
+    var im=$("imgAiResult");im.src=res.url;im.alt="תמונת AI: "+desc;im.classList.add("on");
+    $("imgCanvas").style.display="none";
+    aiStatus($("imgAiStatus"),"ok","✓ התמונה נוצרה בשרת החיצוני ("+res.width+"×"+res.height+"). אפשר להוריד אותה למטה. לווריאציה חדשה חכה 45 שניות מהיצירה ולחץ ״וריאציה״.");
+    var thumb=document.createElement("img");
+    thumb.src=res.url;thumb.alt=desc;thumb.title="תמונת AI — לחץ להצגה";
+    thumb.onclick=function(){im.src=thumb.src;im.classList.add("on");$("imgCanvas").style.display="none";imgAiUrl=thumb.src};
+    var box=$("imgThumbs");box.insertBefore(thumb,box.firstChild);
+    while(box.children.length>8)box.removeChild(box.lastChild);
+    addRecent("🖼️","תמונת AI: "+desc,"image");
+    toast("תמונת ה-AI מוכנה ✦");
+  }).catch(function(err){
+    stop();$("imgGen").disabled=false;$("imgVar").disabled=false;
+    aiStatus($("imgAiStatus"),"err",aiErrorHtml(err,"עבור לציור מקומי בקנבס"));
+    aiStartCountdown($("imgAiStatus"),function(){setImgMode("local");genImage();toast("עברנו לציור מקומי בקנבס")});
+  });
+}
+$("imgGen").onclick=function(){
+  if(imgMode==="ai"){generateAiImageStudio();return}
+  imgSeed=1;genImage();addRecent("🖼️","תמונה מקומית: "+($("imgPrompt").value.trim()||"ללא כותרת"),"image");toast("התמונה צוירה מקומית ✦");
+};
+$("imgVar").onclick=function(){
+  if(imgMode==="ai"){generateAiImageStudio();return}
+  imgSeed++;genImage();toast("וריאציה חדשה 🎨");
+};
 $("imgDownload").onclick=function(){
+  if($("imgAiResult").classList.contains("on")&&imgAiUrl){
+    var a=document.createElement("a");a.href=imgAiUrl;a.download="maof-ai-image.jpg";
+    document.body.appendChild(a);a.click();a.remove();toast("תמונת ה-AI ירדה ✓");return;
+  }
   $("imgCanvas").toBlob(function(b){download("maof-image.png",b);toast("התמונה ירדה כ-PNG ✓")},"image/png");
 };
 
