@@ -538,7 +538,7 @@ iframe.b44-iframe{height:100%;min-height:0}
             <div class="b44-proglabel" id="buildPct"></div>
           </div>
           <div class="b44-frame">
-            <iframe class="b44-iframe" id="sitePreview" title="תצוגה מקדימה" sandbox="allow-scripts"></iframe>
+            <iframe class="b44-iframe" id="sitePreview" title="תצוגה מקדימה" sandbox="allow-scripts allow-forms allow-modals" srcdoc="<!doctype html><html lang='he' dir='rtl'><head><meta charset='utf-8'><style>body{margin:0;font-family:system-ui,sans-serif;background:radial-gradient(700px 400px at 50% 0%,#2a1b5e,#050816 70%);color:#f8fafc;display:grid;place-items:center;min-height:100vh;text-align:center;padding:30px}h1{font-size:30px;margin:12px 0 8px}p{color:#a5b0d6;font-size:16px;line-height:1.7}</style></head><body><div><div style='font-size:56px'>✦</div><h1>האתר שלך יופיע כאן</h1><p>תאר בצ'אט שבצד מה לבנות, ותראה את האתר נבנה כאן בזמן אמת.</p></div></body></html>"></iframe>
           </div>
         </div>
       </div>
@@ -852,7 +852,7 @@ iframe.b44-iframe{height:100%;min-height:0}
 
 <div class="modal" id="modal">
   <div class="bar"><b id="modalTitle"></b><button class="btn ghost small" id="modalClose">✕ סגור</button></div>
-  <iframe id="modalFrame" title="תצוגה מלאה" sandbox="allow-scripts"></iframe>
+  <iframe id="modalFrame" title="תצוגה מלאה" sandbox="allow-scripts allow-forms allow-modals"></iframe>
 </div>
 <div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-label="התחברות והרשמה">
   <div class="auth-card">
@@ -1852,7 +1852,7 @@ function fetchBuildHtml(prompt,kind,lang,opts){
       body:{prompt:prompt,lang:lang,kind:kind},
       isCancelled:opts.isCancelled}).then(function(res){
       var html=res&&typeof res.html==="string"?res.html:"";
-      if(html.length<600||!/<(html|body|main|div|section|canvas)[\s>]/i.test(html)){
+      if(!isValidBuiltHtml(html)){
         throw{message:"empty html"};
       }
       return{html:html,
@@ -2770,10 +2770,448 @@ var GAME_BUILD_STEPS=[
  ["בודק משחק בנייד","כפתורי מגע ותצוגה מושלמת בטלפון"],
  ["מסיים ובודק שאפשר לשחק","בדיקה אחרונה של שליטה ונקודות"]
 ];
-var lastPreviewHtml=null,previewStageFinal=null,lastRevealKey="";
-function setPreviewHtml(html){if(html===lastPreviewHtml)return;lastPreviewHtml=html;$("sitePreview").srcdoc=html}
+/* ==== Preview safety: the preview/modal frames only ever show the built
+   site's own HTML via srcdoc — never Maof's home page. AI HTML is sanitized
+   before display (no meta refresh, no <base>, no root/relative links or form
+   actions, no location/top/parent navigation, no links to
+   maof-studio.onrender.com), a guard script inside the built page intercepts
+   clicks/submits while embedded, and a parent-side watchdog restores the
+   built HTML if a frame ever navigates on its own. ==== */
+var MAOF_HOST_RE=/^(?:www\.)?maof-studio\.onrender\.com$/i;
+var PLACEHOLDER_IMG="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='520'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%232dd4bf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='520' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' font-size='90' text-anchor='middle' fill='white'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E";
+function urlHost(u){try{return new URL(String(u||"").trim(),"https://placeholder.invalid/").hostname}catch(e){return""}}
+function isMaofUrl(u){return MAOF_HOST_RE.test(urlHost(u))}
+function isExternalHttp(u){var s=String(u||"").trim();return /^https?:\/\//i.test(s)||/^\/\//.test(s)}
+function isSafeEmbedUrl(u){var s=String(u||"").trim();return /^https:\/\//i.test(s)&&!isMaofUrl(s)}
+function looksLikeMaofHome(html){
+  var s=String(html||"");
+  return s.indexOf("מתארים במילים")>-1&&(/MAOF AI STUDIO/.test(s)||s.indexOf("sitePreview")>-1||s.indexOf("heroBuild")>-1);
+}
+function builtHtmlText(html){
+  return String(html||"").replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ")
+    .replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/g," ").replace(/\s+/g," ").trim();
+}
+function isValidBuiltHtml(html){
+  var s=String(html||"");
+  if(s.length<400||looksLikeMaofHome(s))return false;
+  if(!/<(body|main|section|div|canvas|header)[\s>]/i.test(s))return false;
+  return builtHtmlText(s).length>=25;
+}
+function isDisplayableHtml(html){
+  var s=String(html||"");
+  if(s.length<200||looksLikeMaofHome(s))return false;
+  return builtHtmlText(s).length>=8;
+}
+function previewErrorHtml(){
+  return '<!doctype html><html lang="'+LANG+'" dir="'+(LANG==="en"?"ltr":"rtl")+'"><head><meta charset="utf-8"><style>'
+  +'body{margin:0;font-family:system-ui,sans-serif;background:radial-gradient(700px 400px at 50% 0%,#2a1b5e,#050816 70%);color:#f8fafc;display:grid;place-items:center;min-height:100vh;text-align:center;padding:30px}'
+  +'h1{font-size:28px;margin:12px 0 8px}p{color:#a5b0d6;font-size:16px;line-height:1.7;max-width:420px;margin:0 auto 20px}'
+  +'button{border:0;border-radius:999px;padding:13px 34px;font-size:17px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(90deg,#8b5cf6,#2dd4bf);font-family:inherit;min-height:50px}'
+  +'.big{font-size:54px}</style></head><body><div><div class="big">✦</div><h1>'
+  +L("התצוגה לא נטענה","The preview didn't load")+"</h1><p>"
+  +L("משהו השתבש בטעינת האתר שנבנה. לחץ לנסות שוב — הבנייה תתחיל מחדש בדיוק לפי התיאור שלך.",
+     "Something went wrong loading the built site. Tap to try again — it will rebuild exactly from your description.")
+  +'</p><button onclick="window.parent.postMessage({maofRetry:true},\'*\')">'
+  +L("נסה שוב","Try again")+"</button></div></body></html>";
+}
+/* Guard injected as the first script of every built page. Standalone
+   (published/downloaded) it only defines __maofNav/__maofReload with normal
+   navigation; embedded in the preview/modal it keeps every click, submit
+   and scripted navigation inside the built page. Self-contained: it is
+   embedded verbatim via toString(), like the game engine. */
+function maofPreviewGuard(){
+  var embedded=false;
+  try{embedded=window.self!==window.top}catch(e){embedded=true}
+  var he=(document.documentElement.lang||"he").indexOf("en")!==0;
+  function toast(msg){
+    var el=document.getElementById("maof-guard-toast");
+    if(!el){
+      el=document.createElement("div");el.id="maof-guard-toast";
+      el.setAttribute("style","position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:2147483647;background:#111735;color:#fff;border:1px solid rgba(139,92,246,.6);border-radius:999px;padding:11px 22px;font:700 15px system-ui,sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.45);max-width:92vw;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none");
+      (document.body||document.documentElement).appendChild(el);
+    }
+    el.textContent=msg;el.style.opacity="1";
+    clearTimeout(el._maofT);el._maofT=setTimeout(function(){el.style.opacity="0"},2600);
+  }
+  function reduced(){try{return window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}}
+  function scrollToId(id){
+    if(!id)return false;
+    var el=document.getElementById(id);
+    if(!el){try{el=document.querySelector('[name="'+id.replace(/"/g,"")+'"]')}catch(e){}}
+    if(el){el.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});return true}
+    return false;
+  }
+  function scrollTop(){window.scrollTo({top:0,behavior:reduced()?"auto":"smooth"})}
+  window.__maofNav=function(url){
+    var u=String(url==null?"":url).trim();
+    if(!embedded){window.location.assign(u);return}
+    if(u.charAt(0)==="#"){if(!scrollToId(u.slice(1)))scrollTop();return}
+    if(/^(mailto:|tel:|sms:)/i.test(u)){window.location.assign(u);return}
+    if(/^https?:\/\//i.test(u)||/^\/\//.test(u)){
+      toast(he?"הקישור ייפתח באתר שפורסם":"This link opens on the published site");return;
+    }
+    var seg=u.split(/[?#]/)[0].replace(/\/+$/,"").split("/").pop().replace(/\.(html?|php|aspx?)$/i,"");
+    try{seg=decodeURIComponent(seg)}catch(e){}
+    if(seg&&scrollToId(seg))return;
+    scrollTop();
+  };
+  window.__maofReload=function(){
+    if(!embedded){window.location.reload();return}
+    try{window.parent.postMessage({maofReload:true},"*")}catch(e){}
+  };
+  if(!embedded)return;
+  ["localStorage","sessionStorage"].forEach(function(k){
+    try{var s=window[k];s.setItem("__maof_t","1");s.removeItem("__maof_t")}catch(e){
+      var mem={};
+      try{Object.defineProperty(window,k,{configurable:true,value:{
+        getItem:function(a){return Object.prototype.hasOwnProperty.call(mem,a)?mem[a]:null},
+        setItem:function(a,b){mem[a]=String(b)},
+        removeItem:function(a){delete mem[a]},
+        clear:function(){mem={}},
+        key:function(i){return Object.keys(mem)[i]||null},
+        get length(){return Object.keys(mem).length}
+      }})}catch(e2){}
+    }
+  });
+  try{["pushState","replaceState"].forEach(function(m){window.history[m]=function(){}})}catch(e){}
+  window.open=function(){toast(he?"הקישור ייפתח באתר שפורסם":"This link opens on the published site");return null};
+  document.addEventListener("click",function(e){
+    var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;
+    if(!a)return;
+    var href=a.getAttribute("href")||"";
+    if(/^(mailto:|tel:|sms:)/i.test(href))return;
+    e.preventDefault();
+    if(href.charAt(0)==="#"){
+      if(href.length>1){var id=href.slice(1);try{id=decodeURIComponent(id)}catch(err){}scrollToId(id)}
+      else scrollTop();
+      return;
+    }
+    window.__maofNav(href);
+  },true);
+  document.addEventListener("submit",function(e){e.preventDefault()},true);
+  function cleanNode(n){
+    if(!n||n.nodeType!==1)return;
+    var t=n.tagName;
+    if(t==="BASE"){n.remove();return}
+    if(t==="META"&&/refresh/i.test(n.getAttribute("http-equiv")||"")){n.remove();return}
+    if(t==="IFRAME"){
+      var src=n.getAttribute("src")||"";
+      if(n.hasAttribute("srcdoc")||!/^https:\/\//i.test(src)||/maof-studio\.onrender\.com/i.test(src))n.remove();
+      return;
+    }
+    if(n.querySelectorAll)n.querySelectorAll("base").forEach(function(x){x.remove()});
+  }
+  try{
+    new MutationObserver(function(muts){
+      muts.forEach(function(mu){mu.addedNodes.forEach(cleanNode)});
+    }).observe(document.documentElement,{childList:true,subtree:true});
+  }catch(e){}
+}
+var MAOF_GUARD_JS="("+maofPreviewGuard.toString()+")();";
+/* Rewrite scripted navigation to __maofNav so it can never leave the frame
+   while embedded, yet still works on the standalone published site. */
+function scrubNavScript(code){
+  var s=String(code||"");
+  /* Ranges of strings/comments/regex literals: never rewrite inside them
+     (e.g. eval("...") text) — the frame watchdog covers those paths. */
+  function maskedRanges(src){
+    var ranges=[],i=0,prevSig="";
+    while(i<src.length){
+      var c=src[i],n=src[i+1]||"";
+      if(c==="/"&&n==="/"){var a=i;while(i<src.length&&src[i]!=="\n")i++;ranges.push([a,i]);continue}
+      if(c==="/"&&n==="*"){var b=i;i+=2;while(i<src.length&&!(src[i]==="*"&&src[i+1]==="/"))i++;i+=2;ranges.push([b,i]);continue}
+      if(c==='"'||c==="'"||c==="`"){
+        var d=i,q=c;i++;
+        while(i<src.length){if(src[i]==="\\"){i+=2;continue}if(src[i]===q){i++;break}if(q!=="`"&&src[i]==="\n")break;i++}
+        ranges.push([d,i]);prevSig=q;continue;
+      }
+      if(c==="/"&&(!prevSig||/[=(,:\[!&|?;{}+\-*\/%<>^~]/.test(prevSig))){
+        var r=i,inClass=false;i++;
+        while(i<src.length){
+          if(src[i]==="\\"){i+=2;continue}
+          if(src[i]==="[")inClass=true;else if(src[i]==="]")inClass=false;
+          else if(src[i]==="/"&&!inClass){i++;break}
+          else if(src[i]==="\n")break;
+          i++;
+        }
+        while(i<src.length&&/[a-z]/i.test(src[i]))i++;
+        ranges.push([r,i]);prevSig="/";continue;
+      }
+      if(!/\s/.test(c))prevSig=c;
+      i++;
+    }
+    return ranges;
+  }
+  var masks=maskedRanges(s);
+  function inMask(pos){
+    for(var k=0;k<masks.length;k++){if(pos>=masks[k][0]&&pos<masks[k][1])return true}
+    return false;
+  }
+  s=s.replace(/\b(?:window|self|globalThis)\s*\.\s*(?:top|parent)\b/g,function(mm){
+    var off=arguments[arguments.length-2];
+    return inMask(off)?mm:"window";
+  });
+  masks=maskedRanges(s);
+  s=s.replace(/(^|[^\w$.])(?:top|parent)\s*\.\s*(location|document|history|frames)\b/g,function(mm,p1,p2){
+    var off=arguments[arguments.length-2];
+    return inMask(off+p1.length)?mm:p1+"window."+p2;
+  });
+  masks=maskedRanges(s);
+  /* location.assign/replace/reload(...) — balanced-paren scan of the argument */
+  var callRe=/(^|[^\w$.])(?:(?:window|document|self|globalThis)\s*(?:\.\s*location|\[\s*['"]location['"]\s*\])|location)\s*(?:\.\s*(assign|replace|reload)|\[\s*['"](assign|replace|reload)['"]\s*\])\s*\(/g;
+  var out="",last=0,m;
+  while((m=callRe.exec(s))){
+    if(inMask(m.index+m[1].length))continue;
+    var i=callRe.lastIndex,depth=1,inStr="";
+    while(i<s.length&&depth>0){
+      var ch=s[i];
+      if(inStr){if(ch==="\\")i++;else if(ch===inStr)inStr=""}
+      else if(ch==='"'||ch==="'"||ch==="`")inStr=ch;
+      else if(ch==="(")depth++;
+      else if(ch===")")depth--;
+      i++;
+    }
+    var arg=s.slice(callRe.lastIndex,i-1),fn=m[2]||m[3];
+    out+=s.slice(last,m.index)+m[1]+(fn==="reload"?"window.__maofReload()":"window.__maofNav("+arg+")");
+    last=i;callRe.lastIndex=i;
+  }
+  s=out+s.slice(last);
+  masks=maskedRanges(s);
+  /* Scripted navigation assignments (literal AND dynamic right-hand
+     sides): capture the whole expression — balanced brackets/strings,
+     ASI-aware — and route it via __maofNav. */
+  var assignRe=/(^|[^\w$.])(?:(?:window|document|self|globalThis)\s*(?:\.\s*location|\[\s*['"]location['"]\s*\])|location)(?:\s*\.\s*href|\s*\[\s*['"]href['"]\s*\])?\s*\+?=(?![=>])/g;
+  out="";last=0;
+  while((m=assignRe.exec(s))){
+    if(inMask(m.index+m[1].length))continue;
+    var j=assignRe.lastIndex;
+    while(j<s.length&&(s[j]===" "||s[j]==="\t"))j++;
+    var start=j,depthP=0,depthB=0,depthC=0,str="",prevSig="";
+    while(j<s.length){
+      var c=s[j];
+      if(str){
+        if(c==="\\"){j+=2;continue}
+        if(c===str)str="";
+        j++;continue;
+      }
+      if(c==='"'||c==="'"||c==="`"){str=c;prevSig=c;j++;continue}
+      if(c==="/"&&(s[j+1]==="/"||s[j+1]==="*")){
+        if(s[j+1]==="/"){while(j<s.length&&s[j]!=="\n")j++}
+        else{j+=2;while(j<s.length&&!(s[j]==="*"&&s[j+1]==="/"))j++;j+=2}
+        continue;
+      }
+      if(c==="(")depthP++;else if(c==="[")depthB++;else if(c==="{")depthC++;
+      else if(c===")"){if(depthP===0)break;depthP--}
+      else if(c==="]"){if(depthB===0)break;depthB--}
+      else if(c==="}"){if(depthC===0)break;depthC--}
+      else if(depthP===0&&depthB===0&&depthC===0){
+        if(c===";"||c===",")break;
+        if(c==="\n"){
+          var nxt=j+1;
+          while(nxt<s.length&&(s[nxt]===" "||s[nxt]==="\t"||s[nxt]==="\r"))nxt++;
+          var nc=s[nxt]||"";
+          if(!/[+\-*\/%?:.&|<>!=^~]/.test(prevSig)&&!/[.+\-*\/%?:&|<>=!]/.test(nc))break;
+        }
+      }
+      if(!/\s/.test(c))prevSig=c;
+      j++;
+    }
+    var rhs=s.slice(start,j).trim();
+    if(!rhs){continue}
+    out+=s.slice(last,m.index)+m[1]+"window.__maofNav("+rhs+")";
+    last=j;assignRe.lastIndex=j;
+  }
+  s=out+s.slice(last);
+  return s;
+}
+function scrubCssUrls(css){
+  var s=String(css||"").replace(/@import\s+(["'])(?!https?:|data:)[^"']+\1[^;]*;/gi,"");
+  return s.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/gi,function(m,q,u){
+    var v=u.trim();
+    if(/^(data:|blob:|#)/i.test(v))return m;
+    if(isExternalHttp(v)&&!isMaofUrl(v))return m;
+    return "linear-gradient(135deg,#8b5cf6,#2dd4bf)";
+  });
+}
+function anchorForPath(doc,path){
+  var seg=String(path||"").split(/[?#]/)[0].replace(/\/+$/,"").split("/").pop()||"";
+  seg=seg.replace(/\.(html?|php|aspx?)$/i,"");
+  try{seg=decodeURIComponent(seg)}catch(e){}
+  if(seg&&doc.getElementById(seg))return "#"+seg;
+  var aliases={home:"top",index:"top",main:"top",contact:"contact",about:"about",pricing:"pricing",
+    gallery:"gallery",services:"services",features:"features",faq:"faq",menu:"menu",products:"products",form:"sec-form"};
+  var a=aliases[seg.toLowerCase()];
+  if(a&&doc.getElementById(a))return "#"+a;
+  return "#top";
+}
+function sanitizeBuiltDoc(doc){
+  if(!doc||!doc.head||!doc.body)return doc;
+  var head=doc.head,body=doc.body;
+  doc.querySelectorAll("base").forEach(function(el){el.remove()});
+  doc.querySelectorAll("meta").forEach(function(el){
+    if(/refresh/i.test(el.getAttribute("http-equiv")||""))el.remove();
+  });
+  doc.querySelectorAll('link[rel="canonical"],link[rel="alternate"]').forEach(function(el){
+    if(isMaofUrl(el.getAttribute("href")))el.remove();
+  });
+  doc.querySelectorAll('meta[property="og:url"]').forEach(function(el){
+    if(isMaofUrl(el.getAttribute("content")))el.remove();
+  });
+  if(!doc.getElementById("top")&&!body.id)body.id="top";
+  doc.querySelectorAll("a[href]").forEach(function(a){
+    var href=(a.getAttribute("href")||"").trim();
+    var target=(a.getAttribute("target")||"").toLowerCase();
+    if(target==="_top"||target==="_parent")a.removeAttribute("target");
+    if(a.hasAttribute("ping"))a.removeAttribute("ping");
+    if(!href){a.setAttribute("href","#top");a.removeAttribute("target");return}
+    if(href.charAt(0)==="#")return;
+    if(/^(mailto:|tel:|sms:)/i.test(href))return;
+    if(/^javascript:/i.test(href)){a.setAttribute("href","#top");a.removeAttribute("target");return}
+    if(isMaofUrl(href)){a.setAttribute("href",anchorForPath(doc,href));a.removeAttribute("target");return}
+    if(isExternalHttp(href)){
+      if(target==="_blank")a.setAttribute("rel","noopener noreferrer");
+      return;
+    }
+    a.setAttribute("href",anchorForPath(doc,href));
+    a.removeAttribute("target");
+  });
+  doc.querySelectorAll("form").forEach(function(f){
+    var act=(f.getAttribute("action")||"").trim();
+    if(act&&!(isExternalHttp(act)&&!isMaofUrl(act)))f.removeAttribute("action");
+    var t=(f.getAttribute("target")||"").toLowerCase();
+    if(t==="_top"||t==="_parent")f.removeAttribute("target");
+  });
+  doc.querySelectorAll("[formaction]").forEach(function(el){
+    var act=(el.getAttribute("formaction")||"").trim();
+    if(!(isExternalHttp(act)&&!isMaofUrl(act)))el.removeAttribute("formaction");
+    var t=(el.getAttribute("formtarget")||"").toLowerCase();
+    if(t==="_top"||t==="_parent")el.removeAttribute("formtarget");
+  });
+  doc.querySelectorAll("iframe").forEach(function(fr){
+    if(fr.hasAttribute("srcdoc")||!isSafeEmbedUrl(fr.getAttribute("src")))fr.remove();
+  });
+  doc.querySelectorAll("object,embed").forEach(function(el){el.remove()});
+  doc.querySelectorAll("script").forEach(function(sc){
+    if(sc.hasAttribute("data-maof-guard"))return;
+    var src=(sc.getAttribute("src")||"").trim();
+    if(src){
+      if(isMaofUrl(src)||!isExternalHttp(src))sc.remove();
+      return;
+    }
+    var type=(sc.getAttribute("type")||"").toLowerCase();
+    if(type&&type!=="text/javascript"&&type!=="application/javascript"&&type!=="module")return;
+    sc.textContent=scrubNavScript(sc.textContent);
+  });
+  doc.querySelectorAll("*").forEach(function(el){
+    if(!el.attributes)return;
+    for(var i=el.attributes.length-1;i>=0;i--){
+      var at=el.attributes[i];
+      if(/^on/i.test(at.name)){
+        var cleaned=scrubNavScript(at.value);
+        if(/\b(?:top|parent)\s*\./.test(cleaned))el.removeAttribute(at.name);
+        else if(cleaned!==at.value)el.setAttribute(at.name,cleaned);
+      }else if(at.name==="style"){
+        var cs=scrubCssUrls(at.value);
+        if(cs!==at.value)el.setAttribute("style",cs);
+      }
+    }
+  });
+  doc.querySelectorAll("style").forEach(function(st){st.textContent=scrubCssUrls(st.textContent)});
+  doc.querySelectorAll("img,source,video,audio,track,input").forEach(function(el){
+    ["src","poster"].forEach(function(attr){
+      var v=(el.getAttribute(attr)||"").trim();
+      if(!v||/^(data:|blob:)/i.test(v))return;
+      if(isExternalHttp(v)&&!isMaofUrl(v))return;
+      if(el.tagName==="IMG"&&attr==="src")el.setAttribute("src",PLACEHOLDER_IMG);
+      else el.removeAttribute(attr);
+    });
+    if(el.hasAttribute("srcset")){
+      var ss=el.getAttribute("srcset")||"";
+      if(/(^|,)\s*(?!https?:|data:)/i.test(ss)||/maof-studio\.onrender\.com/i.test(ss))el.removeAttribute("srcset");
+    }
+  });
+  doc.querySelectorAll("link[href]").forEach(function(el){
+    var v=(el.getAttribute("href")||"").trim();
+    if(!v||/^data:/i.test(v))return;
+    if(isExternalHttp(v)&&!isMaofUrl(v))return;
+    el.remove();
+  });
+  if(!head.querySelector("script[data-maof-guard]")){
+    var g=doc.createElement("script");
+    g.setAttribute("data-maof-guard","1");
+    g.textContent=MAOF_GUARD_JS;
+    var cs=head.querySelector("meta[charset]");
+    if(cs&&cs.nextSibling)head.insertBefore(g,cs.nextSibling);
+    else if(cs)head.appendChild(g);
+    else head.insertBefore(g,head.firstChild);
+  }
+  return doc;
+}
+function sanitizeBuiltHtmlString(html){
+  if(!isValidBuiltHtml(html))return previewErrorHtml();
+  try{
+    var doc=new DOMParser().parseFromString(String(html),"text/html");
+    sanitizeBuiltDoc(doc);
+    return "<!doctype html>\n"+doc.documentElement.outerHTML;
+  }catch(e){return previewErrorHtml()}
+}
+var lastPreviewHtml=null,previewStageFinal=null,lastRevealKey="",previewPendingLoad=false;
+function setPreviewHtml(html,force){
+  if(!isDisplayableHtml(html))html=previewErrorHtml();
+  if(html===lastPreviewHtml&&!force)return;
+  lastPreviewHtml=html;previewPendingLoad=true;
+  var f=$("sitePreview");f.removeAttribute("src");f.srcdoc=html;
+}
 function revealPreviewSections(list){var key=list.join(",");if(key===lastRevealKey)return;lastRevealKey=key;var f=$("sitePreview");if(f.contentWindow)f.contentWindow.postMessage({maofReveal:list},"*")}
-$("sitePreview").addEventListener("load",function(){if(lastRevealKey){var f=$("sitePreview");if(f.contentWindow)f.contentWindow.postMessage({maofReveal:lastRevealKey.split(",")},"*")}});
+$("sitePreview").addEventListener("load",function(){
+  if(previewPendingLoad){previewPendingLoad=false}
+  else if(lastPreviewHtml){
+    /* The frame navigated on its own (link, form or script) — restore the
+       built site instead of whatever it tried to load. */
+    previewPendingLoad=true;
+    var f=$("sitePreview");f.removeAttribute("src");f.srcdoc=lastPreviewHtml;
+    return;
+  }
+  if(lastRevealKey){var fr=$("sitePreview");if(fr.contentWindow)fr.contentWindow.postMessage({maofReveal:lastRevealKey.split(",")},"*")}
+});
+var lastModalHtml=null,modalPendingLoad=false;
+function setModalHtml(html){
+  var clean=sanitizeBuiltHtmlString(html);
+  lastModalHtml=clean;modalPendingLoad=true;
+  var f=$("modalFrame");f.removeAttribute("src");f.srcdoc=clean;
+}
+function closeModal(){
+  $("modal").classList.remove("on");
+  lastModalHtml=null;modalPendingLoad=true;
+  var f=$("modalFrame");f.removeAttribute("src");f.srcdoc="";
+}
+$("modalFrame").addEventListener("load",function(){
+  if(modalPendingLoad){modalPendingLoad=false;return}
+  if(lastModalHtml){
+    modalPendingLoad=true;
+    var f=$("modalFrame");f.removeAttribute("src");f.srcdoc=lastModalHtml;
+  }
+});
+window.addEventListener("message",function(e){
+  var d=e.data;
+  if(!d||typeof d!=="object")return;
+  var fromPreview=e.source===$("sitePreview").contentWindow;
+  var fromModal=e.source===$("modalFrame").contentWindow;
+  if(!fromPreview&&!fromModal)return;
+  if(d.maofReload){
+    if(fromPreview&&lastPreviewHtml)setPreviewHtml(lastPreviewHtml,true);
+    if(fromModal&&lastModalHtml)setModalHtml(lastModalHtml);
+    return;
+  }
+  if(d.maofRetry){
+    if(typeof building!=="undefined"&&building)return;
+    if(site&&site.prompt){
+      if(fromModal)closeModal();
+      $("sitePrompt").value=site.prompt;
+      show("site");genSite();
+    }
+  }
+});
 /* ---- real SEO audit on the actual built HTML: check, auto-fix, score ---- */
 var lastSeoAudit=null;
 function auditAndFixSeo(rawHtml){
@@ -2786,9 +3224,10 @@ function auditAndFixSeo(rawHtml){
   var doc=null;
   try{doc=new DOMParser().parseFromString(String(rawHtml||""),"text/html")}catch(e){}
   if(!doc||!doc.head||!doc.body||!doc.documentElement){
-    return{html:String(rawHtml||""),score:0,seo:want,
+    return{html:previewErrorHtml(),score:0,seo:want,
       checks:[[en?"SEO check":"בדיקת SEO",false]]};
   }
+  sanitizeBuiltDoc(doc);
   var head=doc.head,body=doc.body,htmlEl=doc.documentElement;
   htmlEl.setAttribute("lang",lang);
   htmlEl.setAttribute("dir",en?"ltr":"rtl");
@@ -2932,6 +3371,13 @@ function renderSite(){
   }
   var raw=site.aiHtml?site.aiHtml
     :(isGame?buildGameHtml(site):(site.spec?buildSpecHtml(site):buildSiteHtml(site)));
+  if(!isValidBuiltHtml(raw)){
+    site.html="";lastSeoAudit=null;previewStageFinal=null;lastRevealKey="";
+    setPreviewHtml(previewErrorHtml());
+    $("prevLabel").textContent=L("התצוגה לא נטענה","Preview didn't load");
+    ["siteFull","sitePublish","siteDownload"].forEach(function(id){$(id).disabled=true});
+    return;
+  }
   var aud=auditAndFixSeo(raw);
   site.html=aud.html;
   lastSeoAudit=aud;
@@ -3316,6 +3762,7 @@ function genSite(){
   site.name=nameInput||(site.kind==="game"?deriveGameName(prompt,site.lang)
                                             :deriveNameFromPrompt(prompt,site.lang));
   site.headline=site.name;site.sub="";site.cta="";
+  var prevBuiltHtml=site.built?site.html:"";
   site.built=false;
   $("siteTitle").textContent=L("בונה את ״","Building “")+site.name+L("״…","”…");
   $("prevLabel").textContent=(site.kind==="game"?L("בונה את המשחק · ","Building the game · ")
@@ -3341,7 +3788,8 @@ function genSite(){
     $("buildProgWrap").classList.remove("on");
     chatMsg("bot",en?"The build was cancelled. You can try again whenever you like."
       :"הבנייה בוטלה. אפשר לנסות שוב כשתרצה.",true);
-    if(!site.built)setPreviewHtml(previewPlaceholderHtml());
+    if(prevBuiltHtml&&isValidBuiltHtml(prevBuiltHtml))setPreviewHtml(prevBuiltHtml);
+    else if(!site.built)setPreviewHtml(previewPlaceholderHtml());
     building=false;chatBusy=false;setBuildButtons(false);
   }
   function fallbackBuild(){
@@ -3593,7 +4041,7 @@ function siteChat(){
 $("siteChatBtn").onclick=siteChat;
 $("siteChatInp").addEventListener("keydown",function(e){if(e.key==="Enter")siteChat()});
 $("siteDownload").onclick=function(){
-  if(!site.built)return;
+  if(!site.built||!site.html)return;
   downloadFile(new Blob([site.html],{type:"text/html;charset=utf-8"}),safeFileName(site.name)+".html",{btn:this});
 };
 var publishedSites=store.get("published",[]);
@@ -3657,6 +4105,7 @@ function drawConfettiPiece(ctx,pt){
 function publishSite(){
   if(!site.built){toast("קודם בנה אתר או משחק, ואז נפרסם עם דומיין 🎉");return}
   renderSite();
+  if(!site.html||!isValidBuiltHtml(site.html)){toast(L("האתר לא נטען — נסה לבנות שוב","The site didn't load — try building again"));return}
   var slug=uniqueSlug(site.publishedSlug||slugify(site.name));
   site.publishedSlug=slug;
   var domain=slug+".maof-studio.onrender.com";
@@ -3681,7 +4130,7 @@ $("publishOverlay").addEventListener("click",function(e){if(e.target===this)this
 $("publishOpen").onclick=function(){
   $("publishOverlay").classList.remove("on");
   $("modalTitle").textContent=site.name+" · "+(site.publishedSlug?site.publishedSlug+".maof-studio.onrender.com":"");
-  $("modalFrame").srcdoc=site.html;
+  setModalHtml(site.html);
   $("modal").classList.add("on");
 };
 $("publishCopy").onclick=function(){
@@ -3710,7 +4159,7 @@ function openPublishedFromHash(){
   renderSite();
   show("site");
   $("modalTitle").textContent=rec.name+" · "+rec.domain;
-  $("modalFrame").srcdoc=rec.html;
+  setModalHtml(rec.html);
   $("modal").classList.add("on");
   toast(site.kind==="game"?"ברוך הבא למשחק ״"+rec.name+"״ 🎮":"ברוך הבא לאתר ״"+rec.name+"״ 🎉");
 }
@@ -3718,10 +4167,10 @@ window.addEventListener("hashchange",openPublishedFromHash);
 $("siteFull").onclick=function(){
   if(!site.built)return;
   $("modalTitle").textContent=site.name;
-  $("modalFrame").srcdoc=site.html;
+  setModalHtml(site.html);
   $("modal").classList.add("on");
 };
-$("modalClose").onclick=function(){$("modal").classList.remove("on");$("modalFrame").srcdoc=""};
+$("modalClose").onclick=closeModal;
 
 /* shared segmented-control helper (used by image studio too) */
 function seg(el,options,cur,onPick){
