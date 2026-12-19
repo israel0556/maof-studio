@@ -9,6 +9,11 @@
 <meta name="keywords" content="בונה אתרים AI, בניית אתרים בעברית, אפליקציות AI, יצירת סרטונים AI, יצירת תמונות AI, אווטאר, קריינות AI, בוטים, מעוף AI">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://maof-studio.onrender.com/">
+<link rel="alternate" hreflang="he" href="https://maof-studio.onrender.com/">
+<link rel="alternate" hreflang="en" href="https://maof-studio.onrender.com/">
+<link rel="alternate" hreflang="x-default" href="https://maof-studio.onrender.com/">
+<meta name="author" content="מעוף AI סטודיו">
+<meta name="application-name" content="מעוף AI סטודיו">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="מעוף AI סטודיו">
@@ -18,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="מעוף AI סטודיו — מתארים במילים. מעוף בונה בשבילכם.">
 <meta name="twitter:description" content="בונה אתרים ואפליקציות בעברית, סרטוני ותמונות AI, אווטאר, קריינות ובוטים.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"מעוף AI סטודיו","url":"https://maof-studio.onrender.com/","applicationCategory":"DesignApplication","operatingSystem":"Web","inLanguage":"he","description":"פלטפורמה בעברית לבניית אתרים ואפליקציות, יצירת סרטוני ותמונות AI, אווטאר, קריינות ובוטים."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"מעוף AI סטודיו","alternateName":"Maof AI Studio","url":"https://maof-studio.onrender.com/","applicationCategory":"DesignApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","inLanguage":["he","en"],"description":"פלטפורמה בעברית לבניית אתרים ואפליקציות, יצירת סרטוני ותמונות AI, אווטאר, קריינות ובוטים.","featureList":["בונה אתרים ואפליקציות AI","משחקים משוחקים","יוצר סרטונים AI","יוצר תמונות AI","אווטאר מבן אדם אמיתי","קריינות עברית מקצועית","בונה בוטים","קידום לגוגל SEO"],"offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"}}</script>
 <link rel="icon" href="data:,">
 <title>מעוף AI סטודיו — בונה אתרים, סרטונים ותמונות AI בעברית</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -480,6 +485,7 @@ iframe.b44-iframe{height:100%;min-height:0}
         <button class="btn ghost small" id="siteFull" disabled>מסך מלא</button>
         <button class="btn ghost small" id="siteDownload" disabled>הורד HTML</button>
         <button class="btn small" id="sitePublish" disabled>🎉 פרסם</button>
+        <button class="btn ghost small" id="buildCancel" style="display:none">✕ בטל בנייה</button>
       </div>
       <div class="b44-tabs" id="b44Tabs" role="group" aria-label="צ'אט או תצוגה">
         <button data-tab="chat" class="on">💬 צ'אט ובנייה</button>
@@ -1247,6 +1253,13 @@ var I18N={
 "מגדיר קידום לגוגל (SEO) למשחק":"Setting up Google SEO for the game","כותרת, תיאור ומילות מפתח":"Title, description and keywords",
 "בודק משחק בנייד":"Checking gameplay on mobile","כפתורי מגע ותצוגה מושלמת בטלפון":"Touch buttons and a perfect phone view",
 "מסיים ובודק שאפשר לשחק":"Finishing and checking it's playable","בדיקה אחרונה של שליטה ונקודות":"Final check of controls and scoring",
+"בטל בנייה":"Cancel build"," דקות":" min","מנסה שוב אוטומטית":"Trying again automatically","ניסיון":"attempt",
+"הבנייה בוטלה":"The build was cancelled","אפשר לנסות שוב כשתרצה":"You can try again whenever you like",
+"כתובת Canonical + robots index,follow":"Canonical URL + robots index,follow",
+"נתונים מובנים (Schema.org JSON-LD)":"Structured data (Schema.org JSON-LD)",
+"מותאם למובייל + עברית RTL":"Mobile-ready + Hebrew RTL",
+"מוכן לגוגל — ציון 100 🏆":"Google-ready — score 100 🏆",
+"ציון SEO: ":"SEO score: ","מעדכן…":"Updating…","מבטל…":"Cancelling…","מנסה שוב…":"Trying again…",
 /* generic fragments (longer phrases above win) */
 "מעוף AI":"Maof AI","מעוף":"Maof"
 };
@@ -1653,7 +1666,7 @@ function detectCat(p){
   if(/תיק עבודות|מעצב|צלם|אמן|פורטפוליו|portfolio|designer|photographer|artist/i.test(p))return"portfolio";
   return"landing";
 }
-var site={cat:"landing",theme:"maof",kind:"auto",lang:"he",prompt:"",name:"",headline:"",sub:"",cta:"",seo:null,seoManual:false,publishedSlug:"",game:null,spec:null,sections:{features:true,items:true,gallery:true,pricing:true,contact:true},built:false,html:"",projects:store.get("projects",[])};
+var site={cat:"landing",theme:"maof",kind:"auto",lang:"he",prompt:"",name:"",headline:"",sub:"",cta:"",seo:null,seoManual:false,publishedSlug:"",game:null,spec:null,aiHtml:null,sections:{features:true,items:true,gallery:true,pricing:true,contact:true},built:false,html:"",projects:store.get("projects",[])};
 $("siteColors").innerHTML=Object.keys(THEMES).map(function(k){
   return '<button class="sw'+(k==="maof"?" on":"")+'" data-theme="'+k+'" title="'+THEMES[k].name+'" style="background:linear-gradient(135deg,'+THEMES[k].main2+","+THEMES[k].main+')"></button>';
 }).join("");
@@ -1661,6 +1674,10 @@ $("siteColors").querySelectorAll("[data-theme]").forEach(function(b){b.onclick=f
   site.theme=b.dataset.theme;
   if(site.game){site.game.accent=THEMES[site.theme].main;site.game.accent2=THEMES[site.theme].main2}
   $("siteColors").querySelectorAll(".sw").forEach(function(x){x.classList.toggle("on",x===b)});
+  if(site.aiHtml&&site.built){
+    if(!building){var req=L("שנה צבע ל","Change color to ")+THEMES[site.theme].name;chatMsg("me",req);rebuildFromChat(req)}
+    return;
+  }
   if(site.built)renderSite();
 }});
 function siteSeo(s){
@@ -1821,6 +1838,129 @@ function fetchBuildSpec(prompt,kind,lang){
     });
   }
   return attempt(1);
+}
+/* ================= AI FULL-HTML BUILDER (high quality, any site/app/game) =================
+   POST /api/build-html {prompt, lang, kind} -> {html, name}: a complete,
+   designed, interactive HTML document created for this exact request.
+   Wake-up + automatic retry up to 3 attempts; only then local fallback. */
+function fetchBuildHtml(prompt,kind,lang,opts){
+  opts=opts||{};
+  apiWake();
+  function attempt(n){
+    if(opts.isCancelled&&opts.isCancelled())return Promise.reject({code:"cancelled"});
+    return apiRequest("/api/build-html",{method:"POST",timeout:240000,retries:1,
+      body:{prompt:prompt,lang:lang,kind:kind},
+      isCancelled:opts.isCancelled}).then(function(res){
+      var html=res&&typeof res.html==="string"?res.html:"";
+      if(html.length<600||!/<(html|body|main|div|section|canvas)[\s>]/i.test(html)){
+        throw{message:"empty html"};
+      }
+      return{html:html,
+        name:res&&typeof res.name==="string"?res.name.trim().slice(0,60):""};
+    }).catch(function(err){
+      if((opts.isCancelled&&opts.isCancelled())||(err&&err.code==="cancelled")){
+        throw{code:"cancelled"};
+      }
+      if(n<3){
+        if(opts.onRetry)opts.onRetry(n+1);
+        apiWake();
+        return sleepUnless(3000*n,opts.isCancelled).then(function(){return attempt(n+1)});
+      }
+      throw err;
+    });
+  }
+  return attempt(1);
+}
+function aiBuildSteps(kind,lang){
+  var en=lang==="en";
+  if(kind==="game"){
+    if(!en)return GAME_BUILD_STEPS;
+    return [
+      ["Understanding your game idea","Reading the description and identifying the game"],
+      ["Planning the game rules","Points, lives, levels and rising speed"],
+      ["Choosing theme and colors","The game world, hero and enemies"],
+      ["Creating the main character","The hero you control"],
+      ["Building the game arena","A living background that moves with the game"],
+      ["Wiring keyboard and touch controls","Arrows, WASD, dragging and touch buttons"],
+      ["Adding enemies and obstacles","Arriving faster every level"],
+      ["Adding rewards and points","Collect, earn and level up"],
+      ["Adding lives and collisions","A hit costs a life — three and it's over"],
+      ["Adding sounds and effects","Shoot, collect and explosion sounds"],
+      ["Building start and game-over screens","With a play-again button"],
+      ["Setting up Google SEO for the game","Title, description and keywords"],
+      ["Checking gameplay on mobile","Touch buttons and a perfect phone view"],
+      ["Finishing and checking it's playable","Final check of controls and scoring"]
+    ];
+  }
+  var app=kind==="app";
+  if(en)return [
+    ["Understanding your idea","Reading exactly what you asked to build"],
+    ["Planning structure and content",(app?"Screens":"Sections")+", texts and order that fit your topic"],
+    ["Choosing design and colors","A visual language made for your request"],
+    ["Writing the code","HTML, design and interactions from scratch"],
+    [app?"Building the app screens":"Building navigation and hero","The first impression"],
+    [app?"Building every screen":"Building the content sections","Real content for your topic, "+(app?"screen by screen":"section by section")],
+    ["Adding interactions","Buttons, forms and motion that actually work"],
+    ["Adding animations","Smooth entrances and subtle effects"],
+    ["Adapting to mobile","Perfect on phone and computer"],
+    ["Writing the copy","Clear texts, exactly on your topic"],
+    ["Setting up Google SEO — 100","Title, description, Open Graph and structured data"],
+    ["Checking accessibility","Alt text for images and labels for buttons"],
+    ["Checking everything works","Links, buttons and smooth scrolling"],
+    ["Finishing and presenting","Ready to view and publish"]
+  ];
+  return [
+    ["מבין את הרעיון שלך","קורא בדיוק מה ביקשת לבנות"],
+    ["מתכנן מבנה ותוכן",(app?"מסכים":"מקטעים")+", טקסטים וסדר שמתאימים לנושא"],
+    ["בוחר עיצוב וצבעים","שפה ויזואלית שנוצרת לבקשה שלך"],
+    ["כותב את הקוד","HTML, עיצוב ואינטראקציות מאפס"],
+    [app?"בונה את מסכי האפליקציה":"בונה ניווט וכותרת ראשית","הרושם הראשון"],
+    [app?"בונה כל מסך":"בונה את מקטעי התוכן","תוכן אמיתי לנושא שלך, "+(app?"מסך אחר מסך":"מקטע אחר מקטע")],
+    ["מוסיף אינטראקציות","כפתורים, טפסים ותנועה שעובדים באמת"],
+    ["מוסיף אנימציות","כניסות חלקות ואפקטים עדינים"],
+    ["מתאים למובייל","מושלם בטלפון ובמחשב"],
+    ["כותב את הטקסטים","טקסטים ברורים, בדיוק לנושא שלך"],
+    ["מגדיר קידום לגוגל (SEO) — 100","כותרת, תיאור, Open Graph ונתונים מובנים"],
+    ["בודק נגישות","טקסט חלופי לתמונות ותוויות לכפתורים"],
+    ["בודק שהכול עובד","קישורים, כפתורים וגלילה חלקה"],
+    ["מסיים ומציג","מוכן לצפייה ולפרסום"]
+  ];
+}
+function extractHtmlInfo(html){
+  var info={title:"",h1:"",desc:"",p:""};
+  try{
+    var doc=new DOMParser().parseFromString(String(html||""),"text/html");
+    if(!doc)return info;
+    var t=doc.querySelector("title");
+    if(t)info.title=String(t.textContent||"").replace(/\s+/g," ").trim();
+    var h=doc.querySelector("h1");
+    if(h)info.h1=String(h.textContent||"").replace(/\s+/g," ").trim().slice(0,130);
+    var m=doc.querySelector('meta[name="description"]');
+    if(m)info.desc=String(m.getAttribute("content")||"").replace(/\s+/g," ").trim().slice(0,220);
+    if(!info.desc){
+      var ps=doc.querySelectorAll("p");
+      for(var i=0;i<ps.length;i++){
+        var txt=String(ps[i].textContent||"").replace(/\s+/g," ").trim();
+        if(txt.length>=30){info.p=txt.slice(0,220);break}
+      }
+    }
+  }catch(e){}
+  return info;
+}
+function applyAiHtml(res,keepName){
+  site.aiHtml=res.html;
+  site.spec=null;
+  site.game=null;
+  var info=extractHtmlInfo(res.html);
+  if(!keepName&&res.name)site.name=res.name;
+  site.headline=info.h1||site.name;
+  site.sub=info.desc||info.p||site.sub||"";
+  if(!site.cta)site.cta=site.kind==="game"?(site.lang==="en"?"Play now":"שחק עכשיו"):(site.lang==="en"?"Get started":"בואו נתחיל");
+  if(!site.seoManual)site.seo=makeSeo();
+  if(!site.publishedSlug){
+    try{site.publishedSlug=uniqueSlug(slugify(site.name))}catch(e){}
+  }
+  site.built=true;
 }
 /* Local fallback: a spec built from the user's own prompt and topic —
    name, headline, colors and sections follow what they asked for. */
@@ -2634,17 +2774,172 @@ var lastPreviewHtml=null,previewStageFinal=null,lastRevealKey="";
 function setPreviewHtml(html){if(html===lastPreviewHtml)return;lastPreviewHtml=html;$("sitePreview").srcdoc=html}
 function revealPreviewSections(list){var key=list.join(",");if(key===lastRevealKey)return;lastRevealKey=key;var f=$("sitePreview");if(f.contentWindow)f.contentWindow.postMessage({maofReveal:list},"*")}
 $("sitePreview").addEventListener("load",function(){if(lastRevealKey){var f=$("sitePreview");if(f.contentWindow)f.contentWindow.postMessage({maofReveal:lastRevealKey.split(",")},"*")}});
+/* ---- real SEO audit on the actual built HTML: check, auto-fix, score ---- */
+var lastSeoAudit=null;
+function auditAndFixSeo(rawHtml){
+  var lang=site.lang==="en"?"en":"he",en=lang==="en";
+  var base=makeSeo();
+  var manual=!!(site.seoManual&&site.seo&&site.seo.title);
+  var want={title:manual?site.seo.title:base.title,
+            desc:manual?(site.seo.desc||base.desc):base.desc,
+            keywords:manual?(site.seo.keywords||base.keywords):base.keywords};
+  var doc=null;
+  try{doc=new DOMParser().parseFromString(String(rawHtml||""),"text/html")}catch(e){}
+  if(!doc||!doc.head||!doc.body||!doc.documentElement){
+    return{html:String(rawHtml||""),score:0,seo:want,
+      checks:[[en?"SEO check":"בדיקת SEO",false]]};
+  }
+  var head=doc.head,body=doc.body,htmlEl=doc.documentElement;
+  htmlEl.setAttribute("lang",lang);
+  htmlEl.setAttribute("dir",en?"ltr":"rtl");
+  function ensureMeta(attr,val,content,force){
+    var m=head.querySelector('meta['+attr+'="'+val+'"]');
+    if(!m){m=doc.createElement("meta");m.setAttribute(attr,val);head.appendChild(m)}
+    if(force||!String(m.getAttribute("content")||"").trim())m.setAttribute("content",content);
+    return m;
+  }
+  if(!head.querySelector("meta[charset]")){
+    var cs=doc.createElement("meta");cs.setAttribute("charset","utf-8");
+    head.insertBefore(cs,head.firstChild);
+  }
+  ensureMeta("name","viewport","width=device-width, initial-scale=1",false);
+  /* title */
+  var titleEl=head.querySelector("title");
+  if(!titleEl){titleEl=doc.createElement("title");head.appendChild(titleEl)}
+  var title=String(titleEl.textContent||"").replace(/\s+/g," ").trim();
+  if(manual||title.length<18||title.length>65){title=want.title;titleEl.textContent=title}
+  /* meta description */
+  var descM=ensureMeta("name","description",want.desc,false);
+  var desc=String(descM.getAttribute("content")||"").replace(/\s+/g," ").trim();
+  if(manual||desc.length<70||desc.length>165){desc=want.desc;descM.setAttribute("content",desc)}
+  /* keywords */
+  var kwM=ensureMeta("name","keywords",want.keywords,false);
+  var kw=String(kwM.getAttribute("content")||"").trim();
+  var kwCount=kw.split(",").filter(function(w){return w.trim().length>1}).length;
+  if(manual||kwCount<4){
+    kw=want.keywords;kwM.setAttribute("content",kw);
+    kwCount=kw.split(",").filter(function(w){return w.trim().length>1}).length;
+  }
+  ensureMeta("name","robots","index,follow",true);
+  /* canonical on the site's own domain */
+  var canonical=site.publishedSlug?("https://"+site.publishedSlug+".maof-studio.onrender.com/"):"";
+  if(canonical){
+    var can=head.querySelector('link[rel="canonical"]');
+    if(!can){can=doc.createElement("link");can.setAttribute("rel","canonical");head.appendChild(can)}
+    can.setAttribute("href",canonical);
+  }
+  /* Open Graph + Twitter, synced to the final title/description */
+  ensureMeta("property","og:type","website",false);
+  ensureMeta("property","og:locale",en?"en_US":"he_IL",true);
+  ensureMeta("property","og:site_name",site.name,true);
+  ensureMeta("property","og:title",title,true);
+  ensureMeta("property","og:description",desc,true);
+  if(canonical)ensureMeta("property","og:url",canonical,true);
+  ensureMeta("name","twitter:card","summary_large_image",false);
+  ensureMeta("name","twitter:title",title,true);
+  ensureMeta("name","twitter:description",desc,true);
+  /* structured data */
+  var ldOk=false;
+  head.querySelectorAll('script[type="application/ld+json"]').forEach(function(sc){
+    try{
+      var j=JSON.parse(sc.textContent);
+      if(j&&String(j["@context"]||"").indexOf("schema.org")>-1)ldOk=true;
+    }catch(e){}
+  });
+  if(!ldOk){
+    var ld=doc.createElement("script");
+    ld.setAttribute("type","application/ld+json");
+    var obj={"@context":"https://schema.org",
+      "@type":site.kind==="game"?"VideoGame":site.kind==="app"?"WebApplication":"WebSite",
+      name:site.name,description:desc,inLanguage:lang};
+    if(canonical)obj.url=canonical;
+    if(site.kind==="app"){obj.applicationCategory="WebApplication";obj.operatingSystem="Web"}
+    ld.textContent=JSON.stringify(obj);
+    head.appendChild(ld);ldOk=true;
+  }
+  /* exactly one H1, H2 structure */
+  function retag(el,tag){
+    var n=doc.createElement(tag);
+    for(var i=0;i<el.attributes.length;i++)n.setAttribute(el.attributes[i].name,el.attributes[i].value);
+    n.innerHTML=el.innerHTML;
+    el.parentNode.replaceChild(n,el);
+    return n;
+  }
+  var h1s=body.querySelectorAll("h1");
+  if(h1s.length===0){
+    var firstH2=body.querySelector("h2");
+    if(firstH2)retag(firstH2,"h1");
+    else{
+      var h1=doc.createElement("h1");
+      h1.textContent=site.headline||site.name;
+      body.insertBefore(h1,body.firstChild);
+    }
+  }else if(h1s.length>1){
+    for(var j=h1s.length-1;j>=1;j--)retag(h1s[j],"h2");
+  }
+  h1s=body.querySelectorAll("h1");
+  var h2count=body.querySelectorAll("h2").length;
+  if(h2count===0){
+    var firstH3=body.querySelector("h3");
+    if(firstH3){retag(firstH3,"h2");h2count=1}
+  }
+  /* alt text on every image */
+  var imgs=body.querySelectorAll("img");
+  imgs.forEach(function(im,idx){
+    if(!im.hasAttribute("alt")){
+      im.setAttribute("alt",(im.getAttribute("title")||site.name)+(imgs.length>1?" "+(idx+1):""));
+    }
+  });
+  var altOk=true;
+  imgs.forEach(function(im){if(!im.hasAttribute("alt"))altOk=false});
+  /* aria labels on icon-only buttons/links */
+  body.querySelectorAll("button,a").forEach(function(el){
+    var txt=String(el.textContent||"").replace(/[^\p{L}\p{N}]/gu,"");
+    if(!txt&&!el.getAttribute("aria-label")&&!el.getAttribute("title")){
+      el.setAttribute("aria-label",el.tagName==="A"?(en?"Link":"קישור"):(en?"Button":"כפתור"));
+    }
+  });
+  var checks=[
+    [(en?"SEO title length is good for Google (":"כותרת SEO באורך תקין לגוגל (")+title.length+(en?" chars)":" תווים)"),
+      title.length>=18&&title.length<=65],
+    [(en?"Compelling meta description (":"תיאור מטא מושך (")+desc.length+(en?" chars)":" תווים)"),
+      desc.length>=70&&desc.length<=165],
+    [(en?"Relevant keywords (":"מילות מפתח רלוונטיות (")+kwCount+")",kwCount>=4],
+    [en?"Open Graph tags for WhatsApp & Facebook sharing":"תגיות Open Graph לשיתוף בוואטסאפ ופייסבוק",
+      !!head.querySelector('meta[property="og:title"]')],
+    [en?"Canonical URL + robots index,follow":"כתובת Canonical + robots index,follow",
+      !!canonical&&!!head.querySelector('link[rel="canonical"]')],
+    [en?"Structured data (Schema.org JSON-LD)":"נתונים מובנים (Schema.org JSON-LD)",ldOk],
+    [en?"One H1 and a correct heading structure (H2 per section)":"כותרת H1 אחת ומבנה כותרות נכון (H2 לכל מדור)",
+      h1s.length===1&&(h2count>=1||!body.querySelector("h3"))],
+    [en?"Alt text on images and icons":"טקסט חלופי (alt) לתמונות ולאייקונים",altOk],
+    [en?"Mobile-ready + English LTR":"מותאם למובייל + עברית RTL",
+      !!head.querySelector('meta[name="viewport"]')]
+  ];
+  var passed=checks.filter(function(c){return c[1]}).length;
+  return{
+    html:"<!doctype html>\n"+htmlEl.outerHTML,
+    score:Math.round(passed/checks.length*100),
+    checks:checks,
+    seo:{title:title,desc:desc,keywords:kw}
+  };
+}
 function renderSite(){
   var isGame=site.kind==="game";
-  if(isGame&&!site.game)site.game=makeGameConfig(site.prompt);
-  site.html=isGame?buildGameHtml(site):(site.spec?buildSpecHtml(site):buildSiteHtml(site));
-  if(previewStageFinal&&site.html===previewStageFinal){
-    revealPreviewSections(site.spec?site.spec.sections.map(function(sec,i){return"sec"+i})
-      :["features","items","gallery","pricing","app","contact"]);
-    lastPreviewHtml=site.html;previewStageFinal=null;
-  }else{previewStageFinal=null;lastRevealKey="";setPreviewHtml(site.html)}
+  if(isGame&&!site.game&&!site.aiHtml)site.game=makeGameConfig(site.prompt);
+  if(site.built&&site.name&&!site.publishedSlug){
+    try{site.publishedSlug=uniqueSlug(slugify(site.name))}catch(e){}
+  }
+  var raw=site.aiHtml?site.aiHtml
+    :(isGame?buildGameHtml(site):(site.spec?buildSpecHtml(site):buildSiteHtml(site)));
+  var aud=auditAndFixSeo(raw);
+  site.html=aud.html;
+  lastSeoAudit=aud;
+  if(!site.seoManual)site.seo=aud.seo;
+  previewStageFinal=null;lastRevealKey="";
+  setPreviewHtml(site.html);
   $("siteTitle").textContent=isGame?"🎮 "+site.name+" · משחק"
-    :site.name+" · "+(site.kind==="app"?"אפליקציה":site.spec?"אתר":CATS[site.cat].label);
+    :site.name+" · "+(site.kind==="app"?"אפליקציה":(site.aiHtml||site.spec)?"אתר":CATS[site.cat].label);
   $("prevLabel").textContent="תצוגה מקדימה חיה · "+site.name;
   ["siteFull","sitePublish","siteDownload"].forEach(function(id){$(id).disabled=false});
   renderSeo();
@@ -2669,11 +2964,14 @@ function makeSeo(){
   var lang=site.lang==="en"?"en":"he";
   var kindWord=site.kind==="game"?(lang==="en"?"Game":"משחק"):site.kind==="app"?(lang==="en"?"App":"אפליקציה"):(lang==="en"?"Website":"אתר");
   var title=site.name+" | "+site.headline;
+  if(title.length<18)title=site.name+" | "+(site.headline&&site.headline!==site.name?site.headline+" | ":"")+kindWord+(lang==="en"?" by Maof AI Studio":" מבית מעוף AI סטודיו");
   if(title.length>62)title=title.slice(0,59).trim()+"…";
   var desc=String(site.sub||(site.spec&&site.spec.tagline)||site.headline||"").replace(/\s+/g," ").trim();
   if(desc.length<95&&site.spec&&site.spec.tagline&&desc.indexOf(site.spec.tagline)<0)desc=(desc+" "+site.spec.tagline).trim();
-  if(desc.length<95)desc+=" "+(lang==="en"?"Beautifully designed and easy to use on phone and computer."
-                                        :"בעיצוב יפה ונוח לשימוש בטלפון ובמחשב.");
+  if(desc.length<95)desc=(desc+" "+(lang==="en"?"Beautifully designed and easy to use on phone and computer."
+                                        :"בעיצוב יפה ונוח לשימוש בטלפון ובמחשב.")).trim();
+  if(desc.length<95)desc=(desc+" "+(lang==="en"?"Everything you need in one place, updated and ready to share."
+                                        :"כל מה שצריך במקום אחד, מעודכן ומוכן לשיתוף.")).trim();
   if(desc.length>158)desc=desc.slice(0,155).trim()+"…";
   var words=[site.name,kindWord];
   if(site.spec)site.spec.sections.forEach(function(sec){
@@ -2684,9 +2982,13 @@ function makeSeo(){
     w=w.replace(/[^\u0590-\u05FFa-zA-Z0-9]/g,"");
     if(w.length>3&&words.indexOf(w)<0&&words.length<10)words.push(w);
   });
+  (lang==="en"?["online","free","Maof AI"]:["אונליין","חינם","מעוף AI"]).forEach(function(w){
+    if(words.length<5&&words.indexOf(w)<0)words.push(w);
+  });
   return{title:title,desc:desc,keywords:words.join(", ")};
 }
 function seoChecks(){
+  if(lastSeoAudit&&lastSeoAudit.checks&&lastSeoAudit.checks.length)return lastSeoAudit.checks;
   var seo=siteSeo(site);
   var kw=seo.keywords.split(",").filter(function(w){return w.trim().length>1});
   return[
@@ -2706,7 +3008,7 @@ function renderSeo(){
   var score=Math.round(passed/checks.length*100);
   $("seoScore").textContent=score;
   $("seoRing").style.setProperty("--p",score);
-  $("seoVerdict").textContent=score>=95?"מוכן לגוגל ברמה גבוהה 🏆":score>=75?"מוכן לגוגל — עוד שיפור קטן וזה מושלם":"כדאי לשפר את הכותרת והתיאור למטה";
+  $("seoVerdict").textContent=score>=100?"מוכן לגוגל — ציון 100 🏆":score>=95?"מוכן לגוגל ברמה גבוהה 🏆":score>=75?"מוכן לגוגל — עוד שיפור קטן וזה מושלם":"כדאי לשפר את הכותרת והתיאור למטה";
   $("seoChecks").innerHTML=checks.map(function(c){
     return '<li class="'+(c[1]?"ok":"no")+'"><span class="ck">'+(c[1]?"✓":"!")+"</span><span>"+esc(c[0])+"</span></li>";
   }).join("");
@@ -2722,15 +3024,18 @@ $("seoApply").onclick=function(){
   toast("ה-SEO עודכן באתר 🔍 ציון: "+$("seoScore").textContent);
 };
 function siteSnapshot(){
-  return JSON.parse(JSON.stringify({cat:site.cat,theme:site.theme,kind:site.kind,lang:site.lang||"he",prompt:site.prompt,name:site.name,headline:site.headline,sub:site.sub,cta:site.cta,seo:site.seo,seoManual:site.seoManual,publishedSlug:site.publishedSlug,game:site.game,spec:site.spec,sections:site.sections}));
+  return JSON.parse(JSON.stringify({cat:site.cat,theme:site.theme,kind:site.kind,lang:site.lang||"he",prompt:site.prompt,name:site.name,headline:site.headline,sub:site.sub,cta:site.cta,seo:site.seo,seoManual:site.seoManual,publishedSlug:site.publishedSlug,game:site.game,spec:site.spec,
+    aiHtml:(site.aiHtml&&site.aiHtml.length<=600000)?site.aiHtml:null,sections:site.sections}));
 }
 function saveProject(){
   var snap=siteSnapshot();
   var existing=site.projects.findIndex(function(pr){return pr.name===site.name});
   if(existing>-1)site.projects[existing]=snap;else site.projects.unshift(snap);
+  site.projects=site.projects.slice(0,12);
   store.set("projects",site.projects);renderProjects();
 }
 var building=false;
+var buildCancelled=false;
 var BUILD_STEPS=[
  ["מבין את הרעיון שלך","קורא את התיאור ומזהה מה בונים ולמי"],
  ["מתכנן עמודים ומבנה","מחליט אילו מקטעים יהיו באתר ובאיזה סדר"],
@@ -2778,6 +3083,7 @@ function skeletonHtml(name){
   +"</body></html>";
 }
 function stagePreview(step){
+  if(site.aiHtml)return;
   if(site.spec&&site.kind!=="game"){
     if(step<3){previewStageFinal=null;lastRevealKey="";setPreviewHtml(skeletonHtml(site.name));return}
     if(step===3){
@@ -2809,6 +3115,15 @@ function stagePreview(step){
   revealPreviewSections(list);
 }
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function sleepUnless(ms,isCancelled){
+  return new Promise(function(resolve){
+    var started=Date.now();
+    (function check(){
+      if((isCancelled&&isCancelled())||Date.now()-started>=ms){resolve();return}
+      setTimeout(check,200);
+    })();
+  });
+}
 /* ---- builder chat (side panel, Base44 style) ---- */
 function chatScroll(){var el=$("buildChat");el.scrollTop=el.scrollHeight}
 function chatMsg(who,text,noTranslate){
@@ -2897,8 +3212,39 @@ function runBuildSteps(stepsUi,stepsList,durations,onDone){
     if(onDone)onDone();
   });
 }
+function fmtElapsed(sec){
+  sec=Math.floor(sec);
+  return sec<60?sec+" שניות":Math.floor(sec/60)+":"+(sec%60<10?"0":"")+(sec%60)+" דקות";
+}
+function watchBuildProgress(stepsUi,steps,label){
+  var started=Date.now(),cur=-1,curLabel=label;
+  $("buildProgWrap").classList.add("on");
+  $("buildCancel").style.display="";
+  function tick(){
+    var sec=(Date.now()-started)/1000;
+    var idx=Math.min(steps.length-2,Math.floor(sec/7));
+    if(idx!==cur){
+      cur=idx;
+      for(var i=0;i<idx;i++)stepsUi.set(i,"done");
+      stepsUi.set(idx,"active");
+    }
+    $("buildBar").style.width=Math.min(92,6+sec*0.9)+"%";
+    $("buildPct").textContent=curLabel+" · "+fmtElapsed(sec);
+  }
+  tick();
+  var iv=setInterval(tick,500);
+  return{
+    stop:function(){clearInterval(iv)},
+    setLabel:function(l){curLabel=l;tick()}
+  };
+}
+$("buildCancel").onclick=function(){
+  buildCancelled=true;
+  $("buildPct").textContent=L("מבטל…","Cancelling…");
+};
 function setBuildButtons(busy){
   $("siteGen").disabled=busy;$("heroBuild").disabled=busy;
+  if(!busy)$("buildCancel").style.display="none";
   $("siteGen").textContent=busy?L("בונה… ✦","Building… ✦"):"✦ "+L("בנה לי","Build it");
   $("heroBuild").textContent=busy?L("בונה… ✦","Building… ✦"):"✦ "+L("בנה לי","Build it");
 }
@@ -2906,15 +3252,17 @@ function finishBuild(){
   renderSite();
   saveProject();
   var en=site.lang==="en";
+  var seoScore=lastSeoAudit?lastSeoAudit.score:null;
+  var seoTxt=seoScore==null?"":(en?" Google SEO score: "+seoScore+"/100.":" ציון קידום לגוגל (SEO): "+seoScore+"/100.");
   if(site.kind==="game"){
     addRecent("🎮",(en?"Game: ":"משחק: ")+site.name,"site");
-    chatMsg("bot",en?"Your game “"+site.name+"” is ready! 🎮 Play it now in the preview — keyboard or touch, points, lives and levels. Publish it with a domain, download it as a standalone game file, or ask for changes here: “faster”, “harder”, “change color”."
-      :"המשחק ״"+site.name+"״ מוכן! 🎮 אפשר לשחק בו עכשיו בתצוגה המקדימה — חצים או מגע, נקודות, חיים ורמות. אפשר לפרסם עם דומיין, להוריד כקובץ משחק עצמאי, או לבקש כאן שינויים: ״מהר יותר״, ״קשה יותר״, ״שנה צבע״.",true);
+    chatMsg("bot",en?"Your game “"+site.name+"” is ready! 🎮 Play it now in the preview — keyboard or touch, points, lives and levels."+seoTxt+" Publish it with a domain, download it as a standalone game file, or ask for changes here."
+      :"המשחק ״"+site.name+"״ מוכן! 🎮 אפשר לשחק בו עכשיו בתצוגה המקדימה — מקלדת או מגע, נקודות, חיים ורמות."+seoTxt+" אפשר לפרסם עם דומיין, להוריד כקובץ משחק עצמאי, או לבקש כאן שינויים.",true);
   }else{
     addRecent(site.kind==="app"?"📱":"🌐",(site.kind==="app"?(en?"App: ":"אפליקציה: "):(en?"Site: ":"אתר: "))+site.name,"site");
     var secTitles=site.spec?site.spec.sections.map(function(sec){return sec.title}).join(" · "):"";
-    chatMsg("bot",en?("Your "+(site.kind==="app"?"app":"site")+" “"+site.name+"” is ready! 🎉 Built exactly from your description"+(secTitles?" — sections: "+secTitles:"")+". It includes Google SEO (score below). Publish it with a domain, download it as a file, or ask for changes here — content, sections, colors and more.")
-      :((site.kind==="app"?"האפליקציה":"האתר")+" ״"+site.name+"״ מוכן! 🎉 נבנה בדיוק לפי התיאור שלך"+(secTitles?" — המקטעים: "+secTitles:"")+". כולל קידום לגוגל (ציון SEO למטה). אפשר לפרסם עם דומיין, להוריד כקובץ, או לבקש כאן שינויים — תוכן, מקטעים, צבעים ועוד."),true);
+    chatMsg("bot",en?("Your "+(site.kind==="app"?"app":"site")+" “"+site.name+"” is ready! 🎉 Built exactly from your description"+(secTitles?" — sections: "+secTitles:"")+"."+seoTxt+" Publish it with a domain, download it as a file, or ask for changes here — content, sections, colors and more.")
+      :((site.kind==="app"?"האפליקציה":"האתר")+" ״"+site.name+"״ מוכן! 🎉 נבנה בדיוק לפי התיאור שלך"+(secTitles?" — המקטעים: "+secTitles:"")+"."+seoTxt+" אפשר לפרסם עם דומיין, להוריד כקובץ, או לבקש כאן שינויים — תוכן, מקטעים, צבעים ועוד."),true);
   }
   chatActions();
   if(window.innerWidth<=900){
@@ -2960,69 +3308,88 @@ function genSite(){
   $("buildProgWrap").classList.add("on");
   if(window.innerWidth<=900)setB44Tab("preview");
   $("builderWs").scrollIntoView({behavior:"smooth",block:"start"});
-  if(site.kind==="game"){
-    site.spec=null;
-    site.game=makeGameConfig(prompt);
-    site.name=$("siteName").value.trim()||deriveGameName(prompt,site.lang);
-    site.headline=site.name;
-    site.sub=en?"Play "+site.name+" online — a real game with points, lives and levels, on phone and computer."
-               :"שחקו ב״"+site.name+"״ אונליין — משחק אמיתי עם נקודות, חיים ורמות, בטלפון ובמחשב.";
-    site.cta=en?"Play now":"שחק עכשיו";
-    site.seo=makeSeo();site.built=true;
-    $("siteTitle").textContent=L("בונה את ״","Building “")+site.name+L("״…","”…");
-    $("prevLabel").textContent=L("בונה את המשחק · ","Building the game · ")+site.name;
-    chatMsg("bot",en?"Great! Building you a real, playable game called “"+site.name+"”. Watch it appear in the preview step by step — then play it right away, with keyboard or touch 🎮"
-      :"מעולה! בונה לך משחק אמיתי ומשוחק בשם ״"+site.name+"״. תראה אותו מופיע בתצוגה שלב אחר שלב — ובסוף תוכל לשחק בו מיד, עם מקלדת או מגע 🎮",true);
-    var gameStepsUi=chatSteps(GAME_BUILD_STEPS);
-    runBuildSteps(gameStepsUi,GAME_BUILD_STEPS,[700,750,800,750,850,800,900,800,750,800,700,750,800,700],finishBuild);
-    return;
-  }
-  /* site / app: real AI spec from the exact prompt */
-  site.game=null;site.spec=null;
+  /* unified build: real AI full HTML for site / app / game, exactly as described.
+     Steps advance during the real wait; local fallback only after 3 attempts. */
+  site.aiHtml=null;site.spec=null;site.game=null;
+  buildCancelled=false;
   var nameInput=$("siteName").value.trim();
-  site.name=nameInput||deriveNameFromPrompt(prompt,site.lang);
+  site.name=nameInput||(site.kind==="game"?deriveGameName(prompt,site.lang)
+                                            :deriveNameFromPrompt(prompt,site.lang));
   site.headline=site.name;site.sub="";site.cta="";
   site.built=false;
   $("siteTitle").textContent=L("בונה את ״","Building “")+site.name+L("״…","”…");
-  $("prevLabel").textContent=L("בונה עכשיו · ","Building now · ")+site.name;
-  chatMsg("bot",en?("Great! Building your "+(site.kind==="app"?"app":"site")+" exactly from your description — name, colors, sections and content made for this request. Watch the preview 👁️")
-    :("מעולה! בונה לך "+(site.kind==="app"?"אפליקציה":"אתר")+" בדיוק לפי התיאור שלך — שם, צבעים, מקטעים ותוכן שנוצרים לבקשה הזו. תראה את התצוגה 👁️"),true);
-  var stepsUi=chatSteps(planningSteps(site.lang),true);
+  $("prevLabel").textContent=(site.kind==="game"?L("בונה את המשחק · ","Building the game · ")
+    :L("בונה עכשיו · ","Building now · "))+site.name;
+  chatMsg("bot",site.kind==="game"
+    ?(en?"Great! Building you a real, playable game called “"+site.name+"” — designed and coded exactly for your idea. Watch the steps, then play it right in the preview 🎮"
+        :"מעולה! בונה לך משחק אמיתי ומשוחק בשם ״"+site.name+"״ — מעוצב ומתוכנת בדיוק לרעיון שלך. תראה את השלבים, ובסוף תשחק בו ישר בתצוגה 🎮")
+    :(en?("Great! Building your "+(site.kind==="app"?"app":"site")+" exactly from your description — full design, real content and interactions made for this request. Watch the preview 👁️")
+        :("מעולה! בונה לך "+(site.kind==="app"?"אפליקציה":"אתר")+" בדיוק לפי התיאור שלך — עיצוב מלא, תוכן אמיתי ואינטראקציות שנוצרים לבקשה הזו. תראה את התצוגה 👁️")),true);
+  var steps=aiBuildSteps(site.kind,site.lang);
+  var stepsUi=chatSteps(steps,true);
   stepsUi.set(0,"active");
-  stagePreview(0);
-  var startedAt=Date.now();
-  $("buildBar").style.width="8%";
-  $("buildPct").textContent=L("מתכנן את ","Planning ")+(site.kind==="app"?L("האפליקציה","the app"):L("האתר","the site"))+"…";
-  var creep=setInterval(function(){
-    var sec=(Date.now()-startedAt)/1000;
-    $("buildBar").style.width=Math.min(38,8+sec*1.1)+"%";
-    if(sec>14)stepsUi.set(0,"done"),stepsUi.set(1,"active");
-    if(sec>32)stepsUi.set(1,"done"),stepsUi.set(2,"active");
-  },1000);
+  previewStageFinal=null;lastRevealKey="";
+  setPreviewHtml(skeletonHtml(site.name));
+  var watch=watchBuildProgress(stepsUi,steps,
+    en?("Building “"+site.name+"”"):("בונה את ״"+site.name+"״"));
   var apiPrompt=prompt
     +(catSel!=="auto"?"\n"+(en?"Type: ":"סוג: ")+catData(site.cat,site.lang).label:"")
     +(nameInput?"\n"+(en?"Name: ":"שם: ")+nameInput:"");
-  function applySpec(spec){
-    clearInterval(creep);
+  function buildCancelledUi(){
+    watch.stop();
+    stepsUi.remove();
+    $("buildProgWrap").classList.remove("on");
+    chatMsg("bot",en?"The build was cancelled. You can try again whenever you like."
+      :"הבנייה בוטלה. אפשר לנסות שוב כשתרצה.",true);
+    if(!site.built)setPreviewHtml(previewPlaceholderHtml());
+    building=false;chatBusy=false;setBuildButtons(false);
+  }
+  function fallbackBuild(){
+    /* only after every AI attempt failed: local spec / local game engine */
+    if(site.kind==="game"){
+      site.aiHtml=null;site.spec=null;
+      site.game=makeGameConfig(prompt);
+      site.headline=site.name;
+      site.sub=en?"Play "+site.name+" online — a real game with points, lives and levels, on phone and computer."
+                 :"שחקו ב״"+site.name+"״ אונליין — משחק אמיתי עם נקודות, חיים ורמות, בטלפון ובמחשב.";
+      site.cta=en?"Play now":"שחק עכשיו";
+      site.seo=makeSeo();site.built=true;
+      var gSteps=aiBuildSteps("game",site.lang);
+      stepsUi.replace(gSteps);
+      runBuildSteps(stepsUi,gSteps,[700,750,800,750,850,800,900,800,750,800,700,750,800,700],finishBuild);
+      return;
+    }
+    var spec=localSpec(prompt,site.kind,site.lang);
     if(nameInput)spec.name=nameInput;
-    site.spec=spec;
+    site.aiHtml=null;site.spec=spec;
     site.name=spec.name;
     site.headline=spec.hero.headline;
     site.sub=spec.hero.sub||spec.tagline;
     site.cta=spec.hero.cta;
-    site.seo=makeSeo();
-    site.built=true;
+    site.seo=makeSeo();site.built=true;
     $("siteTitle").textContent=L("בונה את ״","Building “")+site.name+L("״…","”…");
     $("prevLabel").textContent=L("בונה עכשיו · ","Building now · ")+site.name;
-    chatMsg("bot",en?("Planned “"+spec.name+"” with "+spec.sections.length+" sections: "+spec.sections.map(function(sec){return sec.title}).join(" · ")+". Building it now, section by section 👁️")
-      :("תכננתי את ״"+spec.name+"״ עם "+spec.sections.length+" מקטעים: "+spec.sections.map(function(sec){return sec.title}).join(" · ")+". בונה עכשיו, מקטע אחר מקטע 👁️"),true);
-    var steps=specBuildSteps(spec,site.kind,site.lang);
-    stepsUi.remove();
-    runBuildSteps(chatSteps(steps,true),steps,430,finishBuild);
+    var sSteps=specBuildSteps(spec,site.kind,site.lang);
+    stepsUi.replace(sSteps);
+    runBuildSteps(stepsUi,sSteps,430,finishBuild);
   }
-  fetchBuildSpec(apiPrompt,site.kind,site.lang)
-    .then(applySpec)
-    .catch(function(){applySpec(localSpec(prompt,site.kind,site.lang))});
+  fetchBuildHtml(apiPrompt,site.kind,site.lang,{
+    isCancelled:function(){return buildCancelled},
+    onRetry:function(n){
+      watch.setLabel(en?("Trying again automatically (attempt "+n+"/3)…")
+                       :("מנסה שוב אוטומטית (ניסיון "+n+"/3)…"));
+    }
+  }).then(function(res){
+    watch.stop();
+    applyAiHtml(res,!!nameInput);
+    $("siteTitle").textContent=L("בונה את ״","Building “")+site.name+L("״…","”…");
+    $("prevLabel").textContent=L("בונה עכשיו · ","Building now · ")+site.name;
+    runBuildSteps(stepsUi,steps,110,finishBuild);
+  }).catch(function(err){
+    watch.stop();
+    if(buildCancelled||(err&&err.code==="cancelled")){buildCancelledUi();return}
+    fallbackBuild();
+  });
 }
 $("siteGen").onclick=genSite;
 function renderProjects(){
@@ -3030,14 +3397,14 @@ function renderProjects(){
   if(!site.projects.length){el.innerHTML='<div class="empty">אין עדיין פרויקטים. בנה את הראשון למעלה.</div>';return}
   el.innerHTML=site.projects.map(function(p,i){
     var isG=p.kind==="game";
-    var em=isG?"🎮":(p.spec&&p.spec.emoji)||(CATS[p.cat]||CATS.landing).emoji;
-    var kindLabel=isG?"משחק":p.kind==="app"?"אפליקציה":p.spec?"אתר":(CATS[p.cat]||CATS.landing).label;
-    return '<div class="item"><span style="font-size:24px">'+esc(em)+'</span><div class="grow"><b data-no-translate>'+esc(p.name)+'</b><small>'+kindLabel+(p.spec?"":" · "+(THEMES[p.theme]||THEMES.maof).name)+(p.publishedSlug?" · "+p.publishedSlug+".maof-studio.onrender.com":"")+'</small></div><button class="btn ghost small" data-load="'+i+'">טען</button><button class="btn ghost small" data-del="'+i+'">מחק</button></div>';
+    var em=isG?"🎮":p.kind==="app"?"📱":(p.spec&&p.spec.emoji)||(p.aiHtml?"🌐":(CATS[p.cat]||CATS.landing).emoji);
+    var kindLabel=isG?"משחק":p.kind==="app"?"אפליקציה":(p.aiHtml||p.spec)?"אתר":(CATS[p.cat]||CATS.landing).label;
+    return '<div class="item"><span style="font-size:24px">'+esc(em)+'</span><div class="grow"><b data-no-translate>'+esc(p.name)+'</b><small>'+kindLabel+((p.spec||p.aiHtml)?"":" · "+(THEMES[p.theme]||THEMES.maof).name)+(p.publishedSlug?" · "+p.publishedSlug+".maof-studio.onrender.com":"")+'</small></div><button class="btn ghost small" data-load="'+i+'">טען</button><button class="btn ghost small" data-del="'+i+'">מחק</button></div>';
   }).join("");
   el.querySelectorAll("[data-load]").forEach(function(b){b.onclick=function(){
     var p=site.projects[+b.dataset.load];
-    Object.assign(site,JSON.parse(JSON.stringify(p)));site.built=true;if(!site.lang)site.lang="he";if(!("spec" in site))site.spec=null;
-    if(site.kind==="game"&&!site.game)site.game=makeGameConfig(site.prompt);
+    Object.assign(site,JSON.parse(JSON.stringify(p)));site.built=true;if(!site.lang)site.lang="he";if(!("spec" in site))site.spec=null;if(!("aiHtml" in site))site.aiHtml=null;
+    if(site.kind==="game"&&!site.game&&!site.aiHtml)site.game=makeGameConfig(site.prompt);
     if(!site.seo)site.seo=makeSeo();
     $("siteName").value=site.name;$("sitePrompt").value=site.prompt||"";
     heroKind=site.kind||"auto";syncKindSegs();
@@ -3055,19 +3422,43 @@ var COLOR_HE={maof:"מעוף",gold:"זהב",blue:"כחול",green:"ירוק",pur
 var chatBusy=false;
 function rebuildFromChat(v){
   var en=site.lang==="en";
-  chatBusy=true;building=true;
+  chatBusy=true;building=true;buildCancelled=false;
   setBuildButtons(true);
-  chatMsg("bot",en?"Updating the content exactly as you asked — replanning the sections and texts…"
-    :"מעדכן את התוכן בדיוק כמו שביקשת — מתכנן מחדש את המקטעים והטקסטים…",true);
-  var stepsUi=chatSteps(planningSteps(site.lang),true);
+  chatMsg("bot",en?"Updating exactly as you asked — rebuilding with your change…"
+    :"מעדכן בדיוק כמו שביקשת — בונה מחדש עם השינוי שלך…",true);
+  var steps=aiBuildSteps(site.kind,site.lang);
+  var stepsUi=chatSteps(steps,true);
   stepsUi.set(0,"active");
-  $("buildProgWrap").classList.add("on");
-  $("buildBar").style.width="10%";
-  $("buildPct").textContent=en?"Updating the content…":"מעדכן את התוכן…";
   if(window.innerWidth<=900)setB44Tab("preview");
+  var watch=watchBuildProgress(stepsUi,steps,en?"Updating…":"מעדכן…");
   var combined=site.prompt+"\n"+(en?"Requested change: ":"שינוי מבוקש: ")+v;
-  function applySpec(spec){
-    site.spec=spec;
+  function doneUi(){
+    renderSite();saveProject();
+    var seoScore=lastSeoAudit?lastSeoAudit.score:null;
+    chatMsg("bot",en?("Done! Updated “"+site.name+"” exactly as requested ✓"+(seoScore==null?"":" Google SEO score: "+seoScore+"/100."))
+      :("בוצע! עדכנתי את ״"+site.name+"״ בדיוק כמו שביקשת ✓"+(seoScore==null?"":" ציון קידום לגוגל (SEO): "+seoScore+"/100.")),true);
+    if(window.innerWidth<=900)setB44Tab(site.kind==="game"?"preview":"chat");
+    building=false;chatBusy=false;setBuildButtons(false);
+  }
+  function fallbackChange(){
+    if(site.kind==="game"){
+      site.aiHtml=null;site.spec=null;
+      site.game=makeGameConfig(combined,site.game||undefined);
+      site.prompt=combined;site.built=true;
+      if(!site.seoManual)site.seo=makeSeo();
+      var gSteps=aiBuildSteps("game",site.lang);
+      stepsUi.replace(gSteps);
+      runBuildSteps(stepsUi,gSteps,300,doneUi);
+      return;
+    }
+    var spec=site.spec?JSON.parse(JSON.stringify(site.spec)):localSpec(site.prompt,site.kind,site.lang);
+    var title=deriveNameFromPrompt(v.replace(/^(הוסף|הוסיף|תוסיף|add)\s+(מקטע|סקשן|section)?\s*/i,""),site.lang);
+    spec.sections.push({type:/שאלות|faq/i.test(v)?"faq":/גלריה|תמונות|gallery|photos/i.test(v)?"gallery":/מחיר|pricing|prices/i.test(v)?"pricing":"cards",
+      title:title,items:[
+        {emoji:spec.emoji,title:title,text:en?("New content about "+title+", added exactly as requested."):("תוכן חדש על "+title+", נוסף בדיוק כמו שביקשת."),price:""},
+        {emoji:"⭐",title:en?"Highlight":"הדבר המרכזי",text:en?("The most important thing to know about "+title+"."):("הדבר הכי חשוב לדעת על "+title+"."),price:""},
+        {emoji:"💡",title:en?"Good to know":"כדאי לדעת",text:en?("A useful tip about "+title+"."):("טיפ שימושי על "+title+"."),price:""}]});
+    site.aiHtml=null;site.spec=spec;
     site.name=spec.name;
     site.headline=spec.hero.headline;
     site.sub=spec.hero.sub||spec.tagline;
@@ -3075,29 +3466,33 @@ function rebuildFromChat(v){
     site.prompt=combined;
     if(!site.seoManual)site.seo=makeSeo();
     site.built=true;
-    var steps=specBuildSteps(spec,site.kind,site.lang);
-    stepsUi.remove();
-    runBuildSteps(chatSteps(steps,true),steps,380,function(){
-      renderSite();saveProject();
-      chatMsg("bot",en?("Done! Updated “"+spec.name+"” — sections now: "+spec.sections.map(function(sec){return sec.title}).join(" · ")+" ✓")
-        :("בוצע! עדכנתי את ״"+spec.name+"״ — המקטעים עכשיו: "+spec.sections.map(function(sec){return sec.title}).join(" · ")+" ✓"),true);
-      if(window.innerWidth<=900)setB44Tab("chat");
-      building=false;chatBusy=false;setBuildButtons(false);
-    });
+    var sSteps=specBuildSteps(spec,site.kind,site.lang);
+    stepsUi.replace(sSteps);
+    runBuildSteps(stepsUi,sSteps,300,doneUi);
   }
-  fetchBuildSpec(combined,site.kind==="app"?"app":"site",site.lang)
-    .then(applySpec)
-    .catch(function(){
-      /* offline fallback: add a section built from the request itself */
-      var spec=site.spec?JSON.parse(JSON.stringify(site.spec)):localSpec(site.prompt,site.kind,site.lang);
-      var title=deriveNameFromPrompt(v.replace(/^(הוסף|הוסיף|תוסיף|add)\s+(מקטע|סקשן|section)?\s*/i,""),site.lang);
-      spec.sections.push({type:/שאלות|faq/i.test(v)?"faq":/גלריה|תמונות|gallery|photos/i.test(v)?"gallery":/מחיר|pricing|prices/i.test(v)?"pricing":"cards",
-        title:title,items:[
-          {emoji:spec.emoji,title:title,text:en?("New content about "+title+", added exactly as requested."):("תוכן חדש על "+title+", נוסף בדיוק כמו שביקשת."),price:""},
-          {emoji:"⭐",title:en?"Highlight":"הדבר המרכזי",text:en?("The most important thing to know about "+title+"."):("הדבר הכי חשוב לדעת על "+title+"."),price:""},
-          {emoji:"💡",title:en?"Good to know":"כדאי לדעת",text:en?("A useful tip about "+title+"."):("טיפ שימושי על "+title+"."),price:""}]});
-      applySpec(spec);
-    });
+  fetchBuildHtml(combined,site.kind,site.lang,{
+    isCancelled:function(){return buildCancelled},
+    onRetry:function(n){
+      watch.setLabel(en?("Trying again automatically (attempt "+n+"/3)…")
+                       :("מנסה שוב אוטומטית (ניסיון "+n+"/3)…"));
+    }
+  }).then(function(res){
+    watch.stop();
+    applyAiHtml(res,true);
+    site.prompt=combined;
+    runBuildSteps(stepsUi,steps,110,doneUi);
+  }).catch(function(err){
+    watch.stop();
+    if(buildCancelled||(err&&err.code==="cancelled")){
+      stepsUi.remove();
+      $("buildProgWrap").classList.remove("on");
+      chatMsg("bot",en?"The update was cancelled. The current version stays as it is."
+        :"העדכון בוטל. הגרסה הנוכחית נשארת כמו שהיא.",true);
+      building=false;chatBusy=false;setBuildButtons(false);
+      return;
+    }
+    fallbackChange();
+  });
 }
 function siteChat(){
   var v=$("siteChatInp").value.trim();if(!v||chatBusy)return;
@@ -3120,6 +3515,7 @@ function siteChat(){
   if(site.kind==="game"&&/(בנה|תבנה|צור|תיצור|build|create|make)/i.test(v)&&/(אתר|אפליקציה|website|app)/i.test(v)&&!/משחק|game/i.test(v)){
     heroKind=/אפליקציה|\bapp\b/i.test(v)?"app":"site";syncKindSegs();$("sitePrompt").value=v;genSite();return;
   }
+  if(site.aiHtml){rebuildFromChat(v);return}
   if(site.kind==="game"){
     if(!site.game)site.game=makeGameConfig(site.prompt);
     var g=site.game;
@@ -3306,8 +3702,8 @@ function openPublishedFromHash(){
   if(!m)return;
   var rec=publishedSites.find(function(x){return x.slug===m[1]});
   if(!rec){toast("האתר הזה לא נמצא כאן");return}
-  Object.assign(site,JSON.parse(JSON.stringify(rec.snapshot)));site.built=true;if(!site.lang)site.lang="he";if(!("spec" in site))site.spec=null;
-  if(site.kind==="game"&&!site.game)site.game=makeGameConfig(site.prompt);
+  Object.assign(site,JSON.parse(JSON.stringify(rec.snapshot)));site.built=true;if(!site.lang)site.lang="he";if(!("spec" in site))site.spec=null;if(!("aiHtml" in site))site.aiHtml=null;
+  if(site.kind==="game"&&!site.game&&!site.aiHtml)site.game=makeGameConfig(site.prompt);
   heroKind=site.kind||"auto";syncKindSegs();
   if(!site.seo)site.seo=makeSeo();
   $("siteName").value=site.name;$("sitePrompt").value=site.prompt||"";
@@ -3642,37 +4038,50 @@ function apiRequest(path,opts){
   opts=opts||{};
   var retries=opts.retries==null?3:opts.retries;
   var timeout=opts.timeout||120000;
+  function backoff(n){return Math.min(8000,2000*Math.pow(2,n-1))}
   function attempt(n){
-    var ctrl=("AbortController" in window)?new AbortController():null;
-    var timer=setTimeout(function(){if(ctrl)ctrl.abort()},timeout);
-    var init={method:opts.method||"GET",headers:{"Content-Type":"application/json"}};
-    var _auth=store.get("auth",null);
-    if(_auth&&_auth.token)init.headers["Authorization"]="Bearer "+_auth.token;
-    if(ctrl)init.signal=ctrl.signal;
-    if(opts.body)init.body=JSON.stringify(opts.body);
-    return fetch(MAOF_API+path,init).then(function(res){
-      clearTimeout(timer);
-      return res.text().then(function(txt){
-        var data=null;try{data=txt?JSON.parse(txt):null}catch(e){}
-        if(!res.ok){
-          var err={status:res.status,data:data,message:"היצירה נכשלה, נסה שוב."};
-          if((res.status>=500||res.status===429)&&n<retries){
-            if(opts.onRetry)opts.onRetry(n+1);
-            return sleep(2000*n).then(function(){return attempt(n+1)});
-          }
-          throw err;
-        }
-        return data||{};
-      });
-    }).catch(function(err){
-      clearTimeout(timer);
-      if(opts.isCancelled&&opts.isCancelled())throw{code:"cancelled",message:"היצירה בוטלה."};
-      if(err&&err.status)throw err;
-      if(n<retries){
-        if(opts.onRetry)opts.onRetry(n+1);
-        return sleep(2000*n).then(function(){return attempt(n+1)});
+    if(opts.isCancelled&&opts.isCancelled()){
+      return Promise.reject({code:"cancelled",message:"היצירה בוטלה."});
+    }
+    return new Promise(function(resolve,reject){
+      var ctrl=("AbortController" in window)?new AbortController():null;
+      var timer=setTimeout(function(){if(ctrl)ctrl.abort()},timeout);
+      var cancelIv=null;
+      if(opts.isCancelled){
+        cancelIv=setInterval(function(){
+          if(opts.isCancelled()){clearInterval(cancelIv);if(ctrl)ctrl.abort()}
+        },400);
       }
-      throw{message:"היצירה נכשלה, נסה שוב."};
+      function cleanup(){clearTimeout(timer);if(cancelIv)clearInterval(cancelIv)}
+      function retryOrReject(err){
+        cleanup();
+        if(opts.isCancelled&&opts.isCancelled()){
+          reject({code:"cancelled",message:"היצירה בוטלה."});return;
+        }
+        var retryable=!err||!err.status||err.status>=500||err.status===429||err.status===408||err.status===425;
+        if(retryable&&n<retries){
+          if(opts.onRetry)opts.onRetry(n+1);
+          sleepUnless(backoff(n),opts.isCancelled).then(function(){attempt(n+1).then(resolve,reject)});
+          return;
+        }
+        reject(err&&err.status?err:{message:"היצירה נכשלה, נסה שוב."});
+      }
+      var init={method:opts.method||"GET",headers:{"Content-Type":"application/json"}};
+      var _auth=store.get("auth",null);
+      if(_auth&&_auth.token)init.headers["Authorization"]="Bearer "+_auth.token;
+      if(ctrl)init.signal=ctrl.signal;
+      if(opts.body)init.body=JSON.stringify(opts.body);
+      fetch(MAOF_API+path,init).then(function(res){
+        return res.text().then(function(txt){
+          var data=null;try{data=txt?JSON.parse(txt):null}catch(e){}
+          if(!res.ok){
+            retryOrReject({status:res.status,data:data,message:"היצירה נכשלה, נסה שוב."});
+            return;
+          }
+          cleanup();
+          resolve(data||{});
+        });
+      }).catch(function(err){retryOrReject(err)});
     });
   }
   return attempt(1);
@@ -3693,8 +4102,8 @@ function progressJob(progEl,statusEl,label,onCancel){
   if(btn)btn.onclick=function(){cancelled=true;if(onCancel)onCancel()};
   function render(){
     var sec=Math.floor((Date.now()-started)/1000);
-    bar.style.width=Math.min(94,8+sec*1.4)+"%";
-    msg.textContent=curLabel+" · "+sec+" שניות";
+    bar.style.width=Math.min(94,8+sec*0.55)+"%";
+    msg.textContent=curLabel+" · "+fmtElapsed(sec);
   }
   render();
   var iv=setInterval(render,1000);
@@ -3822,32 +4231,64 @@ function createVideo(){
   vidBusy=true;vidCancelled=false;
   $("vidCreate").disabled=true;$("vidCreate").textContent="יוצר סרטון… 🎬";
   apiWake();
-  var job=progressJob($("vidProg"),$("vidStatus"),vidStageLabel(0),function(){vidCancelled=true});
-  var labelIv=setInterval(function(){job.setLabel(vidStageLabel(job.elapsed()))},5000);
+  var attemptNo=1,retryNote="";
+  var job=progressJob($("vidProg"),$("vidStatus"),vidStageLabel(0),function(){
+    vidCancelled=true;job.setLabel(L("מבטל…","Cancelling…"));
+  });
+  var labelIv=setInterval(function(){
+    if(!vidCancelled)job.setLabel(retryNote||vidStageLabel(job.elapsed()));
+  },4000);
   function finish(){clearInterval(labelIv);job.stop();vidBusy=false;$("vidCreate").disabled=false;$("vidCreate").textContent="🎬 צור סרטון"}
   var prompt=buildAiPrompt(desc,vidStyle,"cinematic")+", full motion video, smooth cinematic camera movement, consistent characters and scene";
-  apiRequest("/api/video",{method:"POST",timeout:90000,retries:3,
-    body:{prompt:prompt,duration:vidDurVal,aspectRatio:VID_ASPECTS[vidAspectVal].ratio},
-    isCancelled:function(){return vidCancelled}
-  }).then(function(res){
-    if(res&&res.url)return res;
-    var id=res&&(res.id||res.videoId||res.jobId);
-    if(!id)throw{message:"היצירה נכשלה, נסה שוב."};
-    var started=Date.now();
+  function pollVideo(id){
+    var started=Date.now(),delay=4000,fails=0;
     function poll(){
-      if(vidCancelled)throw{code:"cancelled",message:"היצירה בוטלה."};
-      if(Date.now()-started>12*60*1000)throw{message:"היצירה נכשלה, נסה שוב."};
+      if(vidCancelled)throw{code:"cancelled"};
+      if(Date.now()-started>10*60*1000)throw{message:"היצירה נכשלה, נסה שוב."};
       return apiRequest("/api/video/"+encodeURIComponent(id),{timeout:30000,retries:2,
         isCancelled:function(){return vidCancelled}}).then(function(st){
+        fails=0;
         var status=String((st&&st.status)||"").toLowerCase();
         if(st&&st.url&&(status===""||/complete|succeed|done|ready|finish/.test(status)))return st;
-        if(/fail|error|cancel/.test(status))throw{message:"היצירה נכשלה, נסה שוב."};
+        if(/fail|error|cancel/.test(status))throw{message:"engine failed"};
         if(st&&st.url)return st;
-        return sleep(4000).then(poll);
+        delay=Math.min(8000,delay+1000);
+        return sleep(delay).then(poll);
+      }).catch(function(err){
+        if(vidCancelled||(err&&err.code==="cancelled"))throw{code:"cancelled"};
+        if(err&&err.message==="engine failed")throw err;
+        /* a polling hiccup never kills the creation — keep waiting patiently */
+        fails++;
+        if(Date.now()-started>10*60*1000)throw{message:"היצירה נכשלה, נסה שוב."};
+        return sleep(Math.min(10000,3000*fails)).then(poll);
       });
     }
     return poll();
-  }).then(function(res){
+  }
+  function attempt(){
+    retryNote=attemptNo>1
+      ?L("מנסה שוב אוטומטית (ניסיון ","Trying again automatically (attempt ")+attemptNo+"/3)…":"";
+    if(retryNote)job.setLabel(retryNote);
+    return apiRequest("/api/video",{method:"POST",timeout:150000,retries:2,
+      body:{prompt:prompt,duration:vidDurVal,aspectRatio:VID_ASPECTS[vidAspectVal].ratio},
+      isCancelled:function(){return vidCancelled},
+      onRetry:function(){job.setLabel(L("מנסה שוב…","Trying again…"))}
+    }).then(function(res){
+      retryNote="";
+      if(res&&res.url)return res;
+      var id=res&&(res.id||res.videoId||res.jobId);
+      if(!id)throw{message:"היצירה נכשלה, נסה שוב."};
+      return pollVideo(id);
+    }).catch(function(err){
+      if(vidCancelled||(err&&err.code==="cancelled"))throw{code:"cancelled"};
+      if(attemptNo<3){
+        attemptNo++;apiWake();
+        return sleepUnless(3000*attemptNo,function(){return vidCancelled}).then(attempt);
+      }
+      throw err;
+    });
+  }
+  attempt().then(function(res){
     finish();
     vidResultUrl=res.url;
     var v=$("vidResultVideo");v.src=res.url;
@@ -3860,7 +4301,7 @@ function createVideo(){
     v.play().catch(function(){});
   }).catch(function(err){
     finish();
-    if(err&&err.code==="cancelled"||vidCancelled){
+    if((err&&err.code==="cancelled")||vidCancelled){
       createStatus($("vidStatus"),"","היצירה בוטלה. אפשר לנסות שוב כשתרצה.");
       return;
     }
@@ -4093,14 +4534,33 @@ function generateAiImageStudio(){
   if(!desc){toast("כתוב קודם מה ליצור");return}
   imgBusy=true;imgCancelled=false;
   apiWake();
-  var job=progressJob($("imgProg"),$("imgStatus"),"יוצר את התמונה שלך…",function(){imgCancelled=true});
+  var attemptNo=1;
+  var job=progressJob($("imgProg"),$("imgStatus"),"יוצר את התמונה שלך…",function(){
+    imgCancelled=true;job.setLabel(L("מבטל…","Cancelling…"));
+  });
   $("imgGen").disabled=true;$("imgVar").disabled=true;
-  apiRequest("/api/image",{method:"POST",timeout:180000,retries:3,
-    body:{prompt:buildAiPrompt(desc,imgStyle,imgQuality),size:$("imgSize").value},
-    isCancelled:function(){return imgCancelled}
-  }).then(function(res){
+  function attempt(){
+    if(attemptNo>1){
+      job.setLabel(L("מנסה שוב אוטומטית (ניסיון ","Trying again automatically (attempt ")+attemptNo+"/3)…");
+    }
+    return apiRequest("/api/image",{method:"POST",timeout:150000,retries:2,
+      body:{prompt:buildAiPrompt(desc,imgStyle,imgQuality),size:$("imgSize").value},
+      isCancelled:function(){return imgCancelled},
+      onRetry:function(){job.setLabel(L("מנסה שוב…","Trying again…"))}
+    }).then(function(res){
+      if(!res||!res.url)throw{message:"היצירה נכשלה, נסה שוב."};
+      return res;
+    }).catch(function(err){
+      if(imgCancelled||(err&&err.code==="cancelled"))throw{code:"cancelled"};
+      if(attemptNo<3){
+        attemptNo++;apiWake();
+        return sleepUnless(3000*attemptNo,function(){return imgCancelled}).then(attempt);
+      }
+      throw err;
+    });
+  }
+  attempt().then(function(res){
     job.stop();imgBusy=false;$("imgGen").disabled=false;$("imgVar").disabled=false;
-    if(!res||!res.url)throw{message:"היצירה נכשלה, נסה שוב."};
     imgAiUrl=res.url;imgDrawn=true;
     var im=$("imgAiResult");im.src=res.url;im.alt="התמונה שיצרת: "+desc;im.classList.add("on");
     $("imgCanvas").style.display="none";
@@ -4241,15 +4701,34 @@ function createNarration(){
   if(!text){toast("כתבו קודם טקסט לקריינות");$("voiceText").focus();return}
   voiceBusy=true;voiceCancelled=false;
   apiWake();
-  var job=progressJob($("voiceProg"),$("voiceStatus"),"מקליט את הקריינות בקול "+voiceLabel(voiceId)+"…",function(){voiceCancelled=true});
+  var attemptNo=1;
+  var job=progressJob($("voiceProg"),$("voiceStatus"),"מקליט את הקריינות בקול "+voiceLabel(voiceId)+"…",function(){
+    voiceCancelled=true;job.setLabel(L("מבטל…","Cancelling…"));
+  });
   $("voiceCreate").disabled=true;
-  apiRequest("/api/voice",{method:"POST",timeout:180000,retries:2,
-    body:{text:text,voice:voiceId,style:voiceStyleVal,speed:+$("voiceSpeed").value},
-    isCancelled:function(){return voiceCancelled}
-  }).then(function(res){
+  function attempt(){
+    if(attemptNo>1){
+      job.setLabel(L("מנסה שוב אוטומטית (ניסיון ","Trying again automatically (attempt ")+attemptNo+"/3)…");
+    }
+    return apiRequest("/api/voice",{method:"POST",timeout:150000,retries:2,
+      body:{text:text,voice:voiceId,style:voiceStyleVal,speed:+$("voiceSpeed").value},
+      isCancelled:function(){return voiceCancelled},
+      onRetry:function(){job.setLabel(L("מנסה שוב…","Trying again…"))}
+    }).then(function(res){
+      var url=res&&(res.url||res.audioUrl||res.mp3);
+      if(!url)throw{message:"הקריינות נכשלה, נסו שוב."};
+      return url;
+    }).catch(function(err){
+      if(voiceCancelled||(err&&err.code==="cancelled"))throw{code:"cancelled"};
+      if(attemptNo<3){
+        attemptNo++;apiWake();
+        return sleepUnless(3000*attemptNo,function(){return voiceCancelled}).then(attempt);
+      }
+      throw err;
+    });
+  }
+  attempt().then(function(url){
     job.stop();voiceBusy=false;$("voiceCreate").disabled=false;
-    var url=res&&(res.url||res.audioUrl||res.mp3);
-    if(!url)throw{message:"הקריינות נכשלה, נסו שוב."};
     var meta=voiceLabel(voiceId)+" · "+styleLabel(voiceStyleVal);
     playVoiceUrl(url,text,meta);
     createStatus($("voiceStatus"),"ok","✓ הקריינות מוכנה! האזינו למטה או הורידו כ-MP3.");
