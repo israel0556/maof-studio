@@ -345,6 +345,85 @@ input,textarea,select{min-width:0;max-width:100%}
 .wave.playing i{opacity:1;animation:wavebar .9s ease-in-out infinite alternate}
 @keyframes wavebar{from{height:14%}to{height:96%}}
 audio.voice-player{width:100%;height:50px;border-radius:14px}
+/* ---- layout stability + mobile fixes (no overlaps, no jumps) ---- */
+html,body{overflow-x:clip}
+img,canvas,iframe,video{max-width:100%}
+.b44{overflow:hidden;overflow:clip;scroll-margin-top:10px}
+.topbar{flex-wrap:wrap}
+.studio-head>div{min-width:0}
+.studio-head h2{line-height:1.18;overflow-wrap:break-word}
+.kind-seg button{min-width:0}
+.b44-msgs{height:470px;flex:none;max-height:none;min-height:0}
+.b44-frame{height:min(84vh,860px);height:min(84dvh,860px);min-height:600px;flex:none}
+iframe.b44-iframe{height:100%;min-height:0}
+.b44-progwrap{display:block;height:42px;padding:9px 14px 0;visibility:hidden;opacity:0;transition:opacity .25s}
+.b44-progwrap.on{visibility:visible;opacity:1}
+#sitePubInfo{display:block!important;min-height:16px}
+.b44-composer{position:sticky;bottom:0;z-index:4;background:#0d1330;padding-bottom:max(12px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.user-menu{max-width:calc(100vw - 24px)}
+@media(max-width:980px){.topbar .badge{display:none}}
+@media(max-width:900px){
+ .b44-tabs{position:sticky;top:0;z-index:5;background:rgba(11,16,35,.97);backdrop-filter:blur(8px);padding:10px 12px;border-bottom:1px solid rgba(139,92,246,.25)}
+ .b44-msgs{height:min(44vh,400px);height:min(44dvh,400px);min-height:240px}
+ .b44-frame{height:min(74vh,620px);height:min(74dvh,620px);min-height:470px;padding:10px}
+}
+@media(max-width:680px){
+ .wrap{padding:14px 12px 64px}
+ .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 8px;padding:4px 0 12px;align-items:center}
+ .logo{font-size:20px;gap:9px;min-width:0}
+ .logo-mark{width:40px;height:40px;border-radius:12px;font-size:21px;flex:0 0 auto}
+ .logo small{font-size:9.5px}
+ .topbar-right{display:contents}
+ #authArea{grid-column:2;grid-row:1;justify-self:end;min-width:0}
+ .lang-switch{grid-column:1/-1;grid-row:2;width:100%}
+ .lang-switch button{flex:1;padding:9px 8px;min-height:42px}
+ .auth-btn{padding:10px 18px;font-size:14.5px;min-height:44px}
+ .user-chip-btn{max-width:172px;padding:5px 10px 5px 6px;font-size:14px;min-height:44px}
+ .hero{padding-top:18px}
+ .hero h1{font-size:clamp(36px,10.5vw,46px)}
+ .hero p{font-size:16px}
+ .prompt-card{padding:15px}
+ .prompt-card textarea{font-size:16.5px;min-height:70px}
+ .idea-chip{font-size:14px;padding:9px 14px}
+ .kind-seg button{font-size:13.5px;padding:10px 2px}
+ .build-big{font-size:19px;padding:15px;min-height:56px}
+ .back-btn{padding:10px 18px;font-size:15px;min-height:44px;margin-top:2px}
+ .studio-head{gap:10px;margin:16px 0 14px}
+ .studio-head .ic{width:46px;height:46px;font-size:24px;border-radius:14px}
+ .studio-head h2{font-size:clamp(23px,6.4vw,28px)}
+ .studio-head p{font-size:14.5px}
+ .b44{border-radius:20px}
+ .b44-top{padding:12px;gap:8px}
+ .b44-top .proj{flex:1 1 100%;min-width:0;font-size:17px}
+ .device-seg{flex:1 1 auto}
+ .device-seg button{flex:1;padding:7px 8px;font-size:13.5px;white-space:nowrap}
+ .b44-top .btn{flex:1 1 28%;padding:9px 8px;font-size:14px;white-space:nowrap}
+ .b44-tabs button{font-size:15px;padding:10px 6px}
+ .b44-controls{padding:14px}
+ .b44-msgs{padding:13px}
+ .bmsg{font-size:14.5px;max-width:94%}
+ .bstep{font-size:14px}
+ .b44-composer{padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+ .b44-composer .btn{padding:11px 17px}
+ .b44-prevbar{padding:9px 12px;font-size:13.5px}
+ .box{padding:16px}
+ .cols{gap:14px}
+ .seo-ring{width:72px;height:72px}
+ .card{padding:15px}
+ .card h3{font-size:17.5px}
+ .card p{font-size:12.5px}
+ .modal{padding:10px}
+ .publish-card{padding:24px 18px}
+ .toast{font-size:15px;padding:12px 18px}
+}
+@media(max-width:380px){
+ .kind-seg button{font-size:12.5px}
+ .device-seg button{font-size:12.5px;padding:7px 5px}
+ .b44-top .btn{font-size:13px;padding:9px 5px}
+ .b44-tabs button{font-size:14px}
+ .logo{font-size:18.5px}
+ .auth-btn{padding:10px 14px;font-size:14px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -368,11 +447,12 @@ audio.voice-player{width:100%;height:50px;border-radius:14px}
       <h1>מתארים במילים.<br><span class="g">מעוף בונה בשבילכם.</span></h1>
       <p>אפליקציות ואתרים מלאים בעברית, בלי לכתוב שורת קוד אחת. מתארים את הרעיון, רואים את הבנייה קורית לנגד העיניים, עורכים בצ'אט — ומפרסמים עם דומיין משלכם.</p>
       <div class="prompt-card">
-        <textarea id="heroPrompt" rows="3" aria-label="מה תרצה לבנות?" placeholder="מה תרצה לבנות? למשל: חנות אונליין לבגדי ילדים עם עגלת קניות..."></textarea>
+        <textarea id="heroPrompt" rows="3" aria-label="מה תרצה לבנות?" placeholder="מה תרצה לבנות? למשל: משחק חלל עם חללית ואויבים, או חנות אונליין לבגדי ילדים..."></textarea>
         <div class="kind-seg" id="heroKind" role="group" aria-label="סוג הבנייה">
           <button data-kind="auto" class="on">אוטומטי</button>
           <button data-kind="site">אתר</button>
           <button data-kind="app">אפליקציה</button>
+          <button data-kind="game">🎮 משחק</button>
         </div>
         <button class="build-big" id="heroBuild">✦ בנה לי</button>
       </div>
@@ -388,7 +468,7 @@ audio.voice-player{width:100%;height:50px;border-radius:14px}
   <!-- SITE BUILDER -->
   <section class="panel" id="panel-site">
     <button class="back-btn" data-back>→ חזרה לבית</button>
-    <div class="studio-head"><div class="ic">🌐</div><div><h2>בונה אתרים ואפליקציות</h2><p>מתארים בצ'אט שבצד, ורואים את האתר נבנה לנגד העיניים — שלב אחר שלב, עד לפרסום עם דומיין.</p></div></div>
+    <div class="studio-head"><div class="ic">🌐</div><div><h2>בונה אתרים, אפליקציות ומשחקים</h2><p>מתארים בצ'אט שבצד, ורואים את הבנייה לנגד העיניים — אתר, אפליקציה או משחק אמיתי שאפשר לשחק בו מיד בתצוגה, עד לפרסום עם דומיין.</p></div></div>
 
     <div class="b44" id="builderWs">
       <div class="b44-top">
@@ -409,16 +489,17 @@ audio.voice-player{width:100%;height:50px;border-radius:14px}
         <aside class="b44-chat on" id="b44Chat" aria-label="צ'אט הבנייה">
           <div class="b44-controls">
             <h3>✦ מה לבנות?</h3>
-            <textarea class="inp" id="sitePrompt" rows="3" placeholder="לדוגמה: אתר למאמן כושר אישי עם מחירים והרשמה לאימון ניסיון"></textarea>
-            <div class="kind-seg" id="siteKindSeg" role="group" aria-label="אתר או אפליקציה" style="margin:12px 0">
+            <textarea class="inp" id="sitePrompt" rows="3" placeholder="לדוגמה: משחק חלל עם חללית, אויבים ונקודות — או אתר למאמן כושר עם מחירים"></textarea>
+            <div class="kind-seg" id="siteKindSeg" role="group" aria-label="אתר, אפליקציה או משחק" style="margin:12px 0">
               <button data-kind="auto" class="on">אוטומטי</button>
               <button data-kind="site">אתר</button>
               <button data-kind="app">אפליקציה</button>
+              <button data-kind="game">🎮 משחק</button>
             </div>
             <button class="build-big" id="siteGen">✦ בנה לי</button>
             <details>
               <summary>הגדרות נוספות — שם, סוג וצבעים</summary>
-              <label class="f" for="siteName">שם העסק / האתר</label>
+              <label class="f" for="siteName">שם העסק / האתר / המשחק</label>
               <input class="inp" id="siteName" placeholder="יושלם אוטומטית אם תשאיר ריק">
               <label class="f" for="siteCat">סוג האתר</label>
               <select class="inp" id="siteCat">
@@ -436,7 +517,7 @@ audio.voice-player{width:100%;height:50px;border-radius:14px}
           </div>
           <div class="b44-msgs" id="buildChat" aria-live="polite"></div>
           <div class="b44-composer">
-            <input class="inp" id="siteChatInp" placeholder="בקש שינוי… למשל: שנה צבע לסגול">
+            <input class="inp" id="siteChatInp" placeholder="בקש שינוי… למשל: שנה צבע לסגול, או במשחק: מהר יותר">
             <button class="btn" id="siteChatBtn">שלח</button>
           </div>
         </aside>
@@ -447,7 +528,7 @@ audio.voice-player{width:100%;height:50px;border-radius:14px}
             <div class="b44-proglabel" id="buildPct"></div>
           </div>
           <div class="b44-frame">
-            <iframe class="b44-iframe" id="sitePreview" title="תצוגה מקדימה של האתר" sandbox="allow-scripts"></iframe>
+            <iframe class="b44-iframe" id="sitePreview" title="תצוגה מקדימה" sandbox="allow-scripts"></iframe>
           </div>
         </div>
       </div>
@@ -819,7 +900,7 @@ var I18N_EXACT={
 "איטית":"Slow","רגילה":"Normal","מהירה":"Fast","מהירה מאוד":"Very fast","סגור":"Close","שם":"Name","סיסמה":"Password",
 "אימייל":"Email","רקע":"Background","פילטר":"Filter","בהירות":"Brightness","ניגודיות":"Contrast","צבעוניות":"Saturation",
 "מסגרת":"Frame","סגנון":"Style","פורמט":"Format","אורך":"Duration","איכות":"Quality","תבנית":"Template","צבעים":"Colors",
-"אישיות":"Personality","וריאציה":"Variation","אוטומטי":"Automatic","שלום":"Hello","חנות":"Shop","מסעדה":"Restaurant",
+"אישיות":"Personality","וריאציה":"Variation","אוטומטי":"Automatic","שלום":"Hello","חנות":"Shop","מסעדה":"Restaurant","משחק":"Game","🎮 משחק":"🎮 Game",
 "כושר":"Fitness","נדל״ן":"Real Estate","תיק עבודות":"Portfolio","דף נחיתה":"Landing Page",
 "הפרויקטים שלי":"My projects","הבוטים שלי":"My bots","קריינויות אחרונות":"Recent narrations"
 };
@@ -1125,6 +1206,43 @@ var I18N={
 "הקובץ ירד להורדות ✓":"Downloaded to your downloads ✓",
 "מוריד את הקובץ…":"Downloading your file…",
 "הקובץ נפתח — שמור אותו מהתפריט להורדות":"The file opened — save it from the menu to your downloads",
+/* game builder */
+"מה תרצה לבנות? למשל: משחק חלל עם חללית ואויבים, או חנות אונליין לבגדי ילדים...":"What would you like to build? For example: a space game with a spaceship and enemies, or an online kids' clothing store...",
+"בונה אתרים, אפליקציות ומשחקים":"Website, App & Game Builder",
+"מתארים בצ'אט שבצד, ורואים את הבנייה לנגד העיניים — אתר, אפליקציה או משחק אמיתי שאפשר לשחק בו מיד בתצוגה, עד לפרסום עם דומיין.":"Describe it in the side chat and watch it being built — a website, an app, or a real game you can play right in the preview, all the way to publishing with a domain.",
+"מתארים בצ'אט שבצד ורואים את הבנייה שלב אחר שלב — אתר, אפליקציה או משחק משוחק, עם SEO לגוגל ופרסום עם דומיין.":"Describe it in the side chat and watch it being built step by step — a website, an app or a playable game, with Google SEO and publishing on your own domain.",
+"לדוגמה: משחק חלל עם חללית, אויבים ונקודות — או אתר למאמן כושר עם מחירים":"For example: a space game with a spaceship, enemies and points — or a fitness coach website with pricing",
+"אתר, אפליקציה או משחק":"Website, app or game",
+"שם העסק / האתר / המשחק":"Business / site / game name",
+"בקש שינוי… למשל: שנה צבע לסגול, או במשחק: מהר יותר":"Ask for a change… e.g. change the color to purple, or in a game: faster",
+"משחק חלל עם חללית, אויבים ונקודות":"Space game with a spaceship, enemies and points",
+"🎮 שחק עכשיו":"🎮 Play now",
+"המשחק":"The game","משחק ":"game ","במשחק":"in the game",
+"בונה את המשחק":"Building the game","המשחק מוכן":"The game is ready","המשחק נבנה":"The game was built",
+"מעדכן את המשחק":"Updating the game","מהירות המשחק":"Game speed","קושי המשחק":"Game difficulty",
+"היי! אני מעוף ✦ תאר לי איזה אתר, אפליקציה או משחק לבנות — בתיבה למעלה או כאן בצ'אט — ואבנה אותו לנגד העיניים, שלב אחר שלב. למשל ״משחק חלל עם חללית ואויבים״. אחרי הבנייה אפשר לבקש כאן שינויים, כמו ״שנה צבע לסגול״ או במשחק ״מהר יותר״.":"Hi! I'm Maof ✦ Tell me what website, app or game to build — in the box above or right here in chat — and I'll build it before your eyes, step by step. For example “a space game with a spaceship and enemies”. After the build you can ask for changes here, like “change the color to purple” or, in a game, “faster”.",
+"מעולה! בונה לך משחק אמיתי ומשוחק בשם ״":"Great! Building you a real, playable game called “",
+"״. תראה אותו מופיע בתצוגה שלב אחר שלב — ובסוף תוכל לשחק בו מיד, עם מקלדת או מגע 🎮":"”. Watch it appear in the preview step by step — and at the end you can play it right away, with keyboard or touch 🎮",
+" מוכן! 🎮 אפשר לשחק בו עכשיו בתצוגה המקדימה — חצים או מגע, נקודות, חיים ורמות. אפשר לפרסם עם דומיין, להוריד כקובץ משחק עצמאי, או לבקש כאן שינויים: ״מהר יותר״, ״קשה יותר״, ״שנה צבע״.":" is ready! 🎮 You can play it now in the preview — arrows or touch, points, lives and levels. Publish it with a domain, download it as a standalone game file, or ask for changes here: “faster”, “harder”, “change the color”.",
+"לא הבנתי את הבקשה. נסה למשל: ״מהר יותר״, ״איטי יותר״, ״קשה יותר״, ״קל יותר״, ״שנה צבע לסגול״, ״הוסף חיים״.":"I didn't understand that. Try for example: “faster”, “slower”, “harder”, “easier”, “change the color to purple”, “add lives”.",
+"המהירות עלתה":"Speed increased","המהירות ירדה":"Speed decreased","הקושי עלה":"Difficulty increased","הקושי ירד":"Difficulty decreased",
+"נוספו חיים":"Extra lives added","שם המשחק עודכן":"Game name updated","הנושא שונה":"Theme changed","הצבע שונה ל":"Color changed to ",
+"קודם בנה אתר או משחק, ואז נפרסם עם דומיין 🎉":"First build a site or a game, then we'll publish it with a domain 🎉",
+"ברוך הבא למשחק ״":"Welcome to the game “",
+"מבין את רעיון המשחק":"Understanding the game idea","קורא את התיאור ומזהה איזה משחק בונים":"Reading the description and identifying the game",
+"מתכנן את חוקי המשחק":"Planning the game rules","נקודות, חיים, רמות ומהירות שעולה":"Points, lives, levels and rising speed",
+"בוחר נושא וצבעים":"Choosing theme and colors","עולם המשחק, הדמות והאויבים":"The game world, hero and enemies",
+"יוצר את הדמות הראשית":"Creating the main character","השחקן שאתה שולט בו":"The player you control",
+"בונה את מגרש המשחק":"Building the game arena","רקע חי שזז עם המשחק":"A living background that moves with the game",
+"מחבר שליטה במקלדת ומגע":"Wiring keyboard and touch controls","חצים, WASD, גרירה וכפתורי מגע":"Arrows, WASD, dragging and touch buttons",
+"מוסיף אויבים ומכשולים":"Adding enemies and obstacles","שמגיעים מהר יותר בכל רמה":"Arriving faster every level",
+"מוסיף פרסים ונקודות":"Adding rewards and points","אוספים, מרוויחים ועולים רמה":"Collect, earn and level up",
+"מוסיף חיים והתנגשויות":"Adding lives and collisions","פגיעה מורידה חיים — שלושה ונגמר":"A hit costs a life — three and it's over",
+"מוסיף צלילים ואפקטים":"Adding sounds and effects","צלילי ירי, איסוף ופיצוץ":"Shoot, collect and explosion sounds",
+"בונה מסך התחלה וסיום":"Building start and game-over screens","עם כפתור שחק שוב":"With a play-again button",
+"מגדיר קידום לגוגל (SEO) למשחק":"Setting up Google SEO for the game","כותרת, תיאור ומילות מפתח":"Title, description and keywords",
+"בודק משחק בנייד":"Checking gameplay on mobile","כפתורי מגע ותצוגה מושלמת בטלפון":"Touch buttons and a perfect phone view",
+"מסיים ובודק שאפשר לשחק":"Finishing and checking it's playable","בדיקה אחרונה של שליטה ונקודות":"Final check of controls and scoring",
 /* generic fragments (longer phrases above win) */
 "מעוף AI":"Maof AI","מעוף":"Maof"
 };
@@ -1406,7 +1524,7 @@ function addRecent(icon,title,studio,url){try{recent.unshift({icon:icon,title:ti
 /* ---------- navigation ---------- */
 var STUDIOS=[
  {id:"home",icon:"🏠",name:"בית"},
- {id:"site",icon:"🌐",name:"בונה אתרים ואפליקציות",desc:"מתארים בצ'אט שבצד ורואים את האתר נבנה שלב אחר שלב — עם SEO לגוגל ופרסום עם דומיין."},
+ {id:"site",icon:"🌐",name:"בונה אתרים, אפליקציות ומשחקים",desc:"מתארים בצ'אט שבצד ורואים את הבנייה שלב אחר שלב — אתר, אפליקציה או משחק משוחק, עם SEO לגוגל ופרסום עם דומיין."},
  {id:"avatar",icon:"🧑‍🎨",name:"יוצר אווטאר",desc:"העלה סלפי וקבל אווטאר של בן אדם אמיתי — רקע יוקרתי, שיפור תאורה ומסגרת זהב, להורדה כ-PNG."},
  {id:"video",icon:"🎬",name:"יוצר סרטונים",desc:"סרטון מלא בכל נושא — סיפור, משפחה, טבע, חיות, חלל ועוד. מתארים במילים ומקבלים סרטון להורדה."},
  {id:"image",icon:"🖼️",name:"יוצר תמונות",desc:"תמונת AI ברמה גבוהה בכל סגנון ויחס גובה־רוחב, עם שדרוג איכות אוטומטי, וריאציות והורדה."},
@@ -1434,6 +1552,7 @@ document.querySelectorAll("#heroKind button,#siteKindSeg button").forEach(functi
   b.onclick=function(){heroKind=b.dataset.kind;syncKindSegs()};
 });
 var IDEAS=[
+ "משחק חלל עם חללית, אויבים ונקודות",
  "חנות אונליין לבגדי ילדים עם עגלת קניות",
  "אפליקציית כושר עם מעקב אימונים",
  "אתר למסעדה עם תפריט והזמנת שולחן",
@@ -1441,6 +1560,7 @@ var IDEAS=[
  "אתר נדל\"ן עם דירות למכירה"
 ];
 var IDEAS_EN=[
+ "Space game with a spaceship, enemies and points",
  "Online kids' clothing store with a shopping cart",
  "Fitness app with workout tracking",
  "Restaurant website with a menu and table reservations",
@@ -1452,7 +1572,7 @@ $("ideaChips").querySelectorAll(".idea-chip").forEach(function(b){
   b.onclick=function(){
     var prompt=(LANG==="en"?IDEAS_EN:IDEAS)[+b.dataset.idea];
     $("heroPrompt").value=prompt;
-    heroKind=/אפליקצי|\bapp\b/i.test(prompt)?"app":"auto";syncKindSegs();
+    heroKind=detectGame(prompt)?"game":/אפליקצי|\bapp\b/i.test(prompt)?"app":"auto";syncKindSegs();
     startHeroBuild();
   };
 });
@@ -1513,12 +1633,13 @@ function detectCat(p){
   if(/תיק עבודות|מעצב|צלם|אמן|פורטפוליו|portfolio|designer|photographer|artist/i.test(p))return"portfolio";
   return"landing";
 }
-var site={cat:"landing",theme:"maof",kind:"auto",lang:"he",prompt:"",name:"",headline:"",sub:"",cta:"",seo:null,seoManual:false,publishedSlug:"",sections:{features:true,items:true,gallery:true,pricing:true,contact:true},built:false,html:"",projects:store.get("projects",[])};
+var site={cat:"landing",theme:"maof",kind:"auto",lang:"he",prompt:"",name:"",headline:"",sub:"",cta:"",seo:null,seoManual:false,publishedSlug:"",game:null,sections:{features:true,items:true,gallery:true,pricing:true,contact:true},built:false,html:"",projects:store.get("projects",[])};
 $("siteColors").innerHTML=Object.keys(THEMES).map(function(k){
   return '<button class="sw'+(k==="maof"?" on":"")+'" data-theme="'+k+'" title="'+THEMES[k].name+'" style="background:linear-gradient(135deg,'+THEMES[k].main2+","+THEMES[k].main+')"></button>';
 }).join("");
 $("siteColors").querySelectorAll("[data-theme]").forEach(function(b){b.onclick=function(){
   site.theme=b.dataset.theme;
+  if(site.game){site.game.accent=THEMES[site.theme].main;site.game.accent2=THEMES[site.theme].main2}
   $("siteColors").querySelectorAll(".sw").forEach(function(x){x.classList.toggle("on",x===b)});
   if(site.built)renderSite();
 }});
@@ -1588,6 +1709,10 @@ function buildSiteHtml(s){
   +".phone-nav .on{background:"+t.main+";color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;margin-top:-8px;font-size:18px}"
   +".app-note{text-align:center;color:"+t.muted+";max-width:520px;margin:20px auto 0;line-height:1.65}"
   +"footer{text-align:center;padding:34px;color:"+t.muted+";border-top:1px solid "+t.main+"2e}"
+  +"html,body{overflow-x:clip}img{max-width:100%}"
+  +"@media(max-width:640px){nav{flex-wrap:wrap;gap:8px;padding:13px 18px}.logo{font-size:19px}nav a{margin-inline-start:12px;font-size:15px}"
+  +".hero{padding:48px 20px 44px}.hero h1{font-size:34px}.hero p{font-size:17px}section{padding:40px 18px}h2{font-size:27px}"
+  +".grid{grid-template-columns:1fr}.price-card.hot{transform:none}.card{padding:22px 18px}}"
   +"@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1}}.hero>*{animation:up .7s ease both}.card{animation:up .6s ease both}"
   +"</style></head><body>"
   +'<nav><div class="logo">'+c.emoji+" "+esc(s.name)+'</div><div><a href="#top">'+SL("בית","Home")+'</a><a href="#contact">'+SL("צור קשר","Contact")+'</a></div></nav>'
@@ -1595,10 +1720,527 @@ function buildSiteHtml(s){
   +feats+items+gallery+appShow+pricing+contact+"</main>"
   +"<footer>"+esc(s.name)+" © "+new Date().getFullYear()+" · "+SL("נבנה עם מעוף AI סטודיו","Built with Maof AI Studio")+"</footer></body></html>";
 }
+/* ================= GAME BUILDER (real playable HTML5 games) ================= */
+var GAME_THEMES={
+ space:{label:"חלל",labelEn:"Space",mode:"shooter",hero:"🚀",enemies:["👾","🛸","☄️"],collects:["⭐","💎","🔮"],bg1:"#030712",bg2:"#1e1b4b",accent:"#22d3ee",accent2:"#8b5cf6",ground:"stars"},
+ race:{label:"מרוץ",labelEn:"Racing",mode:"race",hero:"🏎️",enemies:["🚧","🚗","🛢️"],collects:["🪙","⭐","⛽"],bg1:"#0f172a",bg2:"#334155",accent:"#f59e0b",accent2:"#ef4444",ground:"road"},
+ fruit:{label:"פירות",labelEn:"Fruit",mode:"catch",hero:"🧺",enemies:["💣"],collects:["🍎","🍌","🍇","🍓","🍊","🍉"],bg1:"#052e16",bg2:"#166534",accent:"#4ade80",accent2:"#facc15",ground:"garden"},
+ ocean:{label:"ים",labelEn:"Ocean",mode:"shooter",hero:"🐠",enemies:["🦈","🐙","🦑"],collects:["🐚","⭐","🫧"],bg1:"#082f49",bg2:"#0369a1",accent:"#38bdf8",accent2:"#2dd4bf",ground:"bubbles"},
+ snake:{label:"נחש",labelEn:"Snake",mode:"snake",hero:"🐍",enemies:[],collects:["🍎","🍓","⭐"],bg1:"#052e16",bg2:"#14532d",accent:"#4ade80",accent2:"#a3e635",ground:"garden"},
+ gems:{label:"אבני חן",labelEn:"Gems",mode:"catch",hero:"🧺",enemies:["💣","🪨"],collects:["💎","💠","🔮","⭐"],bg1:"#2e1065",bg2:"#581c87",accent:"#c084fc",accent2:"#22d3ee",ground:"stars"},
+ dino:{label:"דינוזאור",labelEn:"Dino",mode:"race",hero:"🦖",enemies:["🌵","🪨","🌋"],collects:["🍖","🥚","⭐"],bg1:"#451a03",bg2:"#92400e",accent:"#fbbf24",accent2:"#f97316",ground:"road"},
+ cat:{label:"חתול",labelEn:"Cat",mode:"catch",hero:"🐱",enemies:["🐶","💣"],collects:["🐟","🧶","⭐"],bg1:"#3b0764",bg2:"#7e22ce",accent:"#f472b6",accent2:"#facc15",ground:"stars"},
+ wizard:{label:"קוסם",labelEn:"Wizard",mode:"shooter",hero:"🧙",enemies:["🧟","👻","🦇"],collects:["🔮","⭐","🧪"],bg1:"#111827",bg2:"#312e81",accent:"#a78bfa",accent2:"#f472b6",ground:"stars"}
+};
+function detectGame(prompt){
+  var p=String(prompt||"");
+  var strong=/משחק|לשחק|גיימינג|ארקייד|\bgame\b|\bgaming\b|arcade|playable/i.test(p);
+  var weak=/מרוץ|מירוץ|נחש|פאזל|יריות|חללית|אסטרואיד|פונג|טטריס|קפיצה|קפיצות|לקפוץ|תפוס|איסוף כוכבים|אויבים|מפלצות|racing|race car|snake|puzzle|shooter|shooting|platformer|jump|tetris|pong|space invaders/i.test(p);
+  if(!strong&&!weak)return false;
+  /* a website ABOUT games/races is still a website */
+  if(!strong&&/אתר|דף נחיתה|חנות|website|landing page|online store/i.test(p))return false;
+  if(strong&&/^\s*(אתר|דף נחיתה|חנות|website|landing page|store)\b/i.test(p)&&!/בנה|צור|תבנה|תיצור|build|create|make/i.test(p))return false;
+  return true;
+}
+function detectGameTheme(prompt){
+  var p=String(prompt||"");
+  if(/נחש|snake/i.test(p))return"snake";
+  if(/מרוץ|מירוץ|מכונית|מכוניות|אופנוע|racing|race|car|moto/i.test(p))return"race";
+  if(/פירות|פרי|תפוח|בננה|fruit|apple/i.test(p))return"fruit";
+  if(/חלל|חללית|כוכב|חייזר|אסטרואיד|space|alien|asteroid/i.test(p))return"space";
+  if(/(^|\s)ים(\s|$)|דג|כריש|אוקיינוס|מתחת למים|ocean|fish|shark/i.test(p))return"ocean";
+  if(/דינוזאור|דינו|dino/i.test(p))return"dino";
+  if(/חתול|cat\b/i.test(p))return"cat";
+  if(/קוסם|קסם|מפלצת|זומבי|wizard|magic|zombie|monster/i.test(p))return"wizard";
+  if(/פאזל|אבני חן|יהלום|puzzle|gem|diamond/i.test(p))return"gems";
+  return"space";
+}
+function makeGameConfig(prompt,keep){
+  var key=detectGameTheme(prompt),t=GAME_THEMES[key];
+  var cfg={theme:key,mode:t.mode,hero:t.hero,enemies:t.enemies.slice(),collects:t.collects.slice(),
+    bg1:t.bg1,bg2:t.bg2,accent:t.accent,accent2:t.accent2,ground:t.ground,
+    speed:1,difficulty:1,lives:3};
+  if(keep){cfg.speed=keep.speed||1;cfg.difficulty=keep.difficulty||1;cfg.lives=keep.lives||3}
+  if(/קשה|מאתגר|hard|difficult|challenge/i.test(prompt))cfg.difficulty=1.35;
+  if(/קל|לילדים|easy|kids/i.test(prompt)){cfg.difficulty=0.75;cfg.lives=5}
+  if(/מהיר|fast/i.test(prompt))cfg.speed=1.3;
+  return cfg;
+}
+function deriveGameName(prompt,lang){
+  var p=String(prompt||"").replace(/\s+/g," ").trim();
+  var m=p.match(/בשם\s+["״]?([^"״,.]+)/);if(m)return m[1].trim();
+  m=p.match(/named\s+["']?([^"',.]+)/i);if(m)return m[1].trim();
+  var clean=p.replace(/^(בבקשה\s+)?(בנה|תבנה|צור|תיצור|עשה|תעשה|אני רוצה|בא לי|build|create|make|i want)\s+(לי\s+)?/i,"")
+             .replace(/\s+(עם|with)\s+.*$/i,"").replace(/[.!]+$/,"").trim();
+  if(clean.length>=3&&clean.length<=42&&!/^(לשחק|משחק|game|play)$/i.test(clean))return clean.charAt(0).toUpperCase()+clean.slice(1);
+  var t=GAME_THEMES[detectGameTheme(p)];
+  return lang==="en"?t.labelEn+" Game":"משחק "+t.label;
+}
+/* The engine below is embedded verbatim into the generated game file,
+   so it must stay fully self-contained (no outside references). */
+function maofGameEngine(cfg){
+  var cv=document.getElementById("gameCanvas"),ctx=cv.getContext("2d");
+  var W=880,H=660;cv.width=W;cv.height=H;
+  var L=cfg.labels;
+  var scoreEl=document.getElementById("gScore"),livesEl=document.getElementById("gLives"),
+      levelEl=document.getElementById("gLevel"),bestEl=document.getElementById("gBest"),
+      overlay=document.getElementById("gOverlay"),ovTitle=document.getElementById("gOvTitle"),
+      ovText=document.getElementById("gOvText"),ovBtn=document.getElementById("gOvBtn"),
+      pauseBtn=document.getElementById("gPause"),muteBtn=document.getElementById("gMute");
+  var state="ready",score=0,best=0,lives=cfg.lives,level=1,time=0,shake=0,invuln=0,flash="",flashT=0;
+  var player={x:W/2,y:H-110,r:34};
+  var enemies=[],bullets=[],items=[],parts=[],bgDots=[];
+  var keys={},touch={},pointer=null,spawnT=0,itemT=1.2,shootT=0,lastTs=0;
+  var snake=null,food=null,cell=44,cols=Math.floor(W/cell),rows=Math.floor(H/cell),stepT=0;
+  var AC=null,muted=false;
+  for(var i=0;i<110;i++)bgDots.push({x:Math.random()*W,y:Math.random()*H,s:1+Math.random()*2.6,v:14+Math.random()*46});
+  function beep(f,d,type,vol){
+    if(muted)return;
+    try{
+      if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
+      if(AC.state==="suspended")AC.resume();
+      var o=AC.createOscillator(),g=AC.createGain();
+      o.type=type||"sine";o.frequency.value=f;
+      g.gain.setValueAtTime(vol||0.08,AC.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+(d||0.12));
+      o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(d||0.12));
+    }catch(e){}
+  }
+  function hud(){
+    scoreEl.textContent=score;levelEl.textContent=level;bestEl.textContent=best;
+    var hearts="";for(var i=0;i<Math.max(0,lives);i++)hearts+="❤️";
+    livesEl.textContent=hearts||"💔";
+  }
+  function showOverlay(title,text,btn){
+    ovTitle.textContent=title;ovText.textContent=text;ovBtn.textContent=btn;
+    overlay.classList.add("on");
+  }
+  function hideOverlay(){overlay.classList.remove("on")}
+  function resetSnake(){
+    snake={cells:[{x:10,y:8},{x:9,y:8},{x:8,y:8}],dx:1,dy:0,ndx:1,ndy:0};
+    placeFood();stepT=0;
+  }
+  function placeFood(){
+    while(true){
+      food={x:Math.floor(Math.random()*cols),y:Math.floor(Math.random()*rows),
+            em:cfg.collects[Math.floor(Math.random()*cfg.collects.length)]};
+      var clash=false;
+      for(var i=0;i<snake.cells.length;i++)if(snake.cells[i].x===food.x&&snake.cells[i].y===food.y)clash=true;
+      if(!clash)return;
+    }
+  }
+  function reset(){
+    score=0;lives=cfg.lives;level=1;time=0;invuln=0;shake=0;
+    enemies=[];bullets=[];items=[];parts=[];spawnT=0.4;itemT=1.4;shootT=0;
+    player.x=W/2;player.y=cfg.mode==="catch"?H-84:H-110;pointer=null;
+    if(cfg.mode==="snake")resetSnake();
+    hud();
+  }
+  function start(){
+    reset();state="play";hideOverlay();pauseBtn.textContent="⏸️";
+    beep(660,0.12,"triangle",0.09);setTimeout(function(){beep(880,0.14,"triangle",0.09)},110);
+    cv.focus();
+  }
+  function gameOver(){
+    state="over";if(score>best)best=score;hud();
+    beep(220,0.35,"sawtooth",0.07);setTimeout(function(){beep(160,0.45,"sawtooth",0.07)},180);
+    showOverlay(L.gameOver,L.yourScore+": "+score+" · "+L.best+": "+best,L.playAgain);
+  }
+  function burst(x,y,color,n){
+    for(var i=0;i<(n||14);i++){
+      var a=Math.random()*Math.PI*2,v=60+Math.random()*220;
+      parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:0.55+Math.random()*0.4,color:color,r:2.5+Math.random()*4});
+    }
+  }
+  function addScore(n,x,y){
+    score+=n;
+    var nl=1+Math.floor(score/120);
+    if(nl>level){level=nl;flash=L.level+" "+level+"!";flashT=1.4;beep(990,0.16,"triangle",0.1)}
+    hud();
+  }
+  function damage(x,y){
+    if(invuln>0||state!=="play")return;
+    lives--;invuln=1.4;shake=14;burst(x,y,"#f87171",20);
+    beep(140,0.28,"sawtooth",0.1);hud();
+    if(lives<=0)gameOver();
+  }
+  function speedMul(){return cfg.speed*cfg.difficulty*(1+(level-1)*0.14)}
+  function spawnEnemy(){
+    var em=cfg.enemies.length?cfg.enemies[Math.floor(Math.random()*cfg.enemies.length)]:"👾";
+    var x=50+Math.random()*(W-100);
+    if(cfg.mode==="race"){
+      var lanes=[W*0.22,W*0.39,W*0.5,W*0.61,W*0.78];
+      x=lanes[Math.floor(Math.random()*lanes.length)];
+    }
+    enemies.push({x:x,y:-46,r:32,em:em,ph:Math.random()*6.28,
+      vy:(150+Math.random()*90)*speedMul()});
+  }
+  function spawnItem(){
+    var bad=cfg.mode==="catch"&&Math.random()<0.24;
+    items.push({x:46+Math.random()*(W-92),y:-40,r:27,bad:bad,
+      em:bad?cfg.enemies[0]:cfg.collects[Math.floor(Math.random()*cfg.collects.length)],
+      vy:(135+Math.random()*80)*speedMul(),ph:Math.random()*6.28});
+  }
+  function movePlayer(dt){
+    var sp=460*cfg.speed,dx=0,dy=0;
+    if(keys.left||touch.left)dx-=1;
+    if(keys.right||touch.right)dx+=1;
+    if(keys.up||touch.up)dy-=1;
+    if(keys.down||touch.down)dy+=1;
+    if(dx||dy){pointer=null;var m=Math.sqrt(dx*dx+dy*dy);player.x+=dx/m*sp*dt;player.y+=dy/m*sp*dt}
+    else if(pointer){
+      var px=pointer.x-player.x,py=pointer.y-player.y,d=Math.sqrt(px*px+py*py);
+      if(d>6){var step=Math.min(d,sp*1.7*dt);player.x+=px/d*step;player.y+=py/d*step}
+    }
+    player.x=Math.max(42,Math.min(W-42,player.x));
+    if(cfg.mode==="catch")player.y=H-84;
+    else if(cfg.mode==="race")player.y=Math.max(H*0.42,Math.min(H-70,player.y));
+    else player.y=Math.max(70,Math.min(H-56,player.y));
+  }
+  function updateSnake(dt){
+    var interval=Math.max(0.07,0.17/(cfg.speed*cfg.difficulty*(1+(level-1)*0.1)));
+    if(keys.action||touch.action)interval*=0.55;
+    stepT+=dt;
+    while(stepT>=interval){
+      stepT-=interval;
+      snake.dx=snake.ndx;snake.dy=snake.ndy;
+      var head={x:snake.cells[0].x+snake.dx,y:snake.cells[0].y+snake.ndy};
+      if(head.x<0||head.y<0||head.x>=cols||head.y>=rows){lives=0;hud();gameOver();return}
+      for(var i=0;i<snake.cells.length;i++){
+        if(snake.cells[i].x===head.x&&snake.cells[i].y===head.y){lives=0;hud();gameOver();return}
+      }
+      snake.cells.unshift(head);
+      if(head.x===food.x&&head.y===food.y){
+        addScore(20,head.x*cell,head.y*cell);beep(880,0.1,"triangle",0.09);
+        burst(head.x*cell+cell/2,head.y*cell+cell/2,cfg.accent,12);placeFood();
+      }else snake.cells.pop();
+    }
+  }
+  function update(dt){
+    time+=dt;
+    bgDots.forEach(function(d){
+      d.y+=d.v*(state==="play"?speedMul():0.35)*dt*(cfg.ground==="bubbles"?-1:1);
+      if(d.y>H+4){d.y=-4;d.x=Math.random()*W}
+      if(d.y<-4){d.y=H+4;d.x=Math.random()*W}
+    });
+    parts=parts.filter(function(p){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt;return p.life>0});
+    if(flashT>0)flashT-=dt;
+    if(shake>0)shake=Math.max(0,shake-dt*34);
+    if(state!=="play")return;
+    if(invuln>0)invuln-=dt;
+    if(cfg.mode==="snake"){updateSnake(dt);return}
+    movePlayer(dt);
+    spawnT-=dt;
+    var spawnEvery=Math.max(0.34,0.95/speedMul());
+    if(spawnT<=0&&cfg.mode!=="catch"){spawnEnemy();spawnT=spawnEvery*(0.7+Math.random()*0.6)}
+    itemT-=dt;
+    if(itemT<=0){spawnItem();itemT=(cfg.mode==="catch"?0.62:1.7)/speedMul()*(0.7+Math.random()*0.6)}
+    if(cfg.mode==="shooter"){
+      shootT-=dt;
+      var rate=(keys.action||touch.action)?0.11:0.24;
+      if(shootT<=0){
+        bullets.push({x:player.x,y:player.y-38,vy:-640});
+        shootT=rate;beep(1180,0.05,"square",0.018);
+      }
+    }
+    bullets=bullets.filter(function(b){b.y+=b.vy*dt;return b.y>-30});
+    enemies=enemies.filter(function(e){
+      e.y+=e.vy*dt;
+      if(cfg.mode==="shooter")e.x+=Math.sin(time*2.4+e.ph)*70*dt;
+      if(e.y>H+50){
+        if(cfg.mode==="race")addScore(5,e.x,H-40);
+        return false;
+      }
+      var dx=e.x-player.x,dy=e.y-player.y;
+      if(dx*dx+dy*dy<(e.r+player.r-12)*(e.r+player.r-12)){damage(e.x,e.y);return false}
+      return true;
+    });
+    items=items.filter(function(it){
+      it.y+=it.vy*dt;it.x+=Math.sin(time*2+it.ph)*26*dt;
+      if(it.y>H+46)return false;
+      var dx=it.x-player.x,dy=it.y-player.y,rr=it.r+player.r-8;
+      if(dx*dx+dy*dy<rr*rr){
+        if(it.bad){damage(it.x,it.y)}
+        else{addScore(15,it.x,it.y);burst(it.x,it.y,cfg.accent,12);beep(880,0.1,"triangle",0.09)}
+        return false;
+      }
+      return true;
+    });
+    bullets=bullets.filter(function(b){
+      for(var i=0;i<enemies.length;i++){
+        var e=enemies[i],dx=e.x-b.x,dy=e.y-b.y;
+        if(dx*dx+dy*dy<(e.r+8)*(e.r+8)){
+          enemies.splice(i,1);addScore(20,e.x,e.y);
+          burst(e.x,e.y,cfg.accent2,18);beep(420,0.14,"sawtooth",0.06);
+          return false;
+        }
+      }
+      return true;
+    });
+  }
+  function drawBg(){
+    var g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,cfg.bg2);g.addColorStop(1,cfg.bg1);
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    if(cfg.ground==="road"){
+      ctx.fillStyle="rgba(0,0,0,0.42)";ctx.fillRect(W*0.13,0,W*0.74,H);
+      ctx.strokeStyle=cfg.accent;ctx.lineWidth=5;ctx.setLineDash([]);
+      ctx.beginPath();ctx.moveTo(W*0.13,0);ctx.lineTo(W*0.13,H);ctx.moveTo(W*0.87,0);ctx.lineTo(W*0.87,H);ctx.stroke();
+      ctx.strokeStyle="rgba(255,255,255,0.75)";ctx.lineWidth=6;ctx.setLineDash([42,36]);
+      ctx.lineDashOffset=-(time*340*speedMul())%78;
+      [0.315,0.5,0.685].forEach(function(f){
+        ctx.beginPath();ctx.moveTo(W*f,0);ctx.lineTo(W*f,H);ctx.stroke();
+      });
+      ctx.setLineDash([]);
+    }
+    bgDots.forEach(function(d){
+      ctx.globalAlpha=cfg.ground==="garden"?0.35:0.8;
+      ctx.fillStyle=cfg.ground==="bubbles"?"#bae6fd":(cfg.ground==="garden"?"#bbf7d0":"#ffffff");
+      ctx.beginPath();ctx.arc(d.x,d.y,d.s,0,6.29);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+  }
+  function drawEmoji(em,x,y,size){
+    ctx.font=size+"px serif";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText(em,x,y);
+  }
+  function draw(){
+    ctx.save();
+    if(shake>0)ctx.translate((Math.random()-0.5)*shake,(Math.random()-0.5)*shake);
+    drawBg();
+    if(cfg.mode==="snake"&&snake){
+      ctx.strokeStyle="rgba(255,255,255,0.06)";ctx.lineWidth=1;
+      for(var gx=0;gx<=cols;gx++){ctx.beginPath();ctx.moveTo(gx*cell,0);ctx.lineTo(gx*cell,H);ctx.stroke()}
+      for(var gy=0;gy<=rows;gy++){ctx.beginPath();ctx.moveTo(0,gy*cell);ctx.lineTo(W,gy*cell);ctx.stroke()}
+      if(food)drawEmoji(food.em,food.x*cell+cell/2,food.y*cell+cell/2,36);
+      snake.cells.forEach(function(c,i){
+        var x=c.x*cell+cell/2,y=c.y*cell+cell/2;
+        ctx.fillStyle=i===0?cfg.accent:cfg.accent2;
+        ctx.globalAlpha=i===0?1:Math.max(0.45,1-i*0.03);
+        ctx.beginPath();ctx.arc(x,y,i===0?19:16,0,6.29);ctx.fill();
+        ctx.globalAlpha=1;
+        if(i===0)drawEmoji(cfg.hero,x,y-2,34);
+      });
+    }else{
+      items.forEach(function(it){drawEmoji(it.em,it.x,it.y,50)});
+      enemies.forEach(function(e){drawEmoji(e.em,e.x,e.y,62)});
+      bullets.forEach(function(b){
+        ctx.fillStyle=cfg.accent;
+        ctx.shadowColor=cfg.accent;ctx.shadowBlur=12;
+        ctx.beginPath();ctx.arc(b.x,b.y,7,0,6.29);ctx.fill();ctx.shadowBlur=0;
+      });
+      var blink=invuln>0&&Math.floor(time*12)%2===0;
+      if(!blink){
+        var glow=ctx.createRadialGradient(player.x,player.y,4,player.x,player.y,58);
+        glow.addColorStop(0,cfg.accent+"55");glow.addColorStop(1,"transparent");
+        ctx.fillStyle=glow;ctx.beginPath();ctx.arc(player.x,player.y,58,0,6.29);ctx.fill();
+        drawEmoji(cfg.hero,player.x,player.y,72);
+      }
+    }
+    parts.forEach(function(p){
+      ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    if(flashT>0){
+      ctx.font="900 54px Heebo,system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.fillStyle="#ffffff";ctx.shadowColor=cfg.accent;ctx.shadowBlur=24;
+      ctx.fillText(flash,W/2,H*0.34);ctx.shadowBlur=0;
+    }
+    if(state==="pause"){
+      ctx.fillStyle="rgba(0,0,0,0.45)";ctx.fillRect(0,0,W,H);
+      ctx.font="900 56px Heebo,system-ui,sans-serif";ctx.textAlign="center";
+      ctx.fillStyle="#ffffff";ctx.fillText("⏸️ "+L.paused,W/2,H/2);
+    }
+    ctx.restore();
+  }
+  function loop(ts){
+    var dt=Math.min(0.033,lastTs?(ts-lastTs)/1000:0.016);lastTs=ts;
+    if(state!=="pause")update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+  function setDir(dir,on){
+    if(cfg.mode==="snake"&&on&&snake){
+      var nd={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]}[dir];
+      if(nd&&!(snake.dx===-nd[0]&&snake.dy===-nd[1])){snake.ndx=nd[0];snake.ndy=nd[1]}
+    }
+    keys[dir]=on;
+  }
+  var KEYMAP={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",
+    a:"left",d:"right",w:"up",s:"down",A:"left",D:"right",W:"up",S:"down"," ":"action"};
+  document.addEventListener("keydown",function(e){
+    var dir=KEYMAP[e.key];
+    if(dir){e.preventDefault();setDir(dir,true)}
+    if(e.key==="Enter"&&state!=="play"&&state!=="pause")start();
+    if((e.key==="p"||e.key==="P"||e.key==="פ")&&(state==="play"||state==="pause"))togglePause();
+  });
+  document.addEventListener("keyup",function(e){
+    var dir=KEYMAP[e.key];if(dir)setDir(dir,false);
+  });
+  function togglePause(){
+    if(state==="play"){state="pause";pauseBtn.textContent="▶️"}
+    else if(state==="pause"){state="play";pauseBtn.textContent="⏸️"}
+  }
+  pauseBtn.addEventListener("click",function(){if(state==="play"||state==="pause")togglePause()});
+  document.getElementById("gRestart").addEventListener("click",start);
+  muteBtn.addEventListener("click",function(){
+    muted=!muted;muteBtn.textContent=muted?"🔇":"🔊";
+  });
+  ovBtn.addEventListener("click",start);
+  document.querySelectorAll("[data-dir]").forEach(function(btn){
+    var dir=btn.getAttribute("data-dir");
+    function on(e){e.preventDefault();touch[dir]=true;setDir(dir,true);btn.classList.add("on")}
+    function off(e){if(e)e.preventDefault();touch[dir]=false;keys[dir]=false;btn.classList.remove("on")}
+    btn.addEventListener("pointerdown",on);
+    btn.addEventListener("pointerup",off);
+    btn.addEventListener("pointerleave",off);
+    btn.addEventListener("pointercancel",off);
+    btn.addEventListener("contextmenu",function(e){e.preventDefault()});
+  });
+  function canvasPos(e){
+    var r=cv.getBoundingClientRect();
+    return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};
+  }
+  var swipeStart=null;
+  cv.addEventListener("pointerdown",function(e){
+    e.preventDefault();cv.setPointerCapture(e.pointerId);
+    swipeStart=canvasPos(e);
+    if(cfg.mode!=="snake")pointer=swipeStart;
+  });
+  cv.addEventListener("pointermove",function(e){
+    if(!swipeStart)return;
+    var p=canvasPos(e);
+    if(cfg.mode==="snake"){
+      var dx=p.x-swipeStart.x,dy=p.y-swipeStart.y;
+      if(Math.abs(dx)>34||Math.abs(dy)>34){
+        setDir(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"),true);
+        swipeStart=p;
+      }
+    }else pointer=p;
+  });
+  ["pointerup","pointercancel"].forEach(function(ev){
+    cv.addEventListener(ev,function(){swipeStart=null;pointer=null});
+  });
+  reset();
+  showOverlay(cfg.title,cfg.howto,L.start);
+  hud();
+  requestAnimationFrame(loop);
+}
+function buildGameHtml(s){
+  var g=s.game||makeGameConfig(s.prompt),lang=s.lang==="en"?"en":"he",seo=siteSeo(s);
+  var GL=function(he,en){return lang==="en"?en:he};
+  var howto=g.mode==="snake"
+    ?GL("הזז את הנחש עם החצים, כפתורי המגע או החלקה על המסך. אכול כמה שיותר, ואל תתנגש בקירות או בעצמך!","Move the snake with arrows, touch buttons or swiping. Eat as much as you can — don't hit the walls or yourself!")
+    :g.mode==="catch"
+    ?GL("זוז ימינה ושמאלה עם החצים, גרירה או כפתורי המגע, תפוס את הפרסים והימנע מהפצצות!","Move left and right with arrows, dragging or touch buttons. Catch the rewards and avoid the bombs!")
+    :g.mode==="race"
+    ?GL("נהג עם החצים, גרירה או כפתורי המגע. עקוף מכשולים, אסוף מטבעות — והמהירות עולה בכל רמה!","Drive with arrows, dragging or touch buttons. Dodge obstacles, collect coins — speed rises every level!")
+    :GL("זוז עם החצים, WASD, גרירה או כפתורי המגע. הירי אוטומטי — החזק רווח או 🔥 לירי מהיר. פגע באויבים ואסוף כוכבים!","Move with arrows, WASD, dragging or touch buttons. Firing is automatic — hold Space or 🔥 for rapid fire. Hit enemies and collect stars!");
+  var cfg={title:s.name,mode:g.mode,hero:g.hero,enemies:g.enemies,collects:g.collects,
+    bg1:g.bg1,bg2:g.bg2,accent:g.accent,accent2:g.accent2,ground:g.ground,
+    speed:g.speed,difficulty:g.difficulty,lives:g.lives,howto:howto,
+    labels:{score:GL("נקודות","Score"),lives:GL("חיים","Lives"),level:GL("רמה","Level"),
+      best:GL("שיא","Best"),start:GL("▶️ התחל לשחק","▶️ Start playing"),
+      playAgain:GL("🔁 שחק שוב","🔁 Play again"),gameOver:GL("המשחק נגמר!","Game over!"),
+      yourScore:GL("הניקוד שלך","Your score"),paused:GL("מושהה","Paused")}};
+  return '<!doctype html><html lang="'+lang+'" dir="'+(lang==="en"?"ltr":"rtl")+'"><head><meta charset="utf-8">'
+  +'<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+  +'<title>'+esc(seo.title)+'</title>'
+  +'<meta name="description" content="'+esc(seo.desc)+'">'
+  +'<meta name="keywords" content="'+esc(seo.keywords)+'">'
+  +'<meta name="robots" content="index,follow">'
+  +'<meta property="og:type" content="website"><meta property="og:locale" content="'+(lang==="en"?"en_US":"he_IL")+'">'
+  +'<meta property="og:site_name" content="'+esc(s.name)+'">'
+  +'<meta property="og:title" content="'+esc(seo.title)+'">'
+  +'<meta property="og:description" content="'+esc(seo.desc)+'">'
+  +'<meta name="twitter:card" content="summary_large_image">'
+  +'<meta name="twitter:title" content="'+esc(seo.title)+'">'
+  +'<meta name="twitter:description" content="'+esc(seo.desc)+'">'
+  +'<script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org","@type":"VideoGame",name:s.name,description:seo.desc,inLanguage:lang,applicationCategory:"Game"}).replace(/</g,"\\u003c")+'<\/script>'
+  +'<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet"><style>'
+  +"*{box-sizing:border-box}html,body{overflow-x:clip}"
+  +"body{margin:0;font-family:Heebo,system-ui,sans-serif;color:#f8fafc;min-height:100vh;min-height:100dvh;"
+  +"background:radial-gradient(760px 420px at 50% -8%,"+g.accent+"44,transparent 65%),linear-gradient(180deg,"+g.bg2+","+g.bg1+");"
+  +"padding:14px 12px calc(18px + env(safe-area-inset-bottom,0px))}"
+  +".wrap{max-width:820px;margin:0 auto}"
+  +"h1{margin:2px 0 10px;text-align:center;font-size:clamp(24px,5.4vw,38px);font-weight:900;line-height:1.15;overflow-wrap:break-word}"
+  +".hud{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;justify-content:center;margin-bottom:10px}"
+  +".hud .stat{flex:1 1 64px;max-width:150px;background:rgba(0,0,0,.34);border:1px solid "+g.accent+"66;border-radius:14px;padding:5px 6px;text-align:center;min-width:0}"
+  +"#gLives{font-size:14px;white-space:nowrap;letter-spacing:-1px}"
+  +".hud .stat small{display:block;color:#cbd5f5;font-size:12px;font-weight:700}"
+  +".hud .stat b{font-size:19px;line-height:1.25}"
+  +".hud .hbtn{flex:0 0 auto;width:52px;border:1px solid "+g.accent+"66;background:rgba(0,0,0,.34);color:#fff;border-radius:14px;font-size:21px;cursor:pointer;min-height:52px;font-family:inherit}"
+  +".stage{position:relative;width:min(100%,760px,calc((100vh - 300px)*1.333));width:min(100%,760px,calc((100dvh - 300px)*1.333));min-width:min(100%,280px);margin:0 auto}"
+  +"canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;border:2px solid "+g.accent+"88;border-radius:18px;background:"+g.bg1+";touch-action:none;outline:none;box-shadow:0 22px 55px rgba(0,0,0,.5)}"
+  +".overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,18,.62);border-radius:18px;text-align:center}"
+  +".overlay.on{display:flex}"
+  +".ov-card{max-width:480px;max-height:100%;overflow-y:auto;background:rgba(8,12,30,.92);border:1px solid "+g.accent+"77;border-radius:20px;padding:16px 18px}"
+  +".ov-card .big{font-size:40px;line-height:1.1}"
+  +".ov-card h2{margin:5px 0 4px;font-size:clamp(22px,5vw,30px);font-weight:900;line-height:1.2}"
+  +".ov-card p{margin:0 0 12px;color:#cbd5f5;line-height:1.55;font-size:15px}"
+  +".play{border:0;border-radius:999px;padding:13px 34px;font-size:19px;font-weight:900;color:#fff;cursor:pointer;font-family:inherit;"
+  +"background:linear-gradient(90deg,"+g.accent+","+g.accent2+");box-shadow:0 14px 34px rgba(0,0,0,.45);min-height:52px}"
+  +".play:active{transform:scale(.97)}"
+  +".controls{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:560px;margin:11px auto 0}"
+  +".dpad{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:6px}"
+  +".dpad button,.fire{border:1px solid "+g.accent+"77;background:rgba(0,0,0,.4);color:#fff;border-radius:16px;font-size:25px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;font-family:inherit;min-height:58px}"
+  +".dpad button.on,.fire.on{background:"+g.accent+";color:#0b1023}"
+  +".dpad .up{grid-column:2}.dpad .left{grid-column:1;grid-row:2}.dpad .down{grid-column:2;grid-row:2}.dpad .right{grid-column:3;grid-row:2}"
+  +".fire{width:86px;height:86px;border-radius:50%;font-size:36px;background:linear-gradient(135deg,"+g.accent+","+g.accent2+")}"
+  +".hint{text-align:center;color:#a5b0d6;font-size:13.5px;line-height:1.55;margin:10px auto 0;max-width:560px}"
+  +"footer{text-align:center;color:#8b96bd;font-size:13px;margin-top:16px}"
+  +"@media(max-width:640px){body{padding:10px 8px calc(14px + env(safe-area-inset-bottom,0px))}"
+  +".stage{width:min(100%,calc((100vh - 320px)*1.333));width:min(100%,calc((100dvh - 320px)*1.333));min-width:min(100%,260px)}"
+  +".dpad{grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,54px)}"
+  +".dpad button{min-height:54px}.fire{width:78px;height:78px}"
+  +".hud .stat b{font-size:17px}.ov-card{padding:13px 14px}.ov-card .big{font-size:32px}.ov-card p{font-size:14px}.play{padding:11px 28px;font-size:17px;min-height:48px}h1{margin-bottom:7px}}"
+  +"</style></head><body><div class=\"wrap\">"
+  +"<h1>"+g.hero+" "+esc(s.name)+"</h1>"
+  +'<div class="hud">'
+  +'<div class="stat"><small>'+GL("נקודות","Score")+'</small><b id="gScore">0</b></div>'
+  +'<div class="stat"><small>'+GL("חיים","Lives")+'</small><b id="gLives"></b></div>'
+  +'<div class="stat"><small>'+GL("רמה","Level")+'</small><b id="gLevel">1</b></div>'
+  +'<div class="stat"><small>'+GL("שיא","Best")+'</small><b id="gBest">0</b></div>'
+  +'<button class="hbtn" id="gPause" aria-label="'+GL("השהה","Pause")+'">⏸️</button>'
+  +'<button class="hbtn" id="gRestart" aria-label="'+GL("התחל מחדש","Restart")+'">↻</button>'
+  +'<button class="hbtn" id="gMute" aria-label="'+GL("צליל","Sound")+'">🔊</button>'
+  +"</div>"
+  +'<div class="stage"><canvas id="gameCanvas" tabindex="0" aria-label="'+esc(s.name)+'"></canvas>'
+  +'<div class="overlay" id="gOverlay"><div class="ov-card"><div class="big">'+g.hero+'</div>'
+  +'<h2 id="gOvTitle"></h2><p id="gOvText"></p><button class="play" id="gOvBtn"></button></div></div></div>'
+  +'<div class="controls"><div class="dpad">'
+  +'<button class="up" data-dir="up" aria-label="'+GL("למעלה","Up")+'">▲</button>'
+  +'<button class="left" data-dir="left" aria-label="'+GL("שמאלה","Left")+'">◀</button>'
+  +'<button class="down" data-dir="down" aria-label="'+GL("למטה","Down")+'">▼</button>'
+  +'<button class="right" data-dir="right" aria-label="'+GL("ימינה","Right")+'">▶</button>'
+  +'</div><button class="fire" data-dir="action" aria-label="'+GL("פעולה","Action")+'">🔥</button></div>'
+  +'<p class="hint">'+esc(howto)+"</p>"
+  +"<footer>"+esc(s.name)+" © "+new Date().getFullYear()+" · "+GL("נבנה עם מעוף AI סטודיו","Built with Maof AI Studio")+"</footer>"
+  +"</div><script>("+maofGameEngine.toString()+")("+JSON.stringify(cfg).replace(/</g,"\\u003c")+");<\/script></body></html>";
+}
+var GAME_BUILD_STEPS=[
+ ["מבין את רעיון המשחק","קורא את התיאור ומזהה איזה משחק בונים"],
+ ["מתכנן את חוקי המשחק","נקודות, חיים, רמות ומהירות שעולה"],
+ ["בוחר נושא וצבעים","עולם המשחק, הדמות והאויבים"],
+ ["יוצר את הדמות הראשית","השחקן שאתה שולט בו"],
+ ["בונה את מגרש המשחק","רקע חי שזז עם המשחק"],
+ ["מחבר שליטה במקלדת ומגע","חצים, WASD, גרירה וכפתורי מגע"],
+ ["מוסיף אויבים ומכשולים","שמגיעים מהר יותר בכל רמה"],
+ ["מוסיף פרסים ונקודות","אוספים, מרוויחים ועולים רמה"],
+ ["מוסיף חיים והתנגשויות","פגיעה מורידה חיים — שלושה ונגמר"],
+ ["מוסיף צלילים ואפקטים","צלילי ירי, איסוף ופיצוץ"],
+ ["בונה מסך התחלה וסיום","עם כפתור שחק שוב"],
+ ["מגדיר קידום לגוגל (SEO) למשחק","כותרת, תיאור ומילות מפתח"],
+ ["בודק משחק בנייד","כפתורי מגע ותצוגה מושלמת בטלפון"],
+ ["מסיים ובודק שאפשר לשחק","בדיקה אחרונה של שליטה ונקודות"]
+];
 function renderSite(){
-  site.html=buildSiteHtml(site);
+  var isGame=site.kind==="game";
+  if(isGame&&!site.game)site.game=makeGameConfig(site.prompt);
+  site.html=isGame?buildGameHtml(site):buildSiteHtml(site);
   $("sitePreview").srcdoc=site.html;
-  $("siteTitle").textContent=site.name+" · "+CATS[site.cat].label+(site.kind==="app"?" · אפליקציה":"");
+  $("siteTitle").textContent=isGame?"🎮 "+site.name+" · משחק":site.name+" · "+CATS[site.cat].label+(site.kind==="app"?" · אפליקציה":"");
   $("prevLabel").textContent="תצוגה מקדימה חיה · "+site.name;
   ["siteFull","sitePublish","siteDownload"].forEach(function(id){$(id).disabled=false});
   renderSeo();
@@ -1621,7 +2263,7 @@ var SEO_CAT_WORDS={
 };
 function makeSeo(){
   var lang=site.lang==="en"?"en":"he",c=catData(site.cat,lang);
-  var kindWord=site.kind==="app"?(lang==="en"?"App":"אפליקציה"):c.label;
+  var kindWord=site.kind==="game"?(lang==="en"?"Game":"משחק"):site.kind==="app"?(lang==="en"?"App":"אפליקציה"):c.label;
   var title=lang==="en"?site.name+" | "+kindWord+" — "+site.headline:site.name+" | "+kindWord+" בעברית — "+site.headline;
   if(title.length>62)title=site.name+" | "+site.headline;
   if(title.length>62)title=title.slice(0,59).trim()+"…";
@@ -1630,7 +2272,8 @@ function makeSeo(){
   if(desc.length<95)desc+=" "+site.cta+(lang==="en"?" today — fast, friendly service and a great customer experience.":" עוד היום — שירות בעברית, מענה מהיר וחוויית לקוח מעולה.");
   if(desc.length>158)desc=desc.slice(0,155).trim()+"…";
   var words=[site.name];
-  ((lang==="en"?SEO_CAT_WORDS_EN:SEO_CAT_WORDS)[site.cat]||"").split(",").forEach(function(w){words.push(w.trim())});
+  if(site.kind==="game"){(lang==="en"?"online game, play game, free game":"משחק אונליין, משחק חינם, לשחק").split(",").forEach(function(w){words.push(w.trim())})}
+  else ((lang==="en"?SEO_CAT_WORDS_EN:SEO_CAT_WORDS)[site.cat]||"").split(",").forEach(function(w){words.push(w.trim())});
   site.prompt.split(/[\s,]+/).forEach(function(w){
     w=w.replace(/[^\u0590-\u05FFa-zA-Z0-9]/g,"");
     if(w.length>3&&words.indexOf(w)<0&&words.length<9)words.push(w);
@@ -1673,7 +2316,7 @@ $("seoApply").onclick=function(){
   toast("ה-SEO עודכן באתר 🔍 ציון: "+$("seoScore").textContent);
 };
 function siteSnapshot(){
-  return JSON.parse(JSON.stringify({cat:site.cat,theme:site.theme,kind:site.kind,lang:site.lang||"he",prompt:site.prompt,name:site.name,headline:site.headline,sub:site.sub,cta:site.cta,seo:site.seo,seoManual:site.seoManual,publishedSlug:site.publishedSlug,sections:site.sections}));
+  return JSON.parse(JSON.stringify({cat:site.cat,theme:site.theme,kind:site.kind,lang:site.lang||"he",prompt:site.prompt,name:site.name,headline:site.headline,sub:site.sub,cta:site.cta,seo:site.seo,seoManual:site.seoManual,publishedSlug:site.publishedSlug,game:site.game,sections:site.sections}));
 }
 function saveProject(){
   var snap=siteSnapshot();
@@ -1741,6 +2384,11 @@ function skeletonHtml(name){
   +"</body></html>";
 }
 function stagePreview(step){
+  if(site.kind==="game"){
+    if(step<3){$("sitePreview").srcdoc=skeletonHtml(site.name);return}
+    if(step===3)$("sitePreview").srcdoc=buildGameHtml(site);
+    return;
+  }
   if(step===0||!STAGE_SECTIONS[step]){$("sitePreview").srcdoc=skeletonHtml(site.name);return}
   var clone=JSON.parse(JSON.stringify(site));
   clone.sections=JSON.parse(JSON.stringify(STAGE_SECTIONS[step]));
@@ -1783,7 +2431,10 @@ function chatSteps(steps){
 }
 function chatActions(){
   var d=document.createElement("div");d.className="b44-actions on";
-  d.innerHTML='<button class="btn" data-act="publish">🎉 פרסם עם דומיין</button><button class="btn ghost" data-act="seo">קידום לגוגל ↓</button>';
+  d.innerHTML=(site.kind==="game"?'<button class="btn" data-act="play">🎮 שחק עכשיו</button>':"")
+    +'<button class="btn'+(site.kind==="game"?" ghost":"")+'" data-act="publish">🎉 פרסם עם דומיין</button><button class="btn ghost" data-act="seo">קידום לגוגל ↓</button>';
+  var playBtn=d.querySelector('[data-act="play"]');
+  if(playBtn)playBtn.onclick=function(){setB44Tab("preview");$("builderWs").scrollIntoView({behavior:"smooth",block:"start"})};
   d.querySelector('[data-act="publish"]').onclick=function(){publishSite()};
   d.querySelector('[data-act="seo"]').onclick=function(){$("seoBox").scrollIntoView({behavior:"smooth",block:"start"})};
   $("buildChat").appendChild(d);chatScroll();
@@ -1800,7 +2451,7 @@ $("deviceSeg").querySelectorAll("button").forEach(function(b){b.onclick=function
   $("deviceSeg").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
   $("sitePreview").classList.toggle("mobile",deviceMode==="mobile");
 }});
-chatMsg("bot","היי! אני מעוף ✦ תאר לי איזה אתר או אפליקציה לבנות — בתיבה למעלה או כאן בצ'אט — ואבנה אותו לנגד העיניים, שלב אחר שלב. אחרי הבנייה אפשר לבקש כאן שינויים, למשל ״שנה צבע לסגול״ או ״הוסף מחירים״.");
+chatMsg("bot","היי! אני מעוף ✦ תאר לי איזה אתר, אפליקציה או משחק לבנות — בתיבה למעלה או כאן בצ'אט — ואבנה אותו לנגד העיניים, שלב אחר שלב. למשל ״משחק חלל עם חללית ואויבים״. אחרי הבנייה אפשר לבקש כאן שינויים, כמו ״שנה צבע לסגול״ או במשחק ״מהר יותר״.");
 function previewPlaceholderHtml(){
   return '<!doctype html><html lang="'+LANG+'" dir="'+(LANG==="en"?"ltr":"rtl")+'"><head><meta charset="utf-8"><style>body{margin:0;font-family:system-ui,sans-serif;background:radial-gradient(700px 400px at 50% 0%,#2a1b5e,#050816 70%);color:#f8fafc;display:grid;place-items:center;min-height:100vh;text-align:center;padding:30px}.big{font-size:64px}h1{font-size:32px;margin:14px 0 8px}p{color:#a5b0d6;font-size:17px;line-height:1.7;max-width:420px;margin:0 auto}</style></head><body><div><div class="big">✦</div><h1>'+L("האתר שלך יופיע כאן","Your site will appear here")+'</h1><p>'+L("תאר בצ'אט שבצד מה לבנות, ותראה את האתר נבנה כאן בזמן אמת.","Describe what to build in the side chat, and watch your site being built here in real time.")+'</p></div></body></html>';
 }
@@ -1813,13 +2464,26 @@ function genSite(){
   site.cat=catSel==="auto"?detectCat(prompt):catSel;
   site.lang=LANG;
   var c=catData(site.cat,site.lang);
-  site.kind=heroKind==="auto"?( /אפליקצי|\bapp\b|application/i.test(prompt)?"app":"site"):heroKind;
+  var wantGame=heroKind==="game"||(heroKind==="auto"&&detectGame(prompt));
+  site.kind=wantGame?"game":heroKind==="auto"?( /אפליקצי|\bapp\b|application/i.test(prompt)?"app":"site"):heroKind;
+  if(site.kind==="game"&&heroKind==="auto"){heroKind="game";syncKindSegs()}
   site.prompt=prompt;
-  site.name=$("siteName").value.trim()||deriveName(prompt,c,site.lang);
-  site.headline=c.headline;
-  site.sub=prompt.length>=18?prompt.replace(/\s+/g," ")+" — "+c.sub:c.sub;
-  if(site.sub.length>190)site.sub=c.sub;
-  site.cta=site.kind==="app"?(site.lang==="en"?"Open the app":"פתח את האפליקציה"):c.cta;
+  if(site.kind==="game"){
+    site.game=makeGameConfig(prompt);
+    site.name=$("siteName").value.trim()||deriveGameName(prompt,site.lang);
+    site.headline=site.name;
+    site.sub=site.lang==="en"
+      ?"Play "+site.name+" online — a real game with points, lives and levels, on phone and computer."
+      :"שחקו ב״"+site.name+"״ אונליין — משחק אמיתי עם נקודות, חיים ורמות, בטלפון ובמחשב.";
+    site.cta=site.lang==="en"?"Play now":"שחק עכשיו";
+  }else{
+    site.game=null;
+    site.name=$("siteName").value.trim()||deriveName(prompt,c,site.lang);
+    site.headline=c.headline;
+    site.sub=prompt.length>=18?prompt.replace(/\s+/g," ")+" — "+c.sub:c.sub;
+    if(site.sub.length>190)site.sub=c.sub;
+    site.cta=site.kind==="app"?(site.lang==="en"?"Open the app":"פתח את האפליקציה"):c.cta;
+  }
   if(/יוקרת|פרימיום|יוקרה|luxury|premium/i.test(prompt))site.theme="gold";
   site.sections={features:true,items:true,gallery:true,pricing:true,contact:true};
   site.seoManual=false;site.publishedSlug="";
@@ -1830,23 +2494,25 @@ function genSite(){
   $("siteGen").textContent="בונה… ✦";$("heroBuild").textContent="בונה… ✦";
   $("sitePubInfo").style.display="none";
   $("siteTitle").textContent="בונה את ״"+site.name+"״…";
-  $("prevLabel").textContent="בונה עכשיו · "+site.name;
+  $("prevLabel").textContent=(site.kind==="game"?"בונה את המשחק · ":"בונה עכשיו · ")+site.name;
   chatMsg("me",prompt);
-  chatMsg("bot","מעולה! בונה לך "+(site.kind==="app"?"אפליקציה":"אתר "+CATS[site.cat].label)+" בשם ״"+site.name+"״. תראה את התצוגה מתעדכנת עם כל שלב 👁️");
-  var stepsUi=chatSteps(BUILD_STEPS);
+  if(site.kind==="game")chatMsg("bot","מעולה! בונה לך משחק אמיתי ומשוחק בשם ״"+site.name+"״. תראה אותו מופיע בתצוגה שלב אחר שלב — ובסוף תוכל לשחק בו מיד, עם מקלדת או מגע 🎮");
+  else chatMsg("bot","מעולה! בונה לך "+(site.kind==="app"?"אפליקציה":"אתר "+CATS[site.cat].label)+" בשם ״"+site.name+"״. תראה את התצוגה מתעדכנת עם כל שלב 👁️");
+  var stepsList=site.kind==="game"?GAME_BUILD_STEPS:BUILD_STEPS;
+  var stepsUi=chatSteps(stepsList);
   $("buildProgWrap").classList.add("on");
   if(window.innerWidth<=900)setB44Tab("preview");
   $("builderWs").scrollIntoView({behavior:"smooth",block:"start"});
   var durations=[700,750,800,750,850,800,900,800,750,800,700,750,800,700];
   var chain=Promise.resolve();
-  BUILD_STEPS.forEach(function(st,i){
+  stepsList.forEach(function(st,i){
     chain=chain.then(function(){
       stepsUi.set(i,"active");
       if(i>0)stepsUi.set(i-1,"done");
-      var pct=Math.round(i/BUILD_STEPS.length*100);
+      var pct=Math.round(i/stepsList.length*100);
       $("buildBar").style.width=pct+"%";
       $("buildPct").textContent=pct+"% · "+st[0]+"…";
-      if(i===12)$("sitePreview").classList.add("mobile");
+      if(i===12&&site.kind!=="game")$("sitePreview").classList.add("mobile");
       stagePreview(i);
       return sleep(durations[i]);
     });
@@ -1859,11 +2525,19 @@ function genSite(){
     setTimeout(function(){$("buildProgWrap").classList.remove("on")},2600);
     renderSite();
     saveProject();
-    addRecent("🌐",(site.kind==="app"?"אפליקציה: ":"אתר: ")+site.name,"site");
-    chatMsg("bot","האתר ״"+site.name+"״ מוכן! 🎉 בניתי אותו עם קידום לגוגל (ציון SEO למטה). אפשר לפרסם עם דומיין, להוריד כקובץ, או לבקש כאן שינויים — צבע, כותרת, מקטעים ועוד.");
+    if(site.kind==="game"){
+      addRecent("🎮","משחק: "+site.name,"site");
+      chatMsg("bot","המשחק ״"+site.name+"״ מוכן! 🎮 אפשר לשחק בו עכשיו בתצוגה המקדימה — חצים או מגע, נקודות, חיים ורמות. אפשר לפרסם עם דומיין, להוריד כקובץ משחק עצמאי, או לבקש כאן שינויים: ״מהר יותר״, ״קשה יותר״, ״שנה צבע״.");
+    }else{
+      addRecent("🌐",(site.kind==="app"?"אפליקציה: ":"אתר: ")+site.name,"site");
+      chatMsg("bot","האתר ״"+site.name+"״ מוכן! 🎉 בניתי אותו עם קידום לגוגל (ציון SEO למטה). אפשר לפרסם עם דומיין, להוריד כקובץ, או לבקש כאן שינויים — צבע, כותרת, מקטעים ועוד.");
+    }
     chatActions();
-    if(window.innerWidth<=900)setB44Tab("chat");
-    toast("האתר ״"+site.name+"״ נבנה! 🎉");
+    if(window.innerWidth<=900){
+      setB44Tab(site.kind==="game"?"preview":"chat");
+      $("builderWs").scrollIntoView({behavior:"smooth",block:"start"});
+    }
+    toast(site.kind==="game"?"המשחק ״"+site.name+"״ נבנה! 🎮":"האתר ״"+site.name+"״ נבנה! 🎉");
     launchConfetti(90);
     building=false;
     $("siteGen").disabled=false;$("heroBuild").disabled=false;
@@ -1875,11 +2549,13 @@ function renderProjects(){
   var el=$("siteProjects");
   if(!site.projects.length){el.innerHTML='<div class="empty">אין עדיין פרויקטים. בנה את הראשון למעלה.</div>';return}
   el.innerHTML=site.projects.map(function(p,i){
-    return '<div class="item"><span style="font-size:24px">'+CATS[p.cat].emoji+'</span><div class="grow"><b data-no-translate>'+esc(p.name)+'</b><small>'+CATS[p.cat].label+" · "+THEMES[p.theme].name+(p.publishedSlug?" · "+p.publishedSlug+".maof-studio.onrender.com":"")+'</small></div><button class="btn ghost small" data-load="'+i+'">טען</button><button class="btn ghost small" data-del="'+i+'">מחק</button></div>';
+    var isG=p.kind==="game";
+    return '<div class="item"><span style="font-size:24px">'+(isG?"🎮":CATS[p.cat].emoji)+'</span><div class="grow"><b data-no-translate>'+esc(p.name)+'</b><small>'+(isG?"משחק":CATS[p.cat].label)+" · "+THEMES[p.theme].name+(p.publishedSlug?" · "+p.publishedSlug+".maof-studio.onrender.com":"")+'</small></div><button class="btn ghost small" data-load="'+i+'">טען</button><button class="btn ghost small" data-del="'+i+'">מחק</button></div>';
   }).join("");
   el.querySelectorAll("[data-load]").forEach(function(b){b.onclick=function(){
     var p=site.projects[+b.dataset.load];
     Object.assign(site,JSON.parse(JSON.stringify(p)));site.built=true;if(!site.lang)site.lang="he";
+    if(site.kind==="game"&&!site.game)site.game=makeGameConfig(site.prompt);
     if(!site.seo)site.seo=makeSeo();
     $("siteName").value=site.name;$("sitePrompt").value=site.prompt||"";
     heroKind=site.kind||"auto";syncKindSegs();
@@ -1907,16 +2583,36 @@ function siteChat(){
   chatMsg("me",v);
   var done=[];
   var vl=v.toLowerCase();
+  if(site.kind!=="game"&&detectGame(v)&&!/הוסף|add/i.test(v)&&
+     (/^(בנה|תבנה|צור|תיצור|עכשיו|אני רוצה|build|create|make|now)/i.test(v)||v.length<42)){
+    heroKind="game";syncKindSegs();$("sitePrompt").value=v;genSite();return;
+  }
+  if(site.kind==="game"&&/(בנה|תבנה|צור|תיצור|build|create|make)/i.test(v)&&/(אתר|אפליקציה|website|app)/i.test(v)&&!/משחק|game/i.test(v)){
+    heroKind=/אפליקציה|\bapp\b/i.test(v)?"app":"site";syncKindSegs();$("sitePrompt").value=v;genSite();return;
+  }
+  if(site.kind==="game"){
+    if(!site.game)site.game=makeGameConfig(site.prompt);
+    var g=site.game;
+    if(/מהר יותר|הגבר מהירות|faster|speed up/i.test(v)){g.speed=Math.min(2.2,g.speed*1.25);done.push("המהירות עלתה")}
+    if(/איטי יותר|האט|slower|slow down/i.test(v)){g.speed=Math.max(0.5,g.speed*0.8);done.push("המהירות ירדה")}
+    if(/קשה יותר|הקשה|harder|more difficult/i.test(v)){g.difficulty=Math.min(2.2,g.difficulty*1.3);done.push("הקושי עלה")}
+    if(/קל יותר|הקלה|easier/i.test(v)){g.difficulty=Math.max(0.45,g.difficulty*0.75);done.push("הקושי ירד")}
+    if(/(הוסף|עוד|add|more)/i.test(v)&&/(חיים|lives)/i.test(v)){g.lives=Math.min(9,g.lives+2);done.push("נוספו חיים")}
+    if(/(שנה|הפוך|נושא|theme|change)/i.test(v)&&/(חלל|מרוץ|פירות|ים|נחש|דינוזאור|חתול|קוסם|אבני חן|space|race|fruit|ocean|snake|dino|cat|wizard|gem)/i.test(v)){
+      var nk=detectGameTheme(v);
+      if(nk!==g.theme){site.game=makeGameConfig(v,g);done.push("הנושא שונה")}
+    }
+  }
   Object.keys(COLOR_WORDS).forEach(function(w){
     var hit=/^[a-z]+$/.test(w)?new RegExp("\\b"+w+"\\b").test(vl):v.indexOf(w)>-1;
-    if(hit){site.theme=COLOR_WORDS[w];done.push("הצבע שונה ל"+COLOR_HE[COLOR_WORDS[w]])}
+    if(hit){site.theme=COLOR_WORDS[w];if(site.game){site.game.accent=THEMES[site.theme].main;site.game.accent2=THEMES[site.theme].main2}done.push("הצבע שונה ל"+COLOR_HE[COLOR_WORDS[w]])}
   });
-  if(/כהה|דארק|dark mode/i.test(v)){site.theme="maof";done.push("עברנו למצב כהה מעוף")}
-  if(/בהיר|light mode/i.test(v)){site.theme="blue";done.push("עברנו למצב בהיר")}
+  if(/כהה|דארק|dark mode/i.test(v)){site.theme="maof";if(site.game){site.game.accent=THEMES.maof.main;site.game.accent2=THEMES.maof.main2}done.push("עברנו למצב כהה מעוף")}
+  if(/בהיר|light mode/i.test(v)){site.theme="blue";if(site.game){site.game.accent=THEMES.blue.main;site.game.accent2=THEMES.blue.main2}done.push("עברנו למצב בהיר")}
   var m=v.match(/(?:כותרת|headline|title)[:\s]+(.+)/i);if(m){site.headline=m[1].trim();done.push("הכותרת עודכנה")}
-  var m2=v.match(/(?:שם|name)[:\s]+(.+)/i);if(m2){site.name=m2[1].trim();done.push("שם האתר עודכן")}
+  var m2=v.match(/(?:שם|name)[:\s]+(.+)/i);if(m2){site.name=m2[1].trim();if(site.kind==="game")site.headline=site.name;done.push(site.kind==="game"?"שם המשחק עודכן":"שם האתר עודכן")}
   var m3=v.match(/(?:כפתור|button|cta)[:\s]+(.+)/i);if(m3){site.cta=m3[1].trim();done.push("טקסט הכפתור עודכן")}
-  [["מחירים","pricing"],["גלריה","gallery"],["מוצרים","items"],["תפריט","items"],["יתרונות","features"],["צור קשר","contact"],
+  if(site.kind!=="game")[["מחירים","pricing"],["גלריה","gallery"],["מוצרים","items"],["תפריט","items"],["יתרונות","features"],["צור קשר","contact"],
    ["pricing","pricing"],["prices","pricing"],["gallery","gallery"],["products","items"],["menu","items"],["features","features"],["benefits","features"],["contact","contact"]].forEach(function(pair){
     var heName={pricing:"מחירים",gallery:"גלריה",items:pair[0]==="תפריט"||pair[0]==="menu"?"תפריט":"מוצרים",features:"יתרונות",contact:"צור קשר"}[pair[1]];
     var hit=/^[a-z]+$/.test(pair[0])?new RegExp("\\b"+pair[0]+"\\b").test(vl):v.indexOf(pair[0])>-1;
@@ -1926,11 +2622,13 @@ function siteChat(){
     }
   });
   if(!done.length){
-    chatMsg("bot","לא הבנתי את הבקשה. נסה למשל: ״שנה צבע לסגול״, ״כותרת: ברוכים הבאים״, ״הוסף מחירים״, ״הסר גלריה״, ״מצב כהה״.");
+    chatMsg("bot",site.kind==="game"
+      ?"לא הבנתי את הבקשה. נסה למשל: ״מהר יותר״, ״איטי יותר״, ״קשה יותר״, ״קל יותר״, ״שנה צבע לסגול״, ״הוסף חיים״."
+      :"לא הבנתי את הבקשה. נסה למשל: ״שנה צבע לסגול״, ״כותרת: ברוכים הבאים״, ״הוסף מחירים״, ״הסר גלריה״, ״מצב כהה״, או ״בנה לי משחק חלל״.");
     return;
   }
   chatBusy=true;
-  var stepsUi=chatSteps([["מבין את הבקשה",v],["מעדכן את האתר",done.join(" · ")],["בודק ומרענן תצוגה","מוודא שהשינוי נראה טוב במחשב ובנייד"]]);
+  var stepsUi=chatSteps([["מבין את הבקשה",v],[site.kind==="game"?"מעדכן את המשחק":"מעדכן את האתר",done.join(" · ")],["בודק ומרענן תצוגה","מוודא שהשינוי נראה טוב במחשב ובנייד"]]);
   var reqDetail=document.querySelector("#buildChat .bsteps:last-of-type .bstep small");
   if(reqDetail)reqDetail.setAttribute("data-no-translate","");
   stepsUi.set(0,"active");
@@ -1943,6 +2641,7 @@ function siteChat(){
   }).then(function(){
     stepsUi.finishAll();
     chatMsg("bot","בוצע: "+done.join(" · ")+" ✓ התצוגה עודכנה.");
+    if(site.kind==="game"&&window.innerWidth<=900)setB44Tab("preview");
     chatBusy=false;
   });
 }
@@ -2011,7 +2710,7 @@ function drawConfettiPiece(ctx,pt){
   ctx.restore();
 }
 function publishSite(){
-  if(!site.built){toast("קודם בנה אתר, ואז נפרסם אותו עם דומיין 🎉");return}
+  if(!site.built){toast("קודם בנה אתר או משחק, ואז נפרסם עם דומיין 🎉");return}
   renderSite();
   var slug=uniqueSlug(site.publishedSlug||slugify(site.name));
   site.publishedSlug=slug;
@@ -2059,6 +2758,8 @@ function openPublishedFromHash(){
   var rec=publishedSites.find(function(x){return x.slug===m[1]});
   if(!rec){toast("האתר הזה לא נמצא כאן");return}
   Object.assign(site,JSON.parse(JSON.stringify(rec.snapshot)));site.built=true;if(!site.lang)site.lang="he";
+  if(site.kind==="game"&&!site.game)site.game=makeGameConfig(site.prompt);
+  heroKind=site.kind||"auto";syncKindSegs();
   if(!site.seo)site.seo=makeSeo();
   $("siteName").value=site.name;$("sitePrompt").value=site.prompt||"";
   renderSite();
@@ -2066,7 +2767,7 @@ function openPublishedFromHash(){
   $("modalTitle").textContent=rec.name+" · "+rec.domain;
   $("modalFrame").srcdoc=rec.html;
   $("modal").classList.add("on");
-  toast("ברוך הבא לאתר ״"+rec.name+"״ 🎉");
+  toast(site.kind==="game"?"ברוך הבא למשחק ״"+rec.name+"״ 🎮":"ברוך הבא לאתר ״"+rec.name+"״ 🎉");
 }
 window.addEventListener("hashchange",openPublishedFromHash);
 $("siteFull").onclick=function(){
