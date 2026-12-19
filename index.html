@@ -250,7 +250,7 @@ iframe.build-preview{width:100%;height:440px;border:1px solid var(--line);border
 .b44-prog i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .5s ease}
 .b44-proglabel{color:var(--gold2);font-weight:800;font-size:14px;margin-top:6px}
 .b44-frame{flex:1;display:flex;justify-content:center;padding:14px;min-height:0}
-iframe.b44-iframe{width:100%;height:100%;min-height:600px;border:1px solid rgba(139,92,246,.3);border-radius:14px;background:#fff;transition:max-width .45s ease}
+iframe.b44-iframe{width:100%;height:100%;min-height:600px;border:1px solid rgba(139,92,246,.3);border-radius:14px;background:#fff}
 iframe.b44-iframe.mobile{max-width:390px}
 @media(max-width:900px){
  .b44-body{grid-template-columns:1fr}
@@ -354,7 +354,7 @@ img,canvas,iframe,video{max-width:100%}
 .studio-head h2{line-height:1.18;overflow-wrap:break-word}
 .kind-seg button{min-width:0}
 .b44-msgs{height:470px;flex:none;max-height:none;min-height:0}
-.b44-frame{height:min(84vh,860px);height:min(84dvh,860px);min-height:600px;flex:none}
+.b44-frame{height:min(84vh,860px);height:min(84svh,860px);min-height:600px;flex:none}
 iframe.b44-iframe{height:100%;min-height:0}
 .b44-progwrap{display:block;height:42px;padding:9px 14px 0;visibility:hidden;opacity:0;transition:opacity .25s}
 .b44-progwrap.on{visibility:visible;opacity:1}
@@ -364,8 +364,8 @@ iframe.b44-iframe{height:100%;min-height:0}
 @media(max-width:980px){.topbar .badge{display:none}}
 @media(max-width:900px){
  .b44-tabs{position:sticky;top:0;z-index:5;background:rgba(11,16,35,.97);backdrop-filter:blur(8px);padding:10px 12px;border-bottom:1px solid rgba(139,92,246,.25)}
- .b44-msgs{height:min(44vh,400px);height:min(44dvh,400px);min-height:240px}
- .b44-frame{height:min(74vh,620px);height:min(74dvh,620px);min-height:470px;padding:10px}
+ .b44-msgs{height:min(44vh,400px);height:min(44svh,400px);min-height:240px}
+ .b44-frame{height:min(74vh,620px);height:min(74svh,620px);min-height:470px;padding:10px}
 }
 @media(max-width:680px){
  .wrap{padding:14px 12px 64px}
@@ -1413,7 +1413,7 @@ function applyLang(lang){
   try{
     if(typeof site!=="undefined"&&site&&!site.built&&typeof previewPlaceholderHtml==="function"){
       var frame=document.getElementById("sitePreview");
-      if(frame)frame.srcdoc=previewPlaceholderHtml();
+      if(frame&&typeof setPreviewHtml==="function")setPreviewHtml(previewPlaceholderHtml());
     }
   }catch(e){}
   try{
@@ -1647,7 +1647,7 @@ function siteSeo(s){
   if(s.seo&&s.seo.title)return s.seo;
   return{title:s.name,desc:s.sub,keywords:s.name};
 }
-function buildSiteHtml(s){
+function buildSiteHtml(s,stage){
   var t=THEMES[s.theme],lang=s.lang==="en"?"en":"he",c=catData(s.cat,lang),seo=siteSeo(s);
   var SL=function(he,en){return lang==="en"?en:he};
   var isApp=s.kind==="app";
@@ -1665,7 +1665,9 @@ function buildSiteHtml(s){
     +c.items.map(function(it){return '<div class="phone-row"><span>'+esc(it[0])+'</span><b>'+esc(it[2])+"</b></div>"}).join("")
     +'<div class="phone-cta">'+esc(s.cta)+'</div><div class="phone-nav"><span>'+SL("בית","Home")+'</span><span>'+SL("חיפוש","Search")+'</span><span class="on">＋</span><span>'+SL("הזמנות","Orders")+'</span><span>'+SL("פרופיל","Profile")+'</span></div></div>'
     +'<p class="app-note">'+SL("ממשק אפליקציה מלא בעברית — ניווט תחתון, כרטיסים ופעולות מהירות, מותאם למובייל.","A full app interface — bottom navigation, cards and quick actions, built for mobile.")+'</p></section>':"";
+  var sec=function(name,html){if(!html||!stage)return html;return html.replace("<section",'<section data-sec="'+name+'"'+(stage[name]?"":' style="display:none"'))};
   var contact=s.sections.contact?'<section id="contact" aria-label="'+SL("צור קשר","Contact")+'"><h2>'+SL("צור קשר","Contact us")+'</h2><form class="form" onsubmit="event.preventDefault();this.innerHTML=\'<div class=done>'+SL("תודה! ההודעה נשלחה, נחזור אליכם בהקדם ✓","Thank you! Your message was sent, we will get back to you soon ✓")+'</div>\'"><label>'+SL("שם מלא","Full name")+'<input required placeholder="'+SL("שם מלא","Full name")+'"></label><label>'+SL("טלפון","Phone")+'<input required type="tel" placeholder="'+SL("טלפון","Phone")+'"></label><label>'+SL("הודעה","Message")+'<textarea rows="3" placeholder="'+SL("איך אפשר לעזור?","How can we help?")+'"></textarea></label><button class="btn">'+SL("שליחה","Send")+'</button></form></section>':"";
+  feats=sec("features",feats);items=sec("items",items);gallery=sec("gallery",gallery);pricing=sec("pricing",pricing);appShow=sec("app",appShow);contact=sec("contact",contact);
   return '<!doctype html><html lang="'+lang+'" dir="'+(lang==="en"?"ltr":"rtl")+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
   +'<title>'+esc(seo.title)+'</title>'
   +'<meta name="description" content="'+esc(seo.desc)+'">'
@@ -1681,22 +1683,22 @@ function buildSiteHtml(s){
   +'<script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org","@type":isApp?"WebApplication":"LocalBusiness",name:s.name,description:seo.desc,inLanguage:lang}).replace(/</g,"\\u003c")+'<\/script>'
   +'<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet"><style>'
   +"*{box-sizing:border-box}body{margin:0;font-family:Heebo,system-ui,sans-serif;background:"+t.bg+";color:"+t.text+"}"
-  +"nav{display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;position:sticky;top:0;background:"+t.bg+"e6;backdrop-filter:blur(10px);z-index:5;border-bottom:1px solid "+t.main+"33}"
+  +"nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 6vw;position:relative;background:"+t.bg+";border-bottom:1px solid "+t.main+"33}"
   +".logo{font-weight:900;font-size:22px}.logo span{color:"+t.main+"}"
   +"nav a{color:"+t.muted+";text-decoration:none;margin-inline-start:18px;font-weight:700}"
   +".hero{text-align:center;padding:80px 6vw 64px;background:radial-gradient(700px 360px at 50% -10%,"+t.main+"40,transparent 65%)}"
-  +".hero .em{font-size:56px}.hero h1{font-size:clamp(34px,6vw,58px);margin:14px 0;line-height:1.12;font-weight:900}"
+  +".hero .em{font-size:56px;line-height:1.15}.hero h1{font-size:clamp(34px,6vw,58px);margin:14px 0;line-height:1.18;font-weight:900;overflow-wrap:break-word}"
   +".hero p{color:"+t.muted+";font-size:19px;max-width:600px;margin:0 auto 28px;line-height:1.65}"
   +".btn{display:inline-block;background:linear-gradient(90deg,"+t.main+","+t.main2+");color:#fff;border:0;border-radius:999px;padding:14px 34px;font-weight:900;font-size:17px;text-decoration:none;cursor:pointer;font-family:inherit}"
-  +"section{padding:52px 6vw;max-width:1100px;margin:0 auto}h2{font-size:32px;text-align:center;margin:0 0 30px;font-weight:900}"
+  +"section{padding:52px 6vw;max-width:1100px;margin:0 auto}h2{font-size:32px;text-align:center;margin:0 0 30px;font-weight:900;line-height:1.25;overflow-wrap:break-word}"
   +".grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}"
   +".card{background:"+t.card+";border:1px solid "+t.main+"2e;border-radius:20px;padding:26px;text-align:center}"
   +".gallery .gal{margin:0;padding:16px}.gallery figcaption{font-weight:700;margin-top:10px;color:"+t.muted+"}"
-  +".card .ic{font-size:38px}.card h3{margin:12px 0 6px}.card p{color:"+t.muted+";line-height:1.6;margin:0}"
-  +".thumb{font-size:52px;padding:26px;background:radial-gradient(circle at 50% 40%,"+t.main+"38,transparent 70%);border-radius:16px}"
+  +".card .ic{font-size:38px;line-height:1.15}.card h3{margin:12px 0 6px;line-height:1.3;overflow-wrap:break-word}.card p{color:"+t.muted+";line-height:1.6;margin:0;overflow-wrap:break-word}"
+  +".thumb{font-size:52px;line-height:1.15;padding:26px;background:radial-gradient(circle at 50% 40%,"+t.main+"38,transparent 70%);border-radius:16px}"
   +".price{font-size:24px;font-weight:900;color:"+t.main+";margin-top:12px}"
-  +".price-card{position:relative}.price-card.hot{border:2px solid "+t.main+";transform:scale(1.03)}"
-  +".tag{position:absolute;top:-13px;right:50%;transform:translateX(50%);background:"+t.main+";color:#fff;padding:3px 14px;border-radius:99px;font-size:13px;font-weight:800}"
+  +".price-card.hot{border:2px solid "+t.main+";box-shadow:0 18px 44px rgba(0,0,0,.35)}"
+  +".tag{display:inline-block;background:"+t.main+";color:#fff;padding:4px 16px;border-radius:99px;font-size:13px;font-weight:800;margin-bottom:12px}"
   +".big{font-size:36px;font-weight:900;color:"+t.main+";margin:10px 0}.price-card .btn{margin-top:16px}"
   +".form{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:12px}.form label{font-weight:700;display:flex;flex-direction:column;gap:6px}"
   +".form input,.form textarea{padding:14px;border-radius:13px;border:1px solid "+t.main+"44;background:"+t.card+";color:"+t.text+";font:inherit}"
@@ -1705,20 +1707,21 @@ function buildSiteHtml(s){
   +".phone-top{font-weight:900;font-size:20px;text-align:center;padding:8px 0 16px}"
   +".phone-row{display:flex;justify-content:space-between;gap:10px;background:"+t.bg+";border:1px solid "+t.main+"2e;border-radius:14px;padding:13px 14px;margin-bottom:10px}"
   +".phone-cta{background:linear-gradient(90deg,"+t.main+","+t.main2+");color:#fff;text-align:center;font-weight:900;border-radius:14px;padding:14px;margin:14px 0}"
-  +".phone-nav{display:flex;justify-content:space-around;color:"+t.muted+";font-size:13px;font-weight:700;border-top:1px solid "+t.main+"2e;padding-top:12px}"
-  +".phone-nav .on{background:"+t.main+";color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;margin-top:-8px;font-size:18px}"
+  +".phone-nav{display:flex;justify-content:space-around;align-items:center;color:"+t.muted+";font-size:13px;font-weight:700;border-top:1px solid "+t.main+"2e;padding-top:12px}"
+  +".phone-nav .on{background:"+t.main+";color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px}"
   +".app-note{text-align:center;color:"+t.muted+";max-width:520px;margin:20px auto 0;line-height:1.65}"
   +"footer{text-align:center;padding:34px;color:"+t.muted+";border-top:1px solid "+t.main+"2e}"
-  +"html,body{overflow-x:clip}img{max-width:100%}"
-  +"@media(max-width:640px){nav{flex-wrap:wrap;gap:8px;padding:13px 18px}.logo{font-size:19px}nav a{margin-inline-start:12px;font-size:15px}"
+  +"html,body{overflow-x:clip;overscroll-behavior-y:contain}img{max-width:100%}"
+  +"@media(max-width:640px){nav{gap:8px;padding:13px 18px}.logo{font-size:19px}nav a{margin-inline-start:12px;font-size:15px}"
   +".hero{padding:48px 20px 44px}.hero h1{font-size:34px}.hero p{font-size:17px}section{padding:40px 18px}h2{font-size:27px}"
-  +".grid{grid-template-columns:1fr}.price-card.hot{transform:none}.card{padding:22px 18px}}"
-  +"@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1}}.hero>*{animation:up .7s ease both}.card{animation:up .6s ease both}"
+  +".grid{grid-template-columns:1fr}.card{padding:22px 18px}}"
+  +"@keyframes secIn{from{opacity:0}to{opacity:1}}.sec-in{animation:secIn .45s ease both}@media(prefers-reduced-motion:reduce){.sec-in{animation:none}}"
   +"</style></head><body>"
   +'<nav><div class="logo">'+c.emoji+" "+esc(s.name)+'</div><div><a href="#top">'+SL("בית","Home")+'</a><a href="#contact">'+SL("צור קשר","Contact")+'</a></div></nav>'
   +'<main><header class="hero" id="top"><div class="em" role="img" aria-label="'+esc(s.name)+'">'+c.emoji+'</div><h1>'+esc(s.headline)+'</h1><p>'+esc(s.sub)+'</p><a class="btn" href="#contact">'+esc(s.cta)+"</a></header>"
   +feats+items+gallery+appShow+pricing+contact+"</main>"
-  +"<footer>"+esc(s.name)+" © "+new Date().getFullYear()+" · "+SL("נבנה עם מעוף AI סטודיו","Built with Maof AI Studio")+"</footer></body></html>";
+  +"<footer>"+esc(s.name)+" © "+new Date().getFullYear()+" · "+SL("נבנה עם מעוף AI סטודיו","Built with Maof AI Studio")+"</footer>"
+  +'<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest(\'a[href^="#"]\'):null;if(!a)return;e.preventDefault();var el=document.getElementById(a.getAttribute("href").slice(1));if(el)el.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});window.addEventListener("message",function(e){var d=e.data;if(!d||!d.maofReveal)return;document.querySelectorAll("[data-sec]").forEach(function(el){if(d.maofReveal.indexOf(el.getAttribute("data-sec"))>-1&&el.style.display==="none"){el.style.display="";el.classList.add("sec-in")}})});})();<\/script></body></html>';
 }
 /* ================= GAME BUILDER (real playable HTML5 games) ================= */
 var GAME_THEMES={
@@ -2160,7 +2163,7 @@ function buildGameHtml(s){
   +'<script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org","@type":"VideoGame",name:s.name,description:seo.desc,inLanguage:lang,applicationCategory:"Game"}).replace(/</g,"\\u003c")+'<\/script>'
   +'<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet"><style>'
   +"*{box-sizing:border-box}html,body{overflow-x:clip}"
-  +"body{margin:0;font-family:Heebo,system-ui,sans-serif;color:#f8fafc;min-height:100vh;min-height:100dvh;"
+  +"body{margin:0;font-family:Heebo,system-ui,sans-serif;color:#f8fafc;min-height:100vh;min-height:100svh;"
   +"background:radial-gradient(760px 420px at 50% -8%,"+g.accent+"44,transparent 65%),linear-gradient(180deg,"+g.bg2+","+g.bg1+");"
   +"padding:14px 12px calc(18px + env(safe-area-inset-bottom,0px))}"
   +".wrap{max-width:820px;margin:0 auto}"
@@ -2171,7 +2174,7 @@ function buildGameHtml(s){
   +".hud .stat small{display:block;color:#cbd5f5;font-size:12px;font-weight:700}"
   +".hud .stat b{font-size:19px;line-height:1.25}"
   +".hud .hbtn{flex:0 0 auto;width:52px;border:1px solid "+g.accent+"66;background:rgba(0,0,0,.34);color:#fff;border-radius:14px;font-size:21px;cursor:pointer;min-height:52px;font-family:inherit}"
-  +".stage{position:relative;width:min(100%,760px,calc((100vh - 300px)*1.333));width:min(100%,760px,calc((100dvh - 300px)*1.333));min-width:min(100%,280px);margin:0 auto}"
+  +".stage{position:relative;width:min(100%,760px,calc((100vh - 300px)*1.333));width:min(100%,760px,calc((100svh - 300px)*1.333));min-width:min(100%,280px);margin:0 auto}"
   +"canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;border:2px solid "+g.accent+"88;border-radius:18px;background:"+g.bg1+";touch-action:none;outline:none;box-shadow:0 22px 55px rgba(0,0,0,.5)}"
   +".overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,18,.62);border-radius:18px;text-align:center}"
   +".overlay.on{display:flex}"
@@ -2191,7 +2194,7 @@ function buildGameHtml(s){
   +".hint{text-align:center;color:#a5b0d6;font-size:13.5px;line-height:1.55;margin:10px auto 0;max-width:560px}"
   +"footer{text-align:center;color:#8b96bd;font-size:13px;margin-top:16px}"
   +"@media(max-width:640px){body{padding:10px 8px calc(14px + env(safe-area-inset-bottom,0px))}"
-  +".stage{width:min(100%,calc((100vh - 320px)*1.333));width:min(100%,calc((100dvh - 320px)*1.333));min-width:min(100%,260px)}"
+  +".stage{width:min(100%,calc((100vh - 320px)*1.333));width:min(100%,calc((100svh - 320px)*1.333));min-width:min(100%,260px)}"
   +".dpad{grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,54px)}"
   +".dpad button{min-height:54px}.fire{width:78px;height:78px}"
   +".hud .stat b{font-size:17px}.ov-card{padding:13px 14px}.ov-card .big{font-size:32px}.ov-card p{font-size:14px}.play{padding:11px 28px;font-size:17px;min-height:48px}h1{margin-bottom:7px}}"
@@ -2235,11 +2238,18 @@ var GAME_BUILD_STEPS=[
  ["בודק משחק בנייד","כפתורי מגע ותצוגה מושלמת בטלפון"],
  ["מסיים ובודק שאפשר לשחק","בדיקה אחרונה של שליטה ונקודות"]
 ];
+var lastPreviewHtml=null,previewStageFinal=null,lastRevealKey="";
+function setPreviewHtml(html){if(html===lastPreviewHtml)return;lastPreviewHtml=html;$("sitePreview").srcdoc=html}
+function revealPreviewSections(list){var key=list.join(",");if(key===lastRevealKey)return;lastRevealKey=key;var f=$("sitePreview");if(f.contentWindow)f.contentWindow.postMessage({maofReveal:list},"*")}
+$("sitePreview").addEventListener("load",function(){if(lastRevealKey){var f=$("sitePreview");if(f.contentWindow)f.contentWindow.postMessage({maofReveal:lastRevealKey.split(",")},"*")}});
 function renderSite(){
   var isGame=site.kind==="game";
   if(isGame&&!site.game)site.game=makeGameConfig(site.prompt);
   site.html=isGame?buildGameHtml(site):buildSiteHtml(site);
-  $("sitePreview").srcdoc=site.html;
+  if(previewStageFinal&&site.html===previewStageFinal){
+    revealPreviewSections(["features","items","gallery","pricing","app","contact"]);
+    lastPreviewHtml=site.html;previewStageFinal=null;
+  }else{previewStageFinal=null;lastRevealKey="";setPreviewHtml(site.html)}
   $("siteTitle").textContent=isGame?"🎮 "+site.name+" · משחק":site.name+" · "+CATS[site.cat].label+(site.kind==="app"?" · אפליקציה":"");
   $("prevLabel").textContent="תצוגה מקדימה חיה · "+site.name;
   ["siteFull","sitePublish","siteDownload"].forEach(function(id){$(id).disabled=false});
@@ -2385,15 +2395,21 @@ function skeletonHtml(name){
 }
 function stagePreview(step){
   if(site.kind==="game"){
-    if(step<3){$("sitePreview").srcdoc=skeletonHtml(site.name);return}
-    if(step===3)$("sitePreview").srcdoc=buildGameHtml(site);
+    if(step<3){previewStageFinal=null;lastRevealKey="";setPreviewHtml(skeletonHtml(site.name));return}
+    if(step===3){previewStageFinal=null;lastRevealKey="";setPreviewHtml(buildGameHtml(site))}
     return;
   }
-  if(step===0||!STAGE_SECTIONS[step]){$("sitePreview").srcdoc=skeletonHtml(site.name);return}
-  var clone=JSON.parse(JSON.stringify(site));
-  clone.sections=JSON.parse(JSON.stringify(STAGE_SECTIONS[step]));
-  if(step<8)clone.kind="site";
-  $("sitePreview").srcdoc=buildSiteHtml(clone);
+  if(step<4||!STAGE_SECTIONS[step]){previewStageFinal=null;lastRevealKey="";setPreviewHtml(skeletonHtml(site.name));return}
+  if(step===4){
+    lastRevealKey="";
+    previewStageFinal=buildSiteHtml(site);
+    setPreviewHtml(buildSiteHtml(site,STAGE_SECTIONS[4]));
+    return;
+  }
+  var secs=STAGE_SECTIONS[step],list=[];
+  ["features","items","gallery","pricing","contact"].forEach(function(k){if(secs[k])list.push(k)});
+  if(secs.contact)list.push("app");
+  revealPreviewSections(list);
 }
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
 /* ---- builder chat (side panel, Base44 style) ---- */
@@ -2455,7 +2471,7 @@ chatMsg("bot","היי! אני מעוף ✦ תאר לי איזה אתר, אפלי
 function previewPlaceholderHtml(){
   return '<!doctype html><html lang="'+LANG+'" dir="'+(LANG==="en"?"ltr":"rtl")+'"><head><meta charset="utf-8"><style>body{margin:0;font-family:system-ui,sans-serif;background:radial-gradient(700px 400px at 50% 0%,#2a1b5e,#050816 70%);color:#f8fafc;display:grid;place-items:center;min-height:100vh;text-align:center;padding:30px}.big{font-size:64px}h1{font-size:32px;margin:14px 0 8px}p{color:#a5b0d6;font-size:17px;line-height:1.7;max-width:420px;margin:0 auto}</style></head><body><div><div class="big">✦</div><h1>'+L("האתר שלך יופיע כאן","Your site will appear here")+'</h1><p>'+L("תאר בצ'אט שבצד מה לבנות, ותראה את האתר נבנה כאן בזמן אמת.","Describe what to build in the side chat, and watch your site being built here in real time.")+'</p></div></body></html>';
 }
-$("sitePreview").srcdoc=previewPlaceholderHtml();
+setPreviewHtml(previewPlaceholderHtml());
 function genSite(){
   if(building)return;
   var prompt=$("sitePrompt").value.trim();
@@ -2512,7 +2528,6 @@ function genSite(){
       var pct=Math.round(i/stepsList.length*100);
       $("buildBar").style.width=pct+"%";
       $("buildPct").textContent=pct+"% · "+st[0]+"…";
-      if(i===12&&site.kind!=="game")$("sitePreview").classList.add("mobile");
       stagePreview(i);
       return sleep(durations[i]);
     });
