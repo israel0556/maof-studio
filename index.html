@@ -429,6 +429,55 @@ iframe.b44-iframe{height:100%;min-height:0}
  .logo{font-size:18.5px}
  .auth-btn{padding:10px 14px;font-size:14px}
 }
+
+/* ---- personal area (all creations) ---- */
+.personal-btn{border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:900;font-size:15px;color:var(--cream);background:rgba(139,92,246,.16);min-height:46px;white-space:nowrap;transition:.2s}
+.personal-btn:hover{border-color:var(--gold2);color:var(--gold2)}
+.user-menu .btn{margin-top:9px}
+.pa-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 12px}
+.pa-tools .inp{flex:1 1 220px;width:auto}
+.pa-count{color:var(--muted);font-weight:800;white-space:nowrap}
+.pa-filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.pa-filters button{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:800;min-height:40px}
+.pa-filters button.on{background:var(--grad);color:#fff;border-color:transparent}
+.pa-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pa-card{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;overflow:hidden;min-width:0}
+.pa-prev{position:relative;aspect-ratio:16/10;background:radial-gradient(420px 240px at 50% 0%,rgba(139,92,246,.4),rgba(5,8,22,.2) 70%),#070b1d;display:grid;place-items:center;overflow:hidden}
+.pa-prev img,.pa-prev video{width:100%;height:100%;object-fit:cover;display:block}
+.pa-prev audio{width:calc(100% - 28px)}
+.pa-prev .pa-big{font-size:64px;line-height:1.1;text-align:center}
+.pa-prev .pa-fallback{display:none;font-size:64px;line-height:1.1}
+.pa-prev.broken img,.pa-prev.broken video{display:none}
+.pa-prev.broken .pa-fallback{display:block}
+.pa-type{position:absolute;top:10px;inset-inline-start:10px;background:rgba(5,8,22,.82);border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:900;z-index:2}
+.pa-body{padding:15px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1;min-width:0}
+.pa-body h3{margin:0;font-size:17.5px;font-weight:900;line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pa-meta{color:var(--muted);font-size:13.5px;line-height:1.5}
+.pa-status{color:var(--gold2);font-size:13px;font-weight:800}
+.pa-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:9px}
+.pa-actions .btn{flex:1 1 auto;padding:9px 10px;font-size:13.5px;min-height:42px}
+.pa-actions .pa-del{flex:0 0 auto;color:#fca5a5}
+.pa-actions .pa-del:hover{color:#fecaca;border-color:rgba(252,165,165,.6)}
+.pa-empty{text-align:center;padding:44px 20px;border:1px dashed rgba(139,92,246,.45);border-radius:22px;background:rgba(139,92,246,.05)}
+.pa-empty .big{font-size:58px;line-height:1.15}
+.pa-empty h3{margin:12px 0 8px;font-size:23px;font-weight:900}
+.pa-empty p{color:var(--muted);line-height:1.7;max-width:520px;margin:0 auto 18px}
+.pa-empty .row{justify-content:center}
+.confirm-card{text-align:center}
+.confirm-card .big{font-size:52px;line-height:1.15}
+.confirm-card p{color:var(--muted);line-height:1.65;overflow-wrap:anywhere}
+.confirm-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.confirm-btns .btn{flex:1 1 140px}
+.btn.danger{background:linear-gradient(90deg,#dc2626,#f43f5e);box-shadow:0 8px 24px rgba(220,38,38,.35)}
+@media(max-width:980px){.pa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ .pa-grid{grid-template-columns:minmax(0,1fr)}
+ #personalBtn{grid-column:2;grid-row:2;justify-self:end;padding:9px 14px;font-size:14px;min-height:44px}
+ .lang-switch{grid-column:1;grid-row:2}
+ .lang-switch button{padding:9px 10px}
+ .pa-tools .inp{flex-basis:100%}
+}
+@media(max-width:380px){#personalBtn{font-size:13px;padding:8px 10px}.lang-switch button{font-size:13px;padding:8px 7px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -442,6 +491,7 @@ iframe.b44-iframe{height:100%;min-height:0}
         <button type="button" data-lang="en" aria-pressed="false">English</button>
       </div>
       <div class="badge">אתרים · סרטונים · תמונות — בעברית, בלי קוד</div>
+      <button class="personal-btn" id="personalBtn" type="button">👤 האזור האישי</button>
       <div id="authArea"><button class="auth-btn" id="authOpen">התחברות</button></div>
     </div>
   </div>
@@ -624,6 +674,8 @@ iframe.b44-iframe{height:100%;min-height:0}
         <div class="row" style="margin-top:14px;justify-content:center">
           <button class="btn ghost" id="avReset">↺ אפס מיקום</button>
           <button class="btn" id="avDownload">הורד אווטאר PNG</button>
+          <button class="btn ghost" id="avSavePersonal">👤 שמור באזור האישי</button>
+          <button class="btn ghost" id="avHtmlDownload">הורד HTML</button>
         </div>
       </div>
     </div>
@@ -684,6 +736,7 @@ iframe.b44-iframe{height:100%;min-height:0}
           <video id="vidResultVideo" controls playsinline></video>
           <div class="row" style="margin-top:14px">
             <button class="btn" id="vidDownload" style="flex:1">⬇ הורד סרטון MP4</button>
+            <button class="btn ghost" id="vidHtmlDownload">הורד HTML</button>
             <button class="btn ghost" id="vidAgain">צור עוד אחד</button>
           </div>
         </div>
@@ -727,6 +780,7 @@ iframe.b44-iframe{height:100%;min-height:0}
         <canvas class="stage" id="imgCanvas" width="1024" height="1024"></canvas>
         <div class="row" style="margin-top:14px">
           <button class="btn" id="imgDownload" style="flex:1">הורד תמונה</button>
+          <button class="btn ghost" id="imgHtmlDownload">הורד HTML</button>
         </div>
         <div class="thumbs" id="imgThumbs"></div>
       </div>
@@ -773,6 +827,7 @@ iframe.b44-iframe{height:100%;min-height:0}
             <audio class="voice-player" id="voicePlayer" controls preload="metadata"></audio>
             <div class="row" style="margin-top:14px">
               <button class="btn" id="voiceDownload" style="flex:1">⬇ הורד MP3</button>
+              <button class="btn ghost" id="voiceHtmlDownload">הורד HTML</button>
               <button class="btn ghost" id="voiceAgain">צור עוד אחת</button>
             </div>
           </div>
@@ -832,6 +887,30 @@ iframe.b44-iframe{height:100%;min-height:0}
   </section>
 
 
+  <!-- PERSONAL AREA -->
+  <section class="panel" id="panel-personal">
+    <button class="back-btn" data-back>→ חזרה לבית</button>
+    <div class="studio-head"><div class="ic">👤</div><div><h2>האזור האישי</h2><p id="paSub">כל מה שיצרת במעוף — אתרים, אפליקציות, משחקים, סרטונים, תמונות, קריינות, אווטארים ובוטים — שמור כאן, עם הורדה למכשיר.</p></div></div>
+    <div class="pa-tools">
+      <input class="inp" id="paSearch" type="search" placeholder="חפש יצירה לפי שם…" aria-label="חפש יצירה לפי שם">
+      <span class="pa-count" id="paCount"></span>
+      <button class="btn ghost small" id="paSyncBtn" type="button">↻ רענן</button>
+      <button class="btn small" id="paLoginBtn" type="button" style="display:none">התחברות</button>
+    </div>
+    <div class="pa-filters" id="paFilters" role="group" aria-label="סינון לפי סוג"></div>
+    <div class="pa-grid" id="paGrid"></div>
+    <div class="pa-empty" id="paEmpty" style="display:none">
+      <div class="big">✦</div>
+      <h3>עוד אין כאן יצירות</h3>
+      <p>כל אתר, סרטון, תמונה, קריינות, אווטאר ובוט שתיצור יישמר כאן אוטומטית — ותוכל להוריד אותו למכשיר בכל רגע, כקובץ מקורי או כקובץ HTML.</p>
+      <div class="row">
+        <button class="btn" data-pa-go="site" type="button">🌐 בנה אתר</button>
+        <button class="btn ghost" data-pa-go="video" type="button">🎬 צור סרטון</button>
+        <button class="btn ghost" data-pa-go="image" type="button">🖼️ צור תמונה</button>
+      </div>
+    </div>
+  </section>
+
   <footer>מעוף AI סטודיו ✦ מתארים במילים — מעוף בונה בשבילכם</footer>
 </div>
 
@@ -886,6 +965,18 @@ iframe.b44-iframe{height:100%;min-height:0}
       <div id="googleBtnWrap"></div>
     </div>
     <p class="auth-fine">אפשר להמשיך ליצור גם בלי להתחבר — החשבון שומר את הפרטים שלך לפעם הבאה.</p>
+  </div>
+</div>
+
+<div class="auth-overlay" id="paConfirm" role="dialog" aria-modal="true" aria-label="מחיקת יצירה">
+  <div class="auth-card confirm-card">
+    <div class="big">🗑️</div>
+    <h3>למחוק את היצירה?</h3>
+    <p id="paConfirmText"></p>
+    <div class="confirm-btns">
+      <button class="btn ghost" id="paConfirmCancel" type="button">בטל</button>
+      <button class="btn danger" id="paConfirmDelete" type="button">מחק</button>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -1260,6 +1351,26 @@ var I18N={
 "מותאם למובייל + עברית RTL":"Mobile-ready + Hebrew RTL",
 "מוכן לגוגל — ציון 100 🏆":"Google-ready — score 100 🏆",
 "ציון SEO: ":"SEO score: ","מעדכן…":"Updating…","מבטל…":"Cancelling…","מנסה שוב…":"Trying again…",
+
+/* personal area */
+"👤 האזור האישי":"👤 My personal area",
+"האזור האישי":"My personal area",
+"כל מה שיצרת במעוף — אתרים, אפליקציות, משחקים, סרטונים, תמונות, קריינות, אווטארים ובוטים — שמור כאן, עם הורדה למכשיר.":"Everything you created in Maof — websites, apps, games, videos, images, voiceovers, avatars and bots — saved here, ready to download to your device.",
+"כל מה שיצרת — אתרים, סרטונים, תמונות, קריינות ובוטים — שמור במקום אחד, עם הורדה למכשיר.":"Everything you created — websites, videos, images, voiceovers and bots — saved in one place, ready to download.",
+"חפש יצירה לפי שם…":"Search creations by name…",
+"חפש יצירה לפי שם":"Search creations by name",
+"סינון לפי סוג":"Filter by type",
+"↻ רענן":"↻ Refresh",
+"עוד אין כאן יצירות":"No creations here yet",
+"כל אתר, סרטון, תמונה, קריינות, אווטאר ובוט שתיצור יישמר כאן אוטומטית — ותוכל להוריד אותו למכשיר בכל רגע, כקובץ מקורי או כקובץ HTML.":"Every website, video, image, voiceover, avatar and bot you create is saved here automatically — download it to your device anytime, as the original file or as an HTML file.",
+"🌐 בנה אתר":"🌐 Build a website",
+"🎬 צור סרטון":"🎬 Create a video",
+"🖼️ צור תמונה":"🖼️ Create an image",
+"מחיקת יצירה":"Delete creation",
+"למחוק את היצירה?":"Delete this creation?",
+"👤 שמור באזור האישי":"👤 Save to personal area",
+"נשמר באזור האישי ✓":"Saved to your personal area ✓",
+"נשמר באזור האישי":"Saved to your personal area",
 /* generic fragments (longer phrases above win) */
 "מעוף AI":"Maof AI","מעוף":"Maof"
 };
@@ -1412,6 +1523,7 @@ function applyLang(lang){
   try{if(typeof renderBots==="function")renderBots()}catch(e){}
   try{if(typeof renderVoiceHist==="function")renderVoiceHist()}catch(e){}
   try{if(typeof renderAuthArea==="function")renderAuthArea()}catch(e){}
+  try{if(typeof renderPersonal==="function")renderPersonal()}catch(e){}
   try{if(typeof updateVoiceMeta==="function")updateVoiceMeta()}catch(e){}
   try{
     var sv=document.getElementById("speedVal"),vs=document.getElementById("voiceSpeed");
@@ -1546,7 +1658,8 @@ var STUDIOS=[
  {id:"video",icon:"🎬",name:"יוצר סרטונים",desc:"סרטון מלא בכל נושא — סיפור, משפחה, טבע, חיות, חלל ועוד. מתארים במילים ומקבלים סרטון להורדה."},
  {id:"image",icon:"🖼️",name:"יוצר תמונות",desc:"תמונת AI ברמה גבוהה בכל סגנון ויחס גובה־רוחב, עם שדרוג איכות אוטומטי, וריאציות והורדה."},
  {id:"voice",icon:"🎙️",name:"קריינות מקצועית בעברית",desc:"קריינות בעברית בקול גבר או אישה — פרסומי, חדשותי, סיפורי או רגוע, להאזנה ולהורדת MP3."},
- {id:"bot",icon:"🤖",name:"בונה בוטים",desc:"בוט עם אישיות וכללים משלך, צ'אט בדיקה חי וייצוא כקובץ עצמאי."}
+ {id:"bot",icon:"🤖",name:"בונה בוטים",desc:"בוט עם אישיות וכללים משלך, צ'אט בדיקה חי וייצוא כקובץ עצמאי."},
+ {id:"personal",icon:"👤",name:"האזור האישי",desc:"כל מה שיצרת — אתרים, סרטונים, תמונות, קריינות ובוטים — שמור במקום אחד, עם הורדה למכשיר."}
 ];
 $("cards").innerHTML=STUDIOS.slice(1).map(function(s,i){
   return '<button class="card" data-card="'+s.id+'" style="animation-delay:'+(i*0.07)+'s"><div class="ic">'+s.icon+'</div><div class="card-txt"><h3>'+s.name+'</h3><p>'+s.desc+'</p></div><div class="go">התחל ליצור ←</div></button>';
@@ -1554,6 +1667,7 @@ $("cards").innerHTML=STUDIOS.slice(1).map(function(s,i){
 function show(id){
   document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id==="panel-"+id)});
   window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="personal"&&typeof renderPersonal==="function"){renderPersonal();if(typeof syncPersonal==="function")syncPersonal(true)}
   if(id==="video")drawVideoFrame(0.35);
   if(id==="image"&&!imgDrawn)drawImgPlaceholder();
 }
@@ -3467,6 +3581,7 @@ $("seoApply").onclick=function(){
   site.seo={title:$("seoTitle").value.trim()||site.name,desc:$("seoDesc").value.trim()||site.sub,keywords:$("seoKeywords").value.trim()||site.name};
   site.seoManual=true;
   renderSite();saveProject();
+  if(site.html)saveCreation(site.kind==="app"?"app":site.kind==="game"?"game":"site",site.name,site.html,{key:"build:"+site.name,silent:true});
   toast("ה-SEO עודכן באתר 🔍 ציון: "+$("seoScore").textContent);
 };
 function siteSnapshot(){
@@ -3612,11 +3727,12 @@ function chatSteps(steps,noTranslate){
 function chatActions(){
   var d=document.createElement("div");d.className="b44-actions on";
   d.innerHTML=(site.kind==="game"?'<button class="btn" data-act="play">🎮 שחק עכשיו</button>':"")
-    +'<button class="btn'+(site.kind==="game"?" ghost":"")+'" data-act="publish">🎉 פרסם עם דומיין</button><button class="btn ghost" data-act="seo">קידום לגוגל ↓</button>';
+    +'<button class="btn'+(site.kind==="game"?" ghost":"")+'" data-act="publish">🎉 פרסם עם דומיין</button><button class="btn ghost" data-act="personal">👤 האזור האישי</button><button class="btn ghost" data-act="seo">קידום לגוגל ↓</button>';
   var playBtn=d.querySelector('[data-act="play"]');
   if(playBtn)playBtn.onclick=function(){setB44Tab("preview");$("builderWs").scrollIntoView({behavior:"smooth",block:"start"})};
   d.querySelector('[data-act="publish"]').onclick=function(){publishSite()};
   d.querySelector('[data-act="seo"]').onclick=function(){$("seoBox").scrollIntoView({behavior:"smooth",block:"start"})};
+  d.querySelector('[data-act="personal"]').onclick=function(){show("personal")};
   $("buildChat").appendChild(d);chatScroll();
 }
 function setB44Tab(tab){
@@ -3697,18 +3813,19 @@ function setBuildButtons(busy){
 function finishBuild(){
   renderSite();
   saveProject();
+  if(site.html)saveCreation(site.kind==="app"?"app":site.kind==="game"?"game":"site",site.name,site.html,{key:"build:"+site.name,silent:true});
   var en=site.lang==="en";
   var seoScore=lastSeoAudit?lastSeoAudit.score:null;
   var seoTxt=seoScore==null?"":(en?" Google SEO score: "+seoScore+"/100.":" ציון קידום לגוגל (SEO): "+seoScore+"/100.");
   if(site.kind==="game"){
     addRecent("🎮",(en?"Game: ":"משחק: ")+site.name,"site");
-    chatMsg("bot",en?"Your game “"+site.name+"” is ready! 🎮 Play it now in the preview — keyboard or touch, points, lives and levels."+seoTxt+" Publish it with a domain, download it as a standalone game file, or ask for changes here."
-      :"המשחק ״"+site.name+"״ מוכן! 🎮 אפשר לשחק בו עכשיו בתצוגה המקדימה — מקלדת או מגע, נקודות, חיים ורמות."+seoTxt+" אפשר לפרסם עם דומיין, להוריד כקובץ משחק עצמאי, או לבקש כאן שינויים.",true);
+    chatMsg("bot",en?"Your game “"+site.name+"” is ready! 🎮 Play it now in the preview — keyboard or touch, points, lives and levels."+seoTxt+" Publish it with a domain, download it as a standalone game file, or ask for changes here. Saved to your personal area ✓"
+      :"המשחק ״"+site.name+"״ מוכן! 🎮 אפשר לשחק בו עכשיו בתצוגה המקדימה — מקלדת או מגע, נקודות, חיים ורמות."+seoTxt+" אפשר לפרסם עם דומיין, להוריד כקובץ משחק עצמאי, או לבקש כאן שינויים. נשמר באזור האישי ✓",true);
   }else{
     addRecent(site.kind==="app"?"📱":"🌐",(site.kind==="app"?(en?"App: ":"אפליקציה: "):(en?"Site: ":"אתר: "))+site.name,"site");
     var secTitles=site.spec?site.spec.sections.map(function(sec){return sec.title}).join(" · "):"";
-    chatMsg("bot",en?("Your "+(site.kind==="app"?"app":"site")+" “"+site.name+"” is ready! 🎉 Built exactly from your description"+(secTitles?" — sections: "+secTitles:"")+"."+seoTxt+" Publish it with a domain, download it as a file, or ask for changes here — content, sections, colors and more.")
-      :((site.kind==="app"?"האפליקציה":"האתר")+" ״"+site.name+"״ מוכן! 🎉 נבנה בדיוק לפי התיאור שלך"+(secTitles?" — המקטעים: "+secTitles:"")+"."+seoTxt+" אפשר לפרסם עם דומיין, להוריד כקובץ, או לבקש כאן שינויים — תוכן, מקטעים, צבעים ועוד."),true);
+    chatMsg("bot",en?("Your "+(site.kind==="app"?"app":"site")+" “"+site.name+"” is ready! 🎉 Built exactly from your description"+(secTitles?" — sections: "+secTitles:"")+"."+seoTxt+" Publish it with a domain, download it as a file, or ask for changes here — content, sections, colors and more. Saved to your personal area ✓")
+      :((site.kind==="app"?"האפליקציה":"האתר")+" ״"+site.name+"״ מוכן! 🎉 נבנה בדיוק לפי התיאור שלך"+(secTitles?" — המקטעים: "+secTitles:"")+"."+seoTxt+" אפשר לפרסם עם דומיין, להוריד כקובץ, או לבקש כאן שינויים — תוכן, מקטעים, צבעים ועוד. נשמר באזור האישי ✓"),true);
   }
   chatActions();
   if(window.innerWidth<=900){
@@ -3882,6 +3999,7 @@ function rebuildFromChat(v){
   var combined=site.prompt+"\n"+(en?"Requested change: ":"שינוי מבוקש: ")+v;
   function doneUi(){
     renderSite();saveProject();
+    if(site.html)saveCreation(site.kind==="app"?"app":site.kind==="game"?"game":"site",site.name,site.html,{key:"build:"+site.name,silent:true});
     var seoScore=lastSeoAudit?lastSeoAudit.score:null;
     chatMsg("bot",en?("Done! Updated “"+site.name+"” exactly as requested ✓"+(seoScore==null?"":" Google SEO score: "+seoScore+"/100."))
       :("בוצע! עדכנתי את ״"+site.name+"״ בדיוק כמו שביקשת ✓"+(seoScore==null?"":" ציון קידום לגוגל (SEO): "+seoScore+"/100.")),true);
@@ -4029,6 +4147,7 @@ function siteChat(){
     stepsUi.set(0,"done");stepsUi.set(1,"active");
     if(!site.seoManual)site.seo=makeSeo();
     renderSite();saveProject();
+    if(site.html)saveCreation(site.kind==="app"?"app":site.kind==="game"?"game":"site",site.name,site.html,{key:"build:"+site.name,silent:true});
     $("siteColors").querySelectorAll(".sw").forEach(function(x){x.classList.toggle("on",x.dataset.theme===site.theme)});
     return sleep(650);
   }).then(function(){
@@ -4115,6 +4234,7 @@ function publishSite(){
   publishedSites=publishedSites.slice(0,24);
   store.set("published",publishedSites);
   saveProject();
+  saveCreation(site.kind==="app"?"app":site.kind==="game"?"game":"site",site.name,site.html,{key:"build:"+site.name,silent:true});
   addRecent("🚀","מוכן עם דומיין: "+site.name,"site",domain);
   var info=$("sitePubInfo");info.style.display="block";
   info.textContent="🎉 באוויר! "+domain;
@@ -4467,9 +4587,30 @@ function drawAvatar(){
     ctx.fillText(L("דוגמה","Example"),W-bw/2-34,69);
   }
 }
+function avatarTitle(){
+  var n=$("avName").value.trim();
+  return n?L("אווטאר של ","Avatar of ")+n:L("אווטאר ריאליסטי","Realistic avatar");
+}
+function saveAvatarCreation(){
+  drawAvatar();
+  var dataUrl=$("avCanvas").toDataURL("image/png");
+  saveCreation("avatar",avatarTitle(),dataUrl,{key:"avatar:"+hash(dataUrl),silent:true});
+  return dataUrl;
+}
+$("avSavePersonal").onclick=function(){
+  if(!av2.ready){toast("קודם העלה תמונה או בחר דוגמה");return}
+  saveAvatarCreation();
+  toast(L("נשמר באזור האישי ✓","Saved to your personal area ✓"));
+};
+$("avHtmlDownload").onclick=function(){
+  if(!av2.ready){toast("קודם העלה תמונה או בחר דוגמה");return}
+  var dataUrl=saveAvatarCreation();
+  downloadMediaHtml("avatar",avatarTitle(),dataUrl,this);
+};
 $("avDownload").onclick=function(){
   if(!av2.ready){toast("קודם העלה תמונה או בחר דוגמה");return}
   drawAvatar();
+  saveAvatarCreation();
   $("avCanvas").toBlob(function(b){
     if(!b){toast("ההורדה נכשלה — נסה שוב");return}
     addRecent("🧑‍🎨","אווטאר ריאליסטי (PNG)","avatar");
@@ -4743,9 +4884,10 @@ function createVideo(){
     var v=$("vidResultVideo");v.src=res.url;
     $("vidEmpty").style.display="none";
     $("vidResult").classList.add("on");
-    createStatus($("vidStatus"),"ok","✓ הסרטון מוכן! אפשר לצפות ולהוריד אותו כ-MP4 🎬");
+    createStatus($("vidStatus"),"ok","✓ הסרטון מוכן! אפשר לצפות ולהוריד אותו כ-MP4 🎬 נשמר באזור האישי ✓");
     addRecent("🎬","סרטון: "+desc.slice(0,44),"video",res.url);
-    toast("הסרטון מוכן! 🎬");
+    saveCreation("video",desc.slice(0,120),res.url,{silent:true});
+    toast("הסרטון מוכן! 🎬 נשמר באזור האישי ✓");
     launchConfetti(70);
     v.play().catch(function(){});
   }).catch(function(err){
@@ -4764,6 +4906,10 @@ $("vidAgain").onclick=function(){$("vidPrompt").focus();window.scrollTo({top:0,b
 $("vidDownload").onclick=function(){
   if(!vidResultUrl){toast(L("קודם צור סרטון","Create a video first"));return}
   downloadFile(vidResultUrl,"maof-video-"+fileStamp()+".{ext}",{btn:this,fallbackExt:"mp4"});
+};
+$("vidHtmlDownload").onclick=function(){
+  if(!vidResultUrl){toast(L("קודם צור סרטון","Create a video first"));return}
+  downloadMediaHtml("video",$("vidPrompt").value.trim().slice(0,120)||L("סרטון ממעוף","Maof video"),vidResultUrl,this);
 };
 /* ---- quick local animation mode ---- */
 function wrapText(ctx,text,x,y,maxW,lh){
@@ -4852,7 +4998,13 @@ $("vidRecord").onclick=function(){
       +'<button class="btn" id="vidAnimDownload" style="display:block;width:100%;margin-top:10px">⬇ הורד את האנימציה</button>';
     $("vidAnimDownload").onclick=function(){downloadFile(blob,"maof-animation-"+fileStamp()+".webm",{btn:this})};
     addRecent("🎬","אנימציה: "+($("vidTitle").value||""),"video");
-    toast("האנימציה מוכנה! 🎬");
+    var animTitle=$("vidTitle").value.trim()||L("אנימציה ממעוף","Maof animation");
+    try{
+      var fr=new FileReader();
+      fr.onload=function(){saveCreation("video",animTitle,String(fr.result||""),{silent:true})};
+      fr.readAsDataURL(blob);
+    }catch(e){}
+    toast("האנימציה מוכנה! 🎬 נשמר באזור האישי ✓");
     $("vidRecord").disabled=false;$("vidPlay").disabled=false;$("vidStop").style.display="none";
   };
   $("vidRecord").disabled=true;$("vidPlay").disabled=true;
@@ -5013,14 +5165,15 @@ function generateAiImageStudio(){
     imgAiUrl=res.url;imgDrawn=true;
     var im=$("imgAiResult");im.src=res.url;im.alt="התמונה שיצרת: "+desc;im.classList.add("on");
     $("imgCanvas").style.display="none";
-    createStatus($("imgStatus"),"ok","✓ התמונה מוכנה! אפשר להוריד אותה למטה, או ללחוץ ״וריאציה״ לעוד אחת.");
+    createStatus($("imgStatus"),"ok","✓ התמונה מוכנה! אפשר להוריד אותה למטה, או ללחוץ ״וריאציה״ לעוד אחת. נשמר באזור האישי ✓");
+    saveCreation("image",desc.slice(0,120),res.url,{silent:true});
     var thumb=document.createElement("img");
     thumb.src=res.url;thumb.alt=desc;thumb.title="לחץ להצגה";
     thumb.onclick=function(){im.src=thumb.src;im.classList.add("on");$("imgCanvas").style.display="none";imgAiUrl=thumb.src};
     var box=$("imgThumbs");box.insertBefore(thumb,box.firstChild);
     while(box.children.length>8)box.removeChild(box.lastChild);
     addRecent("🖼️","תמונה: "+desc,"image",res.url);
-    toast("התמונה מוכנה ✦");
+    toast("התמונה מוכנה ✦ נשמר באזור האישי ✓");
   }).catch(function(err){
     job.stop();imgBusy=false;$("imgGen").disabled=false;$("imgVar").disabled=false;
     if(imgCancelled||(err&&err.code==="cancelled")){
@@ -5032,13 +5185,19 @@ function generateAiImageStudio(){
     if(rb)rb.onclick=generateAiImageStudio;
   });
 }
+function saveLocalImageCreation(){
+  try{
+    var dataUrl=$("imgCanvas").toDataURL("image/jpeg",0.92);
+    saveCreation("image",($("imgPrompt").value.trim()||L("תמונה ממעוף","Maof image")).slice(0,120),dataUrl,{key:"image:"+hash(dataUrl),silent:true});
+  }catch(e){}
+}
 $("imgGen").onclick=function(){
   if(imgMode==="ai"){generateAiImageStudio();return}
-  imgSeed=1;genImage();addRecent("🖼️","תמונה: "+($("imgPrompt").value.trim()||"ללא כותרת"),"image");toast("התמונה מוכנה ✦");
+  imgSeed=1;genImage();saveLocalImageCreation();addRecent("🖼️","תמונה: "+($("imgPrompt").value.trim()||"ללא כותרת"),"image");toast("התמונה מוכנה ✦ נשמר באזור האישי ✓");
 };
 $("imgVar").onclick=function(){
   if(imgMode==="ai"){generateAiImageStudio();return}
-  imgSeed++;genImage();toast("וריאציה חדשה 🎨");
+  imgSeed++;genImage();saveLocalImageCreation();toast("וריאציה חדשה 🎨 נשמר באזור האישי ✓");
 };
 $("imgDownload").onclick=function(){
   var btn=this;
@@ -5050,6 +5209,14 @@ $("imgDownload").onclick=function(){
     if(!b){toast(L("ההורדה נכשלה — נסה שוב","Download failed — please try again"));return}
     downloadFile(b,"maof-image-"+fileStamp()+".png",{btn:btn});
   },"image/png");
+};
+$("imgHtmlDownload").onclick=function(){
+  var title=($("imgPrompt").value.trim()||L("תמונה ממעוף","Maof image")).slice(0,120);
+  if($("imgAiResult").classList.contains("on")&&imgAiUrl){
+    downloadMediaHtml("image",title,imgAiUrl,this);return;
+  }
+  try{downloadMediaHtml("image",title,$("imgCanvas").toDataURL("image/png"),this)}
+  catch(e){toast(L("ההורדה נכשלה — נסה שוב","Download failed — please try again"))}
 };
 
 /* ================= VOICE ================= */
@@ -5180,12 +5347,13 @@ function createNarration(){
     job.stop();voiceBusy=false;$("voiceCreate").disabled=false;
     var meta=voiceLabel(voiceId)+" · "+styleLabel(voiceStyleVal);
     playVoiceUrl(url,text,meta);
-    createStatus($("voiceStatus"),"ok","✓ הקריינות מוכנה! האזינו למטה או הורידו כ-MP3.");
+    createStatus($("voiceStatus"),"ok","✓ הקריינות מוכנה! האזינו למטה או הורידו כ-MP3. נשמר באזור האישי ✓");
+    saveCreation("voice",text.slice(0,120),url,{silent:true});
     voiceHist.unshift({text:text,url:url,voice:voiceId,style:voiceStyleVal,time:Date.now()});
     voiceHist=voiceHist.slice(0,20);store.set("voice",voiceHist);
     renderVoiceHist();
     addRecent("🎙️","קריינות: "+text.slice(0,40)+"…","voice",url);
-    toast("הקריינות מוכנה 🎙️");
+    toast("הקריינות מוכנה 🎙️ נשמר באזור האישי ✓");
   }).catch(function(err){
     job.stop();voiceBusy=false;$("voiceCreate").disabled=false;
     if(voiceCancelled||(err&&err.code==="cancelled")){
@@ -5202,6 +5370,10 @@ $("voiceAgain").onclick=function(){$("voiceText").focus();$("voiceText").select(
 $("voiceDownload").onclick=function(){
   if(!voiceUrl){toast(L("קודם צור קריינות","Create a narration first"));return}
   downloadFile(voiceUrl,"maof-voice-"+fileStamp()+".{ext}",{btn:this,fallbackExt:"mp3"});
+};
+$("voiceHtmlDownload").onclick=function(){
+  if(!voiceUrl){toast(L("קודם צור קריינות","Create a narration first"));return}
+  downloadMediaHtml("voice",($("voiceText").value.trim()||L("קריינות ממעוף","Maof voiceover")).slice(0,120),voiceUrl,this);
 };
 function renderVoiceHist(){
   var el=$("voiceHistory");
@@ -5290,7 +5462,8 @@ $("botSave").onclick=function(){
   if(i>-1)savedBots[i]=cfg;else savedBots.unshift(cfg);
   store.set("bots",savedBots);renderBots();resetBotChat();syncBotTitle();
   addRecent("🤖","בוט: "+cfg.name,"bot");
-  toast("הבוט ״"+cfg.name+"״ נשמר ✓");
+  saveCreation("bot",cfg.name,botHtml(cfg),{key:"bot:"+cfg.name,silent:true});
+  toast("הבוט ״"+cfg.name+"״ נשמר באזור האישי ✓");
 };
 function renderBots(){
   var el=$("botList");
@@ -5309,8 +5482,7 @@ $("botExportJson").onclick=function(){
   downloadFile(new Blob([JSON.stringify(botConfig(),null,2)],{type:"application/json"}),
     "maof-bot-"+safeFileName(botConfig().name)+"-"+fileStamp()+".json",{btn:this});
 };
-$("botExportHtml").onclick=function(){
-  var cfg=botConfig();
+function botHtml(cfg){
   var html='<!doctype html><html lang="'+LANG+'" dir="'+(LANG==="en"?"ltr":"rtl")+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(cfg.name)+'</title>'
   +'<style>body{margin:0;font-family:system-ui,sans-serif;background:#0d0b07;color:#f7ead0;display:flex;flex-direction:column;height:100vh}'
   +'header{padding:16px 20px;border-bottom:1px solid rgba(212,175,55,.3);font-weight:900;font-size:20px}'
@@ -5329,10 +5501,483 @@ $("botExportHtml").onclick=function(){
   +'add("bot",CFG.greet);'
   +'document.getElementById("f").onsubmit=function(e){e.preventDefault();var i=document.getElementById("i"),v=i.value.trim();if(!v)return;i.value="";add("me",v);setTimeout(function(){add("bot",reply(v))},500)};'
   +'<\/script></body></html>';
+  return html;
+}
+$("botExportHtml").onclick=function(){
+  var cfg=botConfig();
+  var html=botHtml(cfg);
+  saveCreation("bot",cfg.name,html,{key:"bot:"+cfg.name,silent:true});
   downloadFile(new Blob([html],{type:"text/html;charset=utf-8"}),
     "maof-bot-"+safeFileName(cfg.name)+"-"+fileStamp()+".html",{btn:this});
 };
 renderBots();
+/* ================= PERSONAL AREA (all creations, saved to the account) =================
+   Every successful creation is saved here immediately: to the account when
+   logged in (POST /api/creations with the login Bearer token), otherwise on
+   this device — and uploaded to the account automatically at login. */
+var CREATION_TYPES={
+  site:{icon:"🌐",he:"אתר",en:"Website"},
+  app:{icon:"📱",he:"אפליקציה",en:"App"},
+  game:{icon:"🎮",he:"משחק",en:"Game"},
+  video:{icon:"🎬",he:"סרטון",en:"Video"},
+  image:{icon:"🖼️",he:"תמונה",en:"Image"},
+  voice:{icon:"🎙️",he:"קריינות",en:"Voiceover"},
+  avatar:{icon:"🧑‍🎨",he:"אווטאר",en:"Avatar"},
+  bot:{icon:"🤖",he:"בוט",en:"Bot"}
+};
+var creations=store.get("creations",[]);
+if(!Array.isArray(creations))creations=[];
+creations=creations.filter(function(it){return it&&it.type&&typeof it.content==="string"&&it.content});
+var deletedServerIds=store.get("creations-deleted",[]);
+if(!Array.isArray(deletedServerIds))deletedServerIds=[];
+var paFilter="all",paQuery="",paSyncPromise=null,paDeleteItem=null;
+function authToken(){var a=store.get("auth",null);return a&&a.token?a.token:""}
+function accountKey(){
+  var a=store.get("auth",null),u=(a&&a.user)||{};
+  return String(u.id||u.email||"").toLowerCase();
+}
+/* creations are segregated by account: account creations are hidden after
+   logout and never uploaded into a different account; only creations made
+   while logged out (owner "") move into the account at login, as requested */
+function visibleCreations(){
+  var key=accountKey();
+  return creations.filter(function(it){
+    var owner=it.owner||"";
+    return owner===""||(key&&owner===key);
+  });
+}
+function creationUid(){return "c"+Date.now().toString(36)+Math.random().toString(36).slice(2,9)}
+function isHtmlCreation(t){return t==="site"||t==="app"||t==="game"||t==="bot"}
+function creationTypeLabel(t){var m=CREATION_TYPES[t]||CREATION_TYPES.site;return L(m.he,m.en)}
+function sortCreations(){creations.sort(function(a,b){return new Date(b.created_at||0)-new Date(a.created_at||0)})}
+function persistCreations(){
+  var guard=0;
+  while(guard++<80){
+    try{localStorage.setItem("maof-creations",JSON.stringify(creations));return true}catch(e){
+      if(creations.length<=1)return false;
+      /* device storage is full: drop the oldest creation that is already
+         safe in the account first, so nothing unsaved is lost */
+      var idx=-1;
+      for(var i=creations.length-1;i>=0;i--){
+        if(creations[i].serverId&&!creations[i].pending){idx=i;break}
+      }
+      if(idx<0)idx=creations.length-1;
+      creations.splice(idx,1);
+    }
+  }
+  return false;
+}
+function postCreation(item){
+  return apiRequest("/api/creations",{method:"POST",timeout:90000,retries:2,
+    body:{type:item.type,title:item.title,content:item.content}
+  }).then(function(res){
+    var newId=res&&(res.id!=null?res.id:(res.item&&res.item.id));
+    if(newId==null)throw{message:"save failed"};
+    var oldId=item.serverId;
+    item.serverId=newId;item.pending=false;item.owner=accountKey();
+    persistCreations();renderPersonal();
+    if(oldId!=null&&String(oldId)!==String(newId)){
+      apiRequest("/api/creations/"+encodeURIComponent(oldId),{method:"DELETE",timeout:60000,retries:1}).catch(function(){});
+    }
+    return item;
+  });
+}
+function saveCreation(type,title,content,opts){
+  opts=opts||{};
+  if(!content||typeof content!=="string")return null;
+  if(!CREATION_TYPES[type])type="site";
+  title=String(title||creationTypeLabel(type)).replace(/\s+/g," ").trim().slice(0,180)||creationTypeLabel(type);
+  var item=null,visible=visibleCreations();
+  if(opts.key){
+    for(var i=0;i<visible.length;i++)if(visible[i].key===opts.key){item=visible[i];break}
+  }
+  if(item){
+    item.type=type;item.title=title;item.content=content;
+    item.created_at=new Date().toISOString();item.pending=true;
+    if(accountKey())item.owner=accountKey();
+  }else{
+    item={id:creationUid(),serverId:null,key:opts.key||"",type:type,title:title,
+      content:content,created_at:new Date().toISOString(),pending:true,owner:accountKey()};
+    creations.unshift(item);
+  }
+  sortCreations();persistCreations();renderPersonal();
+  if(!opts.silent)toast(L("נשמר באזור האישי ✓","Saved to your personal area ✓"));
+  if(authToken()&&content.length<=4000000){
+    postCreation(item).catch(function(){
+      item.pending=true;persistCreations();renderPersonal();
+    });
+  }
+  return item;
+}
+function uploadPendingCreations(){
+  if(!authToken())return Promise.resolve(0);
+  var key=accountKey();
+  var queue=creations.filter(function(it){
+    return (it.pending||!it.serverId)&&(!(it.owner||"")||it.owner===key);
+  });
+  var done=0;
+  return queue.reduce(function(chain,item){
+    return chain.then(function(){
+      if(!item.content||item.content.length>4000000)return null;
+      return postCreation(item).then(function(){done++}).catch(function(){});
+    });
+  },Promise.resolve()).then(function(){return done});
+}
+function fetchServerCreations(){
+  if(!authToken())return Promise.resolve(0);
+  return apiRequest("/api/creations",{timeout:90000,retries:2}).then(function(res){
+    var items=(res&&res.items)||[];
+    var tomb=deletedServerIds.map(function(x){return String(x)});
+    items.forEach(function(sv){
+      if(!sv||sv.id==null||typeof sv.content!=="string"||!sv.content)return;
+      if(tomb.indexOf(String(sv.id))>-1)return;
+      var local=null;
+      for(var i=0;i<creations.length;i++){
+        if(creations[i].serverId!=null&&String(creations[i].serverId)===String(sv.id)){local=creations[i];break}
+      }
+      if(local){
+        local.owner=accountKey();
+        if(!local.pending){
+          local.type=CREATION_TYPES[sv.type]?sv.type:local.type;
+          local.title=sv.title||local.title;
+          local.content=sv.content;
+          local.created_at=sv.created_at||local.created_at;
+        }
+      }else{
+        creations.push({id:"srv-"+sv.id,serverId:sv.id,key:"",owner:accountKey(),
+          type:CREATION_TYPES[sv.type]?sv.type:"site",title:sv.title||creationTypeLabel(sv.type),
+          content:sv.content,created_at:sv.created_at||new Date().toISOString(),pending:false});
+      }
+    });
+    sortCreations();persistCreations();renderPersonal();
+    return items.length;
+  });
+}
+function syncPersonal(){
+  if(!authToken())return Promise.resolve(0);
+  if(paSyncPromise)return paSyncPromise;
+  var key=accountKey(),claimed=false;
+  creations.forEach(function(it){
+    if(!(it.owner||"")){it.owner=key;claimed=true}
+  });
+  if(claimed)persistCreations();
+  var tomb=deletedServerIds.slice();
+  var chain=Promise.resolve();
+  tomb.forEach(function(id){
+    chain=chain.then(function(){
+      return apiRequest("/api/creations/"+encodeURIComponent(id),{method:"DELETE",timeout:60000,retries:1})
+        .then(function(){
+          deletedServerIds=deletedServerIds.filter(function(x){return String(x)!==String(id)});
+          store.set("creations-deleted",deletedServerIds);
+        }).catch(function(){});
+    });
+  });
+  paSyncPromise=chain.then(uploadPendingCreations).then(function(uploaded){
+    return fetchServerCreations().then(function(){return uploaded}).catch(function(){return uploaded});
+  }).then(function(n){
+    paSyncPromise=null;renderPersonal();return n;
+  },function(){
+    paSyncPromise=null;renderPersonal();return 0;
+  });
+  return paSyncPromise;
+}
+/* ---- standalone HTML page that presents a media creation ---- */
+function creationStandaloneHtml(item,src){
+  var en=LANG==="en";
+  var title=esc(item.title||creationTypeLabel(item.type));
+  var media="";
+  if(item.type==="video"){
+    media='<video src="'+esc(src)+'" controls playsinline autoplay style="width:100%;max-height:72vh;border-radius:18px;background:#000"></video>';
+  }else if(item.type==="voice"){
+    media='<div class="mic">🎙️</div><audio src="'+esc(src)+'" controls autoplay style="width:100%"></audio>';
+  }else{
+    media='<img src="'+esc(src)+'" alt="'+title+'" style="width:100%;max-height:72vh;object-fit:contain;border-radius:18px">';
+  }
+  var dlName=safeFileName(item.title||"maof-creation");
+  return '<!doctype html><html lang="'+LANG+'" dir="'+(en?"ltr":"rtl")+'"><head><meta charset="utf-8">'
+    +'<meta name="viewport" content="width=device-width,initial-scale=1">'
+    +'<title>'+title+' · '+(en?"Maof AI Studio":"מעוף AI סטודיו")+'</title>'
+    +'<meta name="description" content="'+title+'">'
+    +'<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#f8fafc;'
+    +'background:radial-gradient(800px 460px at 50% -10%,rgba(139,92,246,.45),transparent 62%),radial-gradient(640px 420px at 90% 110%,rgba(20,184,166,.28),transparent 60%),#050816;'
+    +'display:flex;align-items:center;justify-content:center;padding:26px 16px}'
+    +'.card{width:100%;max-width:860px;background:rgba(17,23,53,.88);border:1px solid rgba(139,92,246,.45);border-radius:26px;padding:30px 26px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.55)}'
+    +'.brand{font-weight:900;letter-spacing:.04em;color:#2dd4bf;margin-bottom:14px}'
+    +'h1{margin:0 0 8px;font-size:clamp(25px,5vw,38px);line-height:1.25;overflow-wrap:anywhere}'
+    +'p{color:#a5b0d6;line-height:1.7;margin:0 auto 22px;max-width:560px}'
+    +'.mic{font-size:74px;line-height:1.15;margin-bottom:16px}'
+    +'audio{height:54px}'
+    +'.btn{display:inline-block;margin-top:24px;background:linear-gradient(90deg,#8b5cf6,#6366f1 48%,#14b8a6);color:#fff;text-decoration:none;font-weight:900;'
+    +'padding:15px 36px;border-radius:999px;font-size:17px;min-height:52px}'
+    +'footer{margin-top:24px;color:#7c89b8;font-size:13.5px}'
+    +'@media(max-width:560px){.card{padding:22px 16px}}</style></head><body>'
+    +'<main class="card"><div class="brand">✦ '+(en?"MAOF AI STUDIO":"מעוף AI סטודיו")+'</div>'
+    +'<h1>'+title+'</h1><p>'+(en
+      ?"Your creation from Maof AI Studio — watch, listen and download it to your phone or computer, anytime."
+      :"היצירה שלך ממעוף AI סטודיו — אפשר לצפות, להאזין ולהוריד אותה לטלפון או למחשב, בכל רגע.")+'</p>'
+    +media
+    +'<div><a class="btn" href="'+esc(src)+'" download="'+esc(dlName)+'">⬇ '+(en?"Download the file":"הורד את הקובץ")+'</a></div>'
+    +'<footer>'+(en?"Created with Maof AI Studio":"נוצר עם מעוף AI סטודיו")+'</footer></main></body></html>';
+}
+function creationBaseName(item){
+  return safeFileName(String(item.title||"maof-creation").slice(0,70))||"maof-creation";
+}
+function creationFallbackExt(item){
+  return item.type==="video"?"mp4":item.type==="voice"?"mp3":isHtmlCreation(item.type)?"html":"png";
+}
+function downloadCreation(item,btn){
+  if(isHtmlCreation(item.type)){
+    return downloadFile(new Blob([item.content],{type:"text/html;charset=utf-8"}),
+      creationBaseName(item)+".html",{btn:btn});
+  }
+  return downloadFile(item.content,creationBaseName(item)+".{ext}",
+    {btn:btn,fallbackExt:creationFallbackExt(item)});
+}
+function downloadCreationHtml(item,btn){
+  if(isHtmlCreation(item.type))return downloadCreation(item,btn);
+  var name=creationBaseName(item)+".html";
+  function save(src){
+    return downloadFile(new Blob([creationStandaloneHtml(item,src)],{type:"text/html;charset=utf-8"}),name,{btn:btn});
+  }
+  /* embed the media inside the HTML file itself when possible, so the
+     downloaded page works on its own on the phone or computer */
+  if(/^data:/i.test(item.content))return save(item.content);
+  if(btn)btn.disabled=true;
+  toast(L("מכין את קובץ ה-HTML…","Preparing your HTML file…"));
+  return fetch(item.content).then(function(r){
+    if(!r.ok)throw new Error("fetch failed");
+    return r.blob();
+  }).then(function(blob){
+    if(!blob||!blob.size||blob.size>9000000)throw new Error("too big");
+    return new Promise(function(resolve,reject){
+      var fr=new FileReader();
+      fr.onload=function(){resolve(fr.result)};
+      fr.onerror=reject;
+      fr.readAsDataURL(blob);
+    });
+  }).then(function(dataUrl){
+    if(btn)btn.disabled=false;
+    return save(dataUrl);
+  }).catch(function(){
+    if(btn)btn.disabled=false;
+    return save(item.content);
+  });
+}
+function downloadMediaHtml(type,title,content,btn){
+  if(!content){toast(L("קודם צור משהו, ואז נוריד אותו כ-HTML","Create something first, then download it as HTML"));return}
+  return downloadCreationHtml({type:type,title:title,content:content},btn);
+}
+function openCreation(item){
+  $("modalTitle").textContent=item.title;
+  setModalHtml(isHtmlCreation(item.type)?item.content:creationStandaloneHtml(item,item.content));
+  $("modal").classList.add("on");
+}
+function deleteCreation(item){
+  creations=creations.filter(function(it){return it.id!==item.id});
+  persistCreations();renderPersonal();
+  toast(L("היצירה נמחקה","Creation deleted"));
+  if(item.serverId!=null&&authToken()){
+    apiRequest("/api/creations/"+encodeURIComponent(item.serverId),{method:"DELETE",timeout:60000,retries:2})
+      .catch(function(){
+        if(deletedServerIds.map(String).indexOf(String(item.serverId))<0){
+          deletedServerIds.push(item.serverId);
+          store.set("creations-deleted",deletedServerIds);
+        }
+      });
+  }else if(item.serverId!=null){
+    if(deletedServerIds.map(String).indexOf(String(item.serverId))<0){
+      deletedServerIds.push(item.serverId);
+      store.set("creations-deleted",deletedServerIds);
+    }
+  }
+}
+function creationDateText(item){
+  var d=new Date(item.created_at||Date.now());
+  if(isNaN(d.getTime()))return "";
+  try{
+    return d.toLocaleDateString(LANG==="en"?"en-US":"he-IL",{day:"numeric",month:"short",year:"numeric"})
+      +" · "+d.toLocaleTimeString(LANG==="en"?"en-US":"he-IL",{hour:"2-digit",minute:"2-digit"});
+  }catch(e){return d.toLocaleDateString()}
+}
+function creationStatusText(item){
+  if(item.pending&&!item.serverId){
+    return authToken()
+      ?L("שמור במכשיר — יישמר בחשבון מיד","Saved on this device — saving to your account")
+      :L("שמור במכשיר — יעלה לחשבון כשתתחבר","Saved on this device — it will move to your account when you log in");
+  }
+  if(item.pending)return L("עודכן במכשיר — יישמר בחשבון מיד","Updated on this device — saving to your account");
+  return L("שמור בחשבון שלך ✓","Saved in your account ✓");
+}
+function renderPersonal(){
+  var grid=$("paGrid");
+  if(!grid)return;
+  sortCreations();
+  var visible=visibleCreations();
+  var btn=$("personalBtn");
+  if(btn)btn.textContent=L("👤 האזור האישי","👤 My personal area")+(visible.length?" ("+visible.length+")":"");
+  var sub=$("paSub");
+  if(sub)sub.textContent=authToken()
+    ?L("כל היצירות שלך שמורות בחשבון — אתרים, אפליקציות, משחקים, סרטונים, תמונות, קריינות, אווטארים ובוטים. אפשר לפתוח ולהוריד כל אחת למכשיר, כקובץ מקורי או כקובץ HTML.",
+       "All your creations are saved in your account — websites, apps, games, videos, images, voiceovers, avatars and bots. Open any of them and download it to your device, as the original file or as an HTML file.")
+    :L("כל היצירות שלך שמורות במכשיר הזה — אתרים, אפליקציות, משחקים, סרטונים, תמונות, קריינות, אווטארים ובוטים. התחבר כדי לשמור אותן בחשבון ולראות אותן מכל מכשיר.",
+       "All your creations are saved on this device — websites, apps, games, videos, images, voiceovers, avatars and bots. Log in to keep them in your account and see them on any device.");
+  var loginBtn=$("paLoginBtn");
+  if(loginBtn)loginBtn.style.display=authToken()?"none":"";
+  var count=$("paCount");
+  if(count)count.textContent=visible.length
+    ?visible.length+" "+L(visible.length===1?"יצירה":"יצירות",visible.length===1?"creation":"creations"):"";
+  /* filters */
+  var filters=$("paFilters");
+  if(filters){
+    var counts={all:visible.length};
+    visible.forEach(function(it){counts[it.type]=(counts[it.type]||0)+1});
+    var order=["all","site","app","game","video","image","voice","avatar","bot"];
+    filters.innerHTML=order.map(function(t){
+      var label=t==="all"?L("הכול","All"):CREATION_TYPES[t].icon+" "+creationTypeLabel(t);
+      return '<button type="button" data-pa-filter="'+t+'" class="'+(paFilter===t?"on":"")+'">'
+        +esc(label)+(counts[t]?" ("+counts[t]+")":"")+"</button>";
+    }).join("");
+    filters.querySelectorAll("[data-pa-filter]").forEach(function(b){
+      b.onclick=function(){paFilter=b.dataset.paFilter;renderPersonal()};
+    });
+  }
+  var q=paQuery.trim().toLowerCase();
+  var list=visible.filter(function(it){
+    if(paFilter!=="all"&&it.type!==paFilter)return false;
+    if(q&&(it.title||"").toLowerCase().indexOf(q)<0)return false;
+    return true;
+  });
+  var empty=$("paEmpty");
+  if(empty)empty.style.display=visible.length?"none":"block";
+  if(!list.length){
+    grid.innerHTML=visible.length
+      ?'<div class="empty" style="grid-column:1/-1">'
+        +L("לא נמצאו יצירות שמתאימות לחיפוש או לסינון.","No creations match your search or filter.")+"</div>"
+      :"";
+    return;
+  }
+  grid.innerHTML=list.map(function(item){
+    var meta=CREATION_TYPES[item.type]||CREATION_TYPES.site;
+    var prev="";
+    if(item.type==="image"||item.type==="avatar"){
+      prev='<img src="'+esc(item.content)+'" alt="" loading="lazy"><div class="pa-fallback">'+meta.icon+"</div>";
+    }else if(item.type==="video"){
+      prev='<video src="'+esc(item.content)+'" controls playsinline preload="metadata"></video><div class="pa-fallback">'+meta.icon+"</div>";
+    }else if(item.type==="voice"){
+      prev='<div><div class="pa-big">🎙️</div><audio src="'+esc(item.content)+'" controls preload="metadata"></audio></div>';
+    }else{
+      prev='<div class="pa-big">'+meta.icon+"</div>";
+    }
+    return '<article class="pa-card">'
+      +'<div class="pa-prev"><span class="pa-type">'+meta.icon+" "+esc(creationTypeLabel(item.type))+"</span>"+prev+"</div>"
+      +'<div class="pa-body"><h3 data-no-translate>'+esc(item.title)+"</h3>"
+      +'<div class="pa-meta">'+esc(creationDateText(item))+"</div>"
+      +'<div class="pa-status">'+esc(creationStatusText(item))+"</div>"
+      +'<div class="pa-actions">'
+      +'<button class="btn ghost" type="button" data-pa-act="open" data-pa-id="'+esc(item.id)+'">👁️ '+L("פתח","Open")+"</button>"
+      +'<button class="btn" type="button" data-pa-act="download" data-pa-id="'+esc(item.id)+'">⬇ '+L("הורד","Download")+"</button>"
+      +'<button class="btn ghost" type="button" data-pa-act="html" data-pa-id="'+esc(item.id)+'">'+L("הורד HTML","Download HTML")+"</button>"
+      +'<button class="btn ghost pa-del" type="button" data-pa-act="delete" data-pa-id="'+esc(item.id)+'" aria-label="'+L("מחק","Delete")+'">🗑️</button>'
+      +"</div></div></article>";
+  }).join("");
+  grid.querySelectorAll(".pa-prev img,.pa-prev video").forEach(function(el){
+    el.addEventListener("error",function(){
+      var wrap=el.closest(".pa-prev");
+      if(wrap)wrap.classList.add("broken");
+    },true);
+  });
+  grid.querySelectorAll("[data-pa-act]").forEach(function(b){
+    b.onclick=function(){
+      var item=null,vis=visibleCreations();
+      for(var i=0;i<vis.length;i++)if(vis[i].id===b.dataset.paId){item=vis[i];break}
+      if(!item)return;
+      var act=b.dataset.paAct;
+      if(act==="open")openCreation(item);
+      else if(act==="download")downloadCreation(item,b);
+      else if(act==="html")downloadCreationHtml(item,b);
+      else if(act==="delete"){
+        paDeleteItem=item;
+        $("paConfirmText").textContent=L("״","“")+item.title+L("״ תימחק מהאזור האישי. אי אפשר לשחזר אותה אחר כך.",
+          "” will be deleted from your personal area. This cannot be undone.");
+        $("paConfirm").classList.add("on");
+        setTimeout(function(){$("paConfirmCancel").focus()},60);
+      }
+    };
+  });
+}
+$("personalBtn").onclick=function(){show("personal")};
+$("paSearch").addEventListener("input",function(){paQuery=this.value;renderPersonal()});
+$("paSyncBtn").onclick=function(){
+  if(!authToken()){
+    renderPersonal();
+    toast(L("היצירות שמורות במכשיר — התחבר כדי לשמור אותן בחשבון","Your creations are saved on this device — log in to keep them in your account"));
+    return;
+  }
+  var b=this;b.disabled=true;
+  syncPersonal().then(function(){b.disabled=false;toast(L("האזור האישי מעודכן ✓","Your personal area is up to date ✓"))});
+};
+$("paLoginBtn").onclick=function(){openAuth("login")};
+document.querySelectorAll("[data-pa-go]").forEach(function(b){
+  b.onclick=function(){show(b.dataset.paGo)};
+});
+$("paConfirmCancel").onclick=function(){$("paConfirm").classList.remove("on");paDeleteItem=null};
+$("paConfirm").addEventListener("click",function(e){
+  if(e.target===this){this.classList.remove("on");paDeleteItem=null}
+});
+$("paConfirmDelete").onclick=function(){
+  $("paConfirm").classList.remove("on");
+  if(paDeleteItem)deleteCreation(paDeleteItem);
+  paDeleteItem=null;
+};
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&$("paConfirm").classList.contains("on")){
+    $("paConfirm").classList.remove("on");paDeleteItem=null;
+  }
+});
+/* bring in creations made before the personal area existed (once) */
+(function migrateLegacyCreations(){
+  try{
+    if(store.get("creations-migrated",false))return;
+    store.set("creations-migrated",true);
+    var added=0;
+    function addLegacy(type,title,content,key,when){
+      if(!content||typeof content!=="string")return;
+      for(var i=0;i<creations.length;i++)if(key&&creations[i].key===key)return;
+      creations.push({id:creationUid(),serverId:null,key:key||"",owner:"",type:type,
+        title:String(title||creationTypeLabel(type)).slice(0,180),content:content,
+        created_at:when?new Date(when).toISOString():new Date().toISOString(),pending:true});
+      added++;
+    }
+    if(typeof site!=="undefined"&&site&&Array.isArray(site.projects)){
+      site.projects.forEach(function(pr){
+        try{
+          var html=pr.aiHtml||(pr.kind==="game"?buildGameHtml(pr):pr.spec?buildSpecHtml(pr):buildSiteHtml(pr));
+          addLegacy(pr.kind==="app"?"app":pr.kind==="game"?"game":"site",pr.name,html,"build:"+pr.name);
+        }catch(e){}
+      });
+    }
+    if(typeof publishedSites!=="undefined"&&Array.isArray(publishedSites)){
+      publishedSites.forEach(function(rec){
+        addLegacy(rec.snapshot&&rec.snapshot.kind==="game"?"game":rec.snapshot&&rec.snapshot.kind==="app"?"app":"site",
+          rec.name,rec.html,"build:"+rec.name,rec.time);
+      });
+    }
+    if(typeof voiceHist!=="undefined"&&Array.isArray(voiceHist)){
+      voiceHist.forEach(function(h){
+        if(h&&h.url)addLegacy("voice",(h.text||"").slice(0,80),h.url,"",h.time);
+      });
+    }
+    if(typeof savedBots!=="undefined"&&Array.isArray(savedBots)){
+      savedBots.forEach(function(b){
+        try{addLegacy("bot",b.name,botHtml(b),"bot:"+b.name)}catch(e){}
+      });
+    }
+    if(added){sortCreations();persistCreations()}
+  }catch(e){}
+})();
+renderPersonal();
+if(authToken())setTimeout(function(){syncPersonal()},900);
+
 /* ================= AUTH ================= */
 var authState=store.get("auth",null);
 if(!authState||!authState.token||!authState.user)authState=null;
@@ -5379,15 +6024,21 @@ function renderAuthArea(){
     +'<span class="uname" data-no-translate>'+esc(name)+'</span><span aria-hidden="true">▾</span></button>'
     +'<div class="user-menu" id="userMenu"><b data-no-translate>'+esc(name)+"</b>"
     +(u.email?'<small data-no-translate>'+esc(u.email)+"</small>":"<small>מחובר למעוף AI סטודיו</small>")
+    +'<button class="btn" id="userPersonalBtn">👤 האזור האישי</button>'
     +'<button class="btn ghost" id="logoutBtn">יציאה מהחשבון</button></div></div>';
   $("userChipBtn").onclick=function(e){
     e.stopPropagation();
     $("userMenu").classList.toggle("on");
   };
+  $("userPersonalBtn").onclick=function(){
+    $("userMenu").classList.remove("on");
+    show("personal");
+  };
   $("logoutBtn").onclick=function(){
     authState=null;
     try{localStorage.removeItem("maof-auth")}catch(e){}
     renderAuthArea();
+    if(typeof renderPersonal==="function")renderPersonal();
     toast("התנתקתם. להתראות 👋");
   };
 }
@@ -5403,6 +6054,12 @@ function setAuth(data){
   closeAuth();
   var first=((authState.user.name||"").trim().split(/\s+/)[0])||"";
   toast(first?"שלום "+first+"! התחברתם בהצלחה 🎉":"התחברתם בהצלחה 🎉");
+  if(typeof renderPersonal==="function")renderPersonal();
+  if(typeof syncPersonal==="function"){
+    syncPersonal().then(function(uploaded){
+      if(uploaded>0)toast(L("היצירות שלך נשמרו בחשבון, באזור האישי ✓","Your creations are saved in your account, in your personal area ✓"));
+    });
+  }
 }
 function authError(msg){
   var el=$("authErr");
