@@ -278,7 +278,22 @@ iframe.b44-iframe.mobile{max-width:390px}
 .create-status.err{border-color:rgba(255,120,120,.55);background:rgba(255,90,90,.07)}
 .create-status.ok{border-color:rgba(52,211,153,.55)}
 .create-status .btn{margin-top:10px}
-.topbar-right{display:flex;align-items:center;gap:10px}
+.topbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.lang-switch{display:flex;gap:4px;background:rgba(255,255,255,.05);border:1.5px solid var(--line);border-radius:999px;padding:4px}
+.lang-switch button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:8px 16px;font-weight:900;font-size:15px;min-height:40px;transition:.18s;white-space:nowrap}
+.lang-switch button.on{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(99,102,241,.45)}
+.lang-switch button:hover{color:#fff}
+[dir="ltr"] .prompt-card,[dir="ltr"] .card,[dir="ltr"] .user-menu,[dir="ltr"] .publish-note{text-align:left}
+[dir="ltr"] .msg.me{border-bottom-right-radius:16px;border-bottom-left-radius:4px}
+[dir="ltr"] .msg.bot{border-bottom-left-radius:16px;border-bottom-right-radius:4px}
+[dir="ltr"] .bmsg.me{border-bottom-right-radius:16px;border-bottom-left-radius:4px}
+[dir="ltr"] .bmsg.bot{border-bottom-left-radius:16px;border-bottom-right-radius:4px}
+@media(max-width:680px){.topbar-right{justify-content:flex-start}.lang-switch button{padding:8px 13px;font-size:14px}}
+.cols>*,.b44-body>*,.seo-score>div{min-width:0}
+input,textarea,select{min-width:0;max-width:100%}
+.toast{border-radius:24px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.b44-body{grid-template-columns:minmax(0,1fr)}}
 .auth-btn{border:0;border-radius:999px;padding:11px 24px;font-weight:900;font-size:15.5px;color:#fff;background:var(--grad);box-shadow:0 8px 24px rgba(99,102,241,.42);transition:.2s;min-height:46px;white-space:nowrap}
 .auth-btn:hover{transform:translateY(-1px)}
 .user-chip{position:relative}
@@ -338,6 +353,10 @@ audio.voice-player{width:100%;height:50px;border-radius:14px}
   <div class="topbar">
     <div class="logo"><div class="logo-mark">✦</div><div>מעוף<span class="dot">.</span> AI<small>MAOF AI STUDIO</small></div></div>
     <div class="topbar-right">
+      <div class="lang-switch" role="group" aria-label="שפה / Language">
+        <button type="button" data-lang="he" class="on" aria-pressed="true">עברית</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
       <div class="badge">אתרים · סרטונים · תמונות — בעברית, בלי קוד</div>
       <div id="authArea"><button class="auth-btn" id="authOpen">התחברות</button></div>
     </div>
@@ -573,7 +592,7 @@ audio.voice-player{width:100%;height:50px;border-radius:14px}
         <div class="vid-result" id="vidResult">
           <video id="vidResultVideo" controls playsinline></video>
           <div class="row" style="margin-top:14px">
-            <a class="btn" id="vidDownload" href="#" download="maof-video.mp4" style="flex:1;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center">⬇ הורד סרטון MP4</a>
+            <button class="btn" id="vidDownload" style="flex:1">⬇ הורד סרטון MP4</button>
             <button class="btn ghost" id="vidAgain">צור עוד אחד</button>
           </div>
         </div>
@@ -712,10 +731,10 @@ audio.voice-player{width:100%;height:50px;border-radius:14px}
           <button class="btn" id="botChatBtn">שלח</button>
         </div>
         <div class="chips" style="justify-content:flex-start;margin-top:12px">
-          <button class="chip bot-q">מה המחיר?</button>
-          <button class="chip bot-q">מתי פתוח?</button>
-          <button class="chip bot-q">יש משלוחים?</button>
-          <button class="chip bot-q">שלום</button>
+          <button class="chip bot-q" data-q-he="מה המחיר?" data-q-en="What's the price?">מה המחיר?</button>
+          <button class="chip bot-q" data-q-he="מתי פתוח?" data-q-en="When are you open?">מתי פתוח?</button>
+          <button class="chip bot-q" data-q-he="יש משלוחים?" data-q-en="Do you deliver?">יש משלוחים?</button>
+          <button class="chip bot-q" data-q-he="שלום" data-q-en="Hello">שלום</button>
         </div>
       </div>
     </div>
@@ -786,7 +805,598 @@ var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var toastT=null;
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},2600)}
-function download(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}
+/* ================= LANGUAGE (עברית / English) ================= */
+var LANG="he";
+try{var _savedLang=localStorage.getItem("maof-lang");if(_savedLang==="en"||_savedLang==="he")LANG=_savedLang}catch(e){}
+function L(he,en){return LANG==="en"?en:he}
+var I18N_EXACT={
+"או":"or","בית":"Home","אתר":"Website","אפליקציה":"App","התחברות":"Log in","הרשמה":"Sign up","התחבר":"Log in",
+"שלח":"Send","מחק":"Delete","טען":"Load","בטל":"Cancel","דוגמה":"Example","סטודיו":"Studio","טבע":"Nature",
+"חלל":"Space","אוכל":"Food","מוצר":"Product","נוף":"Landscape","פורטרט":"Portrait","אדריכלות":"Architecture",
+"אופנה":"Fashion","אנימה":"Anime","גלים":"Waves","גיאומטרי":"Geometric","מופשט":"Abstract",
+"פוטוריאליסטי":"Photorealistic","קולנועי":"Cinematic","אמנותי":"Artistic","תיעודי":"Documentary","אנימציה":"Animation",
+"משרד":"Office","מלכותי":"Royal","דקה":"Thin","ללא":"None","חם":"Warm","קר":"Cool","טבעי":"Natural","זהוב":"Golden",
+"איטית":"Slow","רגילה":"Normal","מהירה":"Fast","מהירה מאוד":"Very fast","סגור":"Close","שם":"Name","סיסמה":"Password",
+"אימייל":"Email","רקע":"Background","פילטר":"Filter","בהירות":"Brightness","ניגודיות":"Contrast","צבעוניות":"Saturation",
+"מסגרת":"Frame","סגנון":"Style","פורמט":"Format","אורך":"Duration","איכות":"Quality","תבנית":"Template","צבעים":"Colors",
+"אישיות":"Personality","וריאציה":"Variation","אוטומטי":"Automatic","שלום":"Hello","חנות":"Shop","מסעדה":"Restaurant",
+"כושר":"Fitness","נדל״ן":"Real Estate","תיק עבודות":"Portfolio","דף נחיתה":"Landing Page",
+"הפרויקטים שלי":"My projects","הבוטים שלי":"My bots","קריינויות אחרונות":"Recent narrations"
+};
+var I18N={
+/* topbar / home */
+"אתרים · סרטונים · תמונות — בעברית, בלי קוד":"Websites · Videos · Images — no code needed",
+"מתארים במילים.":"Describe it in words.",
+"מעוף בונה בשבילכם.":"Maof builds it for you.",
+"אפליקציות ואתרים מלאים בעברית, בלי לכתוב שורת קוד אחת. מתארים את הרעיון, רואים את הבנייה קורית לנגד העיניים, עורכים בצ'אט — ומפרסמים עם דומיין משלכם.":"Full apps and websites with no code at all. Describe your idea, watch it being built before your eyes, edit it in chat — and publish it with your own domain.",
+"מה תרצה לבנות? למשל: חנות אונליין לבגדי ילדים עם עגלת קניות...":"What would you like to build? For example: an online kids' clothing store with a shopping cart...",
+"מה תרצה לבנות?":"What would you like to build?",
+"סוג הבנייה":"Build type",
+"✦ בנה לי":"✦ Build it for me",
+"בונה… ✦":"Building… ✦",
+"או בחרו סטודיו והתחילו ליצור":"Or pick a studio and start creating",
+"כל הכלים של ":"All the ",
+" במקום אחד":" tools in one place",
+"התחל ליצור ←":"Start creating →",
+"→ חזרה לבית":"← Back to home",
+"כתוב קודם מה תרצה לבנות ✦":"First, describe what you'd like to build ✦",
+"מעוף AI סטודיו ✦ מתארים במילים — מעוף בונה בשבילכם":"Maof AI Studio ✦ Describe it in words — Maof builds it for you",
+"מתארים במילים — מעוף בונה בשבילכם":"Describe it in words — Maof builds it for you",
+"מעוף AI סטודיו":"Maof AI Studio",
+"חנות אונליין לבגדי ילדים עם עגלת קניות":"Online kids' clothing store with a shopping cart",
+"אפליקציית כושר עם מעקב אימונים":"Fitness app with workout tracking",
+"אתר למסעדה עם תפריט והזמנת שולחן":"Restaurant website with a menu and table reservations",
+"דף נחיתה למאמן אישי עם הרשמה לאימון ניסיון":"Landing page for a personal trainer with trial-session signup",
+"אתר נדל\"ן עם דירות למכירה":"Real estate website with apartments for sale",
+/* studio cards */
+"בונה אתרים ואפליקציות":"Website & App Builder",
+"מתארים בצ'אט שבצד ורואים את האתר נבנה שלב אחר שלב — עם SEO לגוגל ופרסום עם דומיין.":"Describe it in the side chat and watch your site being built step by step — with Google SEO and publishing on your own domain.",
+"יוצר אווטאר":"Avatar Creator",
+"העלה סלפי וקבל אווטאר של בן אדם אמיתי — רקע יוקרתי, שיפור תאורה ומסגרת זהב, להורדה כ-PNG.":"Upload a selfie and get a real-person avatar — luxury background, lighting enhancement and a gold frame, downloadable as PNG.",
+"יוצר סרטונים":"Video Creator",
+"סרטון מלא בכל נושא — סיפור, משפחה, טבע, חיות, חלל ועוד. מתארים במילים ומקבלים סרטון להורדה.":"A full video on any topic — story, family, nature, animals, space and more. Describe it in words and get a downloadable video.",
+"יוצר תמונות":"Image Creator",
+"תמונת AI ברמה גבוהה בכל סגנון ויחס גובה־רוחב, עם שדרוג איכות אוטומטי, וריאציות והורדה.":"High-end AI images in any style and aspect ratio, with automatic quality enhancement, variations and download.",
+"קריינות מקצועית בעברית":"Professional Hebrew Voiceover",
+"קריינות בעברית בקול גבר או אישה — פרסומי, חדשותי, סיפורי או רגוע, להאזנה ולהורדת MP3.":"Hebrew narration in a male or female voice — promotional, news, story or calm, to listen to and download as MP3.",
+"בונה בוטים":"Bot Builder",
+"בוט עם אישיות וכללים משלך, צ'אט בדיקה חי וייצוא כקובץ עצמאי.":"A bot with your own personality and rules, a live test chat and export as a standalone file.",
+/* builder */
+"מתארים בצ'אט שבצד, ורואים את האתר נבנה לנגד העיניים — שלב אחר שלב, עד לפרסום עם דומיין.":"Describe it in the side chat and watch your site being built before your eyes — step by step, all the way to publishing with a domain.",
+"פרויקט חדש":"New project",
+"תצוגת מחשב או נייד":"Desktop or mobile view",
+"💻 מחשב":"💻 Desktop","📱 נייד":"📱 Mobile",
+"מסך מלא":"Full screen","הורד HTML":"Download HTML","🎉 פרסם עם דומיין":"🎉 Publish with a domain","🎉 פרסם":"🎉 Publish",
+"צ'אט או תצוגה":"Chat or preview","💬 צ'אט ובנייה":"💬 Chat & build","👁️ תצוגה מקדימה":"👁️ Preview",
+"צ'אט הבנייה":"Build chat","✦ מה לבנות?":"✦ What should we build?",
+"לדוגמה: אתר למאמן כושר אישי עם מחירים והרשמה לאימון ניסיון":"For example: a website for a personal fitness coach with pricing and trial-session signup",
+"אתר או אפליקציה":"Website or app",
+"הגדרות נוספות — שם, סוג וצבעים":"More settings — name, type and colors",
+"שם העסק / האתר":"Business / site name",
+"יושלם אוטומטית אם תשאיר ריק":"Filled in automatically if left empty",
+"סוג האתר":"Site type",
+"זיהוי אוטומטי מהתיאור":"Detect automatically from the description",
+"מסעדה / אוכל":"Restaurant / Food","כושר ובריאות":"Fitness & Health",
+"תיק עבודות / אישי":"Portfolio / Personal","דף נחיתה לעסק":"Business Landing Page",
+"צבע מוביל":"Lead color",
+"בקש שינוי… למשל: שנה צבע לסגול":"Ask for a change… e.g. change the color to purple",
+"תצוגה מקדימה חיה · ":"Live preview · ","תצוגה מקדימה חיה":"Live preview",
+"תצוגה מקדימה של האתר":"Site preview",
+"🔍 קידום לגוגל (SEO)":"🔍 Google SEO","קידום לגוגל ↓":"Google SEO ↓",
+"בנה אתר כדי לקבל ציון SEO":"Build a site to get an SEO score",
+"כותרת, תיאור, מילות מפתח, Open Graph ומבנה כותרות — נוצרים אוטומטית לכל אתר.":"Title, description, keywords, Open Graph and heading structure — generated automatically for every site.",
+"כותרת SEO (מה שיופיע בגוגל)":"SEO title (what shows on Google)",
+"תיאור מטא":"Meta description","מילות מפתח (מופרדות בפסיק)":"Keywords (comma-separated)",
+"ייווצר אוטומטית בבנייה":"Generated automatically when you build",
+"תיאור קצר ומושך שיופיע מתחת לכותרת בגוגל":"A short, appealing description shown under the title on Google",
+"לדוגמה: חנות בגדי ילדים, בגדים לתינוקות, משלוח מהיר":"For example: kids clothing store, baby clothes, fast delivery",
+"עדכן SEO באתר":"Update site SEO",
+"אין עדיין פרויקטים. בנה את הראשון למעלה.":"No projects yet. Build your first one above.",
+"מעוף סגול־טורקיז":"Maof purple–teal","זהב יוקרתי":"Luxury Gold","שחור־לבן":"Black & White",
+"כחול":"Blue","ירוק":"Green","סגול":"Purple","אדום":"Red","טורקיז":"Teal","ורוד":"Pink",
+"מסעדה":"Restaurant","חנות":"Shop","כושר":"Fitness","נדל״ן":"Real Estate","תיק עבודות":"Portfolio","דף נחיתה":"Landing Page",
+/* SEO checks */
+"כותרת SEO באורך תקין לגוגל (":"SEO title length is good for Google (",
+" תווים)":" characters)",
+"תיאור מטא מושך (":"Appealing meta description (",
+"מילות מפתח רלוונטיות (":"Relevant keywords (",
+"תגיות Open Graph לשיתוף בוואטסאפ ופייסבוק":"Open Graph tags for sharing on WhatsApp and Facebook",
+"כותרת H1 אחת ומבנה כותרות נכון (H2 לכל מדור)":"One H1 title and proper heading structure (H2 per section)",
+"טקסט חלופי (alt) לתמונות ולאייקונים":"Alt text for images and icons",
+"מותאם למובייל + עברית RTL + נתונים מובנים (Schema)":"Mobile-friendly + Hebrew RTL + structured data (Schema)",
+"מותאם למובייל + אנגלית LTR + נתונים מובנים (Schema)":"Mobile-friendly + English LTR + structured data (Schema)",
+"מוכן לגוגל ברמה גבוהה 🏆":"Google-ready at a high level 🏆",
+"מוכן לגוגל — עוד שיפור קטן וזה מושלם":"Google-ready — one small improvement and it's perfect",
+"כדאי לשפר את הכותרת והתיאור למטה":"Worth improving the title and description below",
+"קודם בנה אתר, ואז נדייק את ה-SEO":"Build a site first, then we'll fine-tune the SEO",
+"ה-SEO עודכן באתר 🔍 ציון: ":"Site SEO updated 🔍 Score: ",
+/* build steps */
+"מבין את הרעיון שלך":"Understanding your idea","קורא את התיאור ומזהה מה בונים ולמי":"Reading your description and figuring out what to build and for whom",
+"מתכנן עמודים ומבנה":"Planning pages and structure","מחליט אילו מקטעים יהיו באתר ובאיזה סדר":"Deciding which sections the site will have and in what order",
+"בוחר צבעים וגופנים":"Choosing colors and fonts","פלטת צבעים וטיפוגרפיה שמתאימות למותג":"A color palette and typography that fit the brand",
+"בונה כותרת וניווט עליון":"Building the header and top navigation","לוגו, תפריט וקישורים מהירים":"Logo, menu and quick links",
+"בונה את מקטע הגיבור":"Building the hero section","הכותרת הגדולה וכפתור הפעולה הראשון שרואים":"The big headline and the first call-to-action button visitors see",
+"מוסיף מקטע יתרונות":"Adding a features section","למה לבחור דווקא בך — בשלוש נקודות חזקות":"Why choose you — in three strong points",
+"בונה גלריה ומוצרים":"Building the gallery and products","כרטיסים ויזואליים עם תמונות ומחירים":"Visual cards with images and prices",
+"מוסיף מחירים וחבילות":"Adding pricing and packages","טבלת מחירים ברורה עם חבילה מומלצת":"A clear pricing table with a recommended package",
+"בונה טופס צור קשר":"Building the contact form","שם, טלפון והודעה — מוכן לקבל פניות":"Name, phone and message — ready to receive inquiries",
+"כותב תוכן בעברית":"Writing the content","כותרות וטקסטים שמוכרים, בלי שגיאות":"Headlines and copy that sell, with no mistakes",
+"מוסיף אנימציות ותנועה":"Adding animations and motion","כניסות חלקות ותנועה עדינה בכל מקטע":"Smooth entrances and gentle motion in every section",
+"מגדיר קידום לגוגל (SEO)":"Setting up Google SEO","כותרת, תיאור ומילות מפתח שגוגל אוהב":"Title, description and keywords that Google loves",
+"בודק תצוגת נייד":"Checking the mobile view","מוודא שהכול נראה מושלם גם בטלפון":"Making sure everything looks perfect on a phone too",
+"מסיים ובודק שהכול עובד":"Finishing and checking everything works","בדיקה אחרונה של כפתורים וקישורים":"A final check of buttons and links",
+/* builder chat / system messages */
+"היי! אני מעוף ✦ תאר לי איזה אתר או אפליקציה לבנות — בתיבה למעלה או כאן בצ'אט — ואבנה אותו לנגד העיניים, שלב אחר שלב. אחרי הבנייה אפשר לבקש כאן שינויים, למשל ״שנה צבע לסגול״ או ״הוסף מחירים״.":"Hi! I'm Maof ✦ Tell me what website or app to build — in the box above or right here in chat — and I'll build it before your eyes, step by step. After the build you can ask for changes here, like “change the color to purple” or “add pricing”.",
+"מעולה! בונה לך ":"Great! Building your ",
+"אפליקציה בשם ״":"app named “",
+"אתר מסעדה בשם ״":"restaurant website named “",
+"אתר חנות בשם ״":"shop website named “",
+"אתר כושר בשם ״":"fitness website named “",
+"אתר נדל״ן בשם ״":"real estate website named “",
+"אתר תיק עבודות בשם ״":"portfolio website named “",
+"אתר דף נחיתה בשם ״":"landing page named “",
+"״. תראה את התצוגה מתעדכנת עם כל שלב 👁️":"”. Watch the preview update at every step 👁️",
+"בונה את ״":"Building “","בונה עכשיו · ":"Building now · ","100% · מוכן! 🎉":"100% · Done! 🎉",
+"האתר ״":"Your site “",
+"״ מוכן! 🎉 בניתי אותו עם קידום לגוגל (ציון SEO למטה). אפשר לפרסם עם דומיין, להוריד כקובץ, או לבקש כאן שינויים — צבע, כותרת, מקטעים ועוד.":"” is ready! 🎉 I built it with Google SEO (score below). You can publish it with a domain, download it as a file, or ask for changes here — color, headline, sections and more.",
+"״ נבנה! 🎉":"” is built! 🎉",
+"טענתי את הפרויקט ״":"Loaded the project “",
+"״ — אפשר לבקש שינויים כאן בצ'אט או לפרסם.":"” — ask for changes here in chat, or publish it.",
+"הפרויקט נטען":"Project loaded",
+"רגע, אני באמצע הבנייה — מיד כשאסיים אבצע גם את זה.":"One moment, I'm in the middle of building — I'll do that too as soon as I finish.",
+"לא הבנתי את הבקשה. נסה למשל: ״שנה צבע לסגול״, ״כותרת: ברוכים הבאים״, ״הוסף מחירים״, ״הסר גלריה״, ״מצב כהה״.":"I didn't understand that request. Try for example: “change the color to purple”, “headline: Welcome”, “add pricing”, “remove gallery”, “dark mode”.",
+"מבין את הבקשה":"Understanding your request","מעדכן את האתר":"Updating the site",
+"בודק ומרענן תצוגה":"Checking and refreshing the preview",
+"מוודא שהשינוי נראה טוב במחשב ובנייד":"Making sure the change looks great on desktop and mobile",
+"בוצע: ":"Done: "," ✓ התצוגה עודכנה.":" ✓ Preview updated.",
+"הצבע שונה ל":"Color changed to ",
+"עברנו למצב כהה מעוף":"Switched to Maof dark mode","עברנו למצב בהיר":"Switched to light mode",
+"הכותרת עודכנה":"Headline updated","שם האתר עודכן":"Site name updated","טקסט הכפתור עודכן":"Button text updated",
+"הוסר מקטע מחירים":"Removed the pricing section","נוסף מקטע מחירים":"Added the pricing section",
+"הוסר מקטע גלריה":"Removed the gallery section","נוסף מקטע גלריה":"Added the gallery section",
+"הוסר מקטע מוצרים":"Removed the products section","נוסף מקטע מוצרים":"Added the products section",
+"הוסר מקטע תפריט":"Removed the menu section","נוסף מקטע תפריט":"Added the menu section",
+"הוסר מקטע יתרונות":"Removed the features section","נוסף מקטע יתרונות":"Added the features section",
+"הוסר מקטע צור קשר":"Removed the contact section","נוסף מקטע צור קשר":"Added the contact section",
+"האתר ירד כקובץ HTML — אפשר לפתוח בכל דפדפן או להעלות לאירוח":"Your site was downloaded as an HTML file — open it in any browser or upload it to hosting",
+" · אפליקציה":" · App",
+/* publish */
+"קודם בנה אתר, ואז נפרסם אותו עם דומיין 🎉":"Build a site first, then we'll publish it with a domain 🎉",
+"🎉 באוויר! ":"🎉 Live! ",
+"״ באוויר עם הכתובת שלו:":"” is live at its address:",
+"האתר מוכן ":"Your site is ready ","עם דומיין משלו!":"with its own domain!",
+"הכתובת של האתר שלך:":"Your site's address:",
+"פתח את האתר":"Open the site","העתק כתובת":"Copy address","האתר פורסם":"Site published",
+"הכתובת הועתקה: ":"Address copied: ",
+"האתר הזה לא נמצא כאן":"This site wasn't found here",
+"ברוך הבא לאתר ״":"Welcome to “","״ 🎉":"” 🎉",
+"✕ סגור":"✕ Close","תצוגה מלאה":"Full view",
+/* avatar */
+"יוצר אווטאר — בן אדם אמיתי":"Avatar Creator — a Real Person",
+"העלה תמונה או סלפי שלך, והסטודיו יהפוך אותה לאווטאר ריאליסטי ויוקרתי: חיתוך עגול או מרובע, רקע חדש, שיפור תאורה, מסגרת זהב ושם — להורדה כ-PNG.":"Upload a photo or selfie and the studio will turn it into a realistic, premium avatar: round or square crop, a new background, lighting enhancement, a gold frame and your name — downloadable as PNG.",
+"התמונה שלך":"Your photo","📷 העלה תמונה / סלפי":"📷 Upload a photo / selfie","צלם עכשיו":"Take a photo",
+"אפשר גם לגרור תמונה אל התצוגה.":"You can also drag a photo onto the preview.",
+"אין תמונה? בחר דוגמה ריאליסטית":"No photo? Pick a realistic example",
+"צורת האווטאר":"Avatar shape","✨ שיפור תאורה אוטומטי":"✨ Auto lighting enhancement",
+"זום / חיתוך ":"Zoom / crop ",
+"שם (יופיע על האווטאר)":"Name (shown on the avatar)",
+"לדוגמה: ישראל מאיר":"e.g. Israel Meir","תפקיד / כיתוב":"Role / caption","לדוגמה: מייסד מעוף AI":"e.g. Founder of Maof AI",
+"תצוגה מקדימה של האווטאר":"Avatar preview",
+"גרור את התמונה כדי למקם את הפנים בדיוק במרכז":"Drag the photo to position the face right in the center",
+"↺ אפס מיקום":"↺ Reset position","הורד אווטאר PNG":"Download avatar PNG",
+"גבר בחליפה":"Man in a suit","אישה בסטודיו":"Woman in a studio","בחור צעיר":"Young man","אשת עסקים":"Businesswoman",
+"דוגמה: ":"Example: ","פורטרט דוגמה — ":"Example portrait — ",
+"⭕ עגול":"⭕ Round","▢ מרובע מעוגל":"▢ Rounded square","⬛ מלא":"⬛ Full",
+"✦ זהב יוקרתי":"✦ Luxury Gold","מטושטש מהתמונה":"Blurred from photo","מסגרת זהב":"Gold frame",
+"לא הצלחתי לטעון את התמונה — נסה תמונה אחרת":"Couldn't load that photo — try another one",
+"זה לא קובץ תמונה":"That's not an image file",
+"התמונה שלך נטענה ✓ עכשיו בחר רקע ופילטר":"Your photo is loaded ✓ Now pick a background and filter",
+"נטענה דוגמה: ":"Example loaded: "," — העלה תמונה משלך לאווטאר אישי":" — upload your own photo for a personal avatar",
+"התאורה שופרה ✨":"Lighting enhanced ✨",
+"קודם העלה תמונה או בחר דוגמה":"First upload a photo or pick an example",
+"ההורדה נכשלה — נסה שוב":"Download failed — please try again",
+"האווטאר ירד כ-PNG ✓ זו דוגמה — העלה תמונה משלך לאווטאר אישי":"Avatar downloaded as PNG ✓ This is an example — upload your own photo for a personal avatar",
+"האווטאר שלך ירד כ-PNG ✓":"Your avatar was downloaded as PNG ✓",
+/* video */
+"יוצר סרטונים ":"Video Creator ",
+"סרטון מלא בכל נושא שתרצה — סיפור, משפחה, טבע, חיות, חלל, ספורט ועוד. מתארים במילים, ומקבלים סרטון אמיתי להורדה.":"A full video on any topic you like — story, family, nature, animals, space, sports and more. Describe it in words and get a real video to download.",
+"תאר את הסרטון שלך… למשל: ילד קטן רץ בשדה חיטה בשקיעה ומחבק את אבא שלו, מצלמה מתקרבת לאט":"Describe your video… e.g. a little boy runs through a wheat field at sunset and hugs his dad, camera slowly zooming in",
+"תאר את הסרטון שלך":"Describe your video",
+"📖 סיפור מרגש":"📖 Touching story","👨‍👩‍👧 משפחה":"👨‍👩‍👧 Family","🌿 טבע":"🌿 Nature","🦁 חיות":"🦁 Animals",
+"🚀 חלל":"🚀 Space","🕍 ירושלים":"🕍 Jerusalem","⚽ ספורט":"⚽ Sports","💼 עסק":"💼 Business",
+"ריאליסטי קולנועי":"Cinematic Realistic","תלת־ממד":"3D",
+"רחב 16:9 🎬":"Wide 16:9 🎬","אנכי 9:16":"Vertical 9:16","ריבוע 1:1":"Square 1:1",
+" שניות…":" seconds…"," שניות":" seconds",
+"🎬 צור סרטון":"🎬 Create video","יוצר סרטון… 🎬":"Creating your video… 🎬",
+"מצב אנימציה מהיר עם כותרות":"Quick animation mode with titles","סגור מצב אנימציה מהיר":"Close quick animation mode",
+"מבצע / פרסומת":"Sale / Ad","ציטוט מעורר השראה":"Inspirational quote","השקת מוצר":"Product launch","הזמנה לאירוע":"Event invitation",
+"כותרת ראשית":"Main title","טקסט משני":"Subtitle","שם בתחתית":"Name at the bottom",
+"▶ נגן תצוגה":"▶ Play preview","● הקלט והורד":"● Record & download","⏹ עצור":"⏹ Stop",
+"הסרטון שלך יופיע כאן":"Your video will appear here",
+"תאר מה קורה בסרטון, בחר סגנון ופורמט — ולחץ ״צור סרטון״.":"Describe what happens in the video, pick a style and format — then tap “Create video”.",
+"⬇ הורד סרטון MP4":"⬇ Download MP4 video","צור עוד אחד":"Create another",
+"פורמט רחב 16:9 — סרטון מלא":"Wide 16:9 format — full video",
+"פורמט אנכי 9:16 — סטטוס ורילס":"Vertical 9:16 format — status and reels",
+"פורמט ריבוע 1:1 — פיד":"Square 1:1 format — feed",
+"מתחיל ליצור את הסרטון שלך…":"Starting to create your video…",
+"בונה את הסצנות והתנועה…":"Building the scenes and motion…",
+"מוסיף אור, צבע ותנועת מצלמה…":"Adding light, color and camera movement…",
+"הסרטון כמעט מוכן, עוד רגע…":"Your video is almost ready, just a moment…",
+"עובד על הסרטון שלך, סבלנות קטנה…":"Working on your video, thanks for your patience…",
+"תאר קודם את הסרטון שלך 🎬":"First, describe your video 🎬",
+"✓ הסרטון מוכן! אפשר לצפות ולהוריד אותו כ-MP4 🎬":"✓ Your video is ready! Watch it and download it as MP4 🎬",
+"הסרטון מוכן! 🎬":"Your video is ready! 🎬","הסרטון ירד ✓":"Video downloaded ✓",
+"הדפדפן הזה לא תומך בהקלטת וידאו":"This browser doesn't support video recording",
+"⬇ הורד את האנימציה":"⬇ Download the animation","האנימציה מוכנה! 🎬":"Your animation is ready! 🎬",
+"מקליט ":"Recording ",
+"היצירה בוטלה. אפשר לנסות שוב כשתרצה.":"Creation cancelled. You can try again whenever you like.",
+"היצירה נכשלה, נסה שוב.":"Creation failed, please try again.","היצירה בוטלה.":"Creation cancelled.",
+"משהו השתבש. נסה שוב.":"Something went wrong. Try again.","נסה שוב":"Try again",
+/* image */
+"יוצר תמונות ":"Image Creator ",
+"תמונה ברמה גבוהה בכל נושא וסגנון — פוטוריאליסטי, מוצר, אוכל, אופנה, אנימה ועוד. מתארים, יוצרים, מורידים.":"High-end images on any topic and in any style — photorealistic, product, food, fashion, anime and more. Describe, create, download.",
+"מה ליצור?":"What should we create?",
+"למשל: שקיעה מעל הרים וים, שמיים סגולים וזהובים":"e.g. Sunset over mountains and sea, purple and gold skies",
+"אולטרה ✦":"Ultra ✦",
+"ריבוע 1:1":"Square 1:1","אנכי 9:16 — סטורי / רילס":"Vertical 9:16 — Story / Reels","פורטרט 2:3":"Portrait 2:3",
+"רחב 16:9 — יוטיוב / אתר":"Wide 16:9 — YouTube / Website","אופקי 3:2":"Horizontal 3:2",
+"צור תמונה ✦":"Create image ✦","צייר מהיר ✦":"Quick draw ✦",
+"ציור מהיר בלי AI":"Quick drawing without AI","חזרה ליצירת תמונה ב-AI":"Back to AI image creation",
+"הורד תמונה":"Download image",
+"התמונה שיצרת: ":"The image you created: ","התמונה שיצרת":"The image you created",
+"לחץ כדי להציג בגדול":"Tap to view large","לחץ להצגה":"Tap to view",
+"כתוב קודם מה ליצור":"First, describe what to create",
+"יוצר את התמונה שלך…":"Creating your image…",
+"✓ התמונה מוכנה! אפשר להוריד אותה למטה, או ללחוץ ״וריאציה״ לעוד אחת.":"✓ Your image is ready! Download it below, or tap “Variation” for another one.",
+"התמונה מוכנה ✦":"Your image is ready ✦","וריאציה חדשה 🎨":"New variation 🎨","התמונה ירדה ✓":"Image downloaded ✓",
+/* voice */
+"כתבו טקסט בעברית, בחרו קול של גבר או אישה וסגנון הקראה — וקבלו קריינות מוכנה להאזנה ולהורדה כ-MP3.":"Write your text, choose a male or female voice and a reading style — and get a narration ready to listen to and download as MP3.",
+"הטקסט לקריינות":"The narration text",
+"כתבו כאן את הטקסט שיוקרא בקול…":"Write the text to be read aloud here…",
+" תווים":" characters","זמן הקראה משוער: כ-":"Estimated reading time: ~",
+"📣 פרסומת":"📣 Ad","🎂 ברכה":"🎂 Greeting","📰 חדשות":"📰 News","📖 סיפור":"📖 Story",
+"קול הקריין":"Narrator voice","בחירת קול גבר או אישה":"Choose a male or female voice",
+"קול גבר":"Male voice","עמוק, חם וסמכותי":"Deep, warm and authoritative",
+"קול אישה":"Female voice","חם, ברור ומזמין":"Warm, clear and inviting",
+"סוג הקול":"Voice type",
+"גבר עמוק":"Deep male","גבר חם":"Warm male","גבר צעיר":"Young male",
+"אישה חמה":"Warm female","אישה מקצועית":"Professional female","אישה צעירה":"Young female",
+"סגנון / רגש":"Style / emotion",
+"📣 פרסומי":"📣 Promotional","📰 חדשותי":"📰 News","📖 סיפורי":"📖 Story","🌿 רגוע":"🌿 Calm",
+"פרסומי":"Promotional","חדשותי":"News","סיפורי":"Story","רגוע":"Calm",
+"מהירות הקראה ":"Reading speed ",
+"🎙️ צור קריינות":"🎙️ Create narration",
+"הקריינות שלך תופיע כאן":"Your narration will appear here",
+"בחרו קול וסגנון, לחצו ״צור קריינות״ — והאזינו לתוצאה.":"Choose a voice and style, tap “Create narration” — and listen to the result.",
+"הקריינות מוכנה 🎉":"Your narration is ready 🎉",
+"✓ הקריינות מוכנה! האזינו למטה או הורידו כ-MP3.":"✓ Your narration is ready! Listen below or download it as MP3.",
+"הקריינות מוכנה 🎙️":"Your narration is ready 🎙️",
+"⬇ הורד MP3":"⬇ Download MP3","צור עוד אחת":"Create another",
+"עוד לא יצרת קריינות. כתוב טקסט ולחץ ״צור קריינות״.":"You haven't created a narration yet. Write some text and tap “Create narration”.",
+"טקסט שמור":"Saved text","▶ השמע":"▶ Play","טען טקסט":"Load text",
+"כתבו קודם טקסט לקריינות":"First, write some text for the narration",
+"מקליט את הקריינות ":"Recording the narration ",
+"בקול גבר עמוק":"with the deep male voice","בקול גבר חם":"with the warm male voice","בקול גבר צעיר":"with the young male voice",
+"בקול אישה חמה":"with the warm female voice","בקול אישה מקצועית":"with the professional female voice","בקול אישה צעירה":"with the young female voice",
+"הקריינות נכשלה, נסו שוב.":"Narration failed, please try again.",
+"הקריינות בוטלה. אפשר לנסות שוב כשתרצו.":"Narration cancelled. You can try again whenever you like.",
+"הקריינות נכשלה. נסו שוב בעוד רגע.":"Narration failed. Try again in a moment.",
+"הקריינות ירדה כ-MP3 ✓":"Narration downloaded as MP3 ✓",
+/* bot */
+"בנה בוט עם שם, אישיות וכללי שאלה־תשובה — בדוק אותו בצ'אט חי, וייצא כקובץ HTML עצמאי או JSON.":"Build a bot with a name, personality and question–answer rules — test it in a live chat, and export it as a standalone HTML or JSON file.",
+"שם הבוט":"Bot name",
+"ידידותית וחמה 😊":"Friendly and warm 😊","מקצועית ורשמית":"Professional and formal",
+"מצחיקה וקלילה 😄":"Funny and light 😄","מכירתית ואנרגטית 🔥":"Salesy and energetic 🔥",
+"הודעת פתיחה":"Greeting message","תשובה כשלא יודע":"Reply when it doesn't know",
+"כללי שאלה־תשובה":"Question–answer rules","+ הוסף כלל":"+ Add rule",
+"שמור בוט":"Save bot","ייצא HTML":"Export HTML",
+"עוד לא שמרת בוט.":"You haven't saved a bot yet.",
+"צ'אט בדיקה — מיה":"Test chat — Mia","צ'אט בדיקה — ":"Test chat — ",
+"שאל את הבוט משהו… למשל: מה המחיר?":"Ask the bot something… e.g. What's the price?",
+"מה המחיר?":"What's the price?","מתי פתוח?":"When are you open?","יש משלוחים?":"Do you deliver?",
+"מילות מפתח, מופרדות בפסיק":"Keywords, comma-separated","תשובת הבוט":"The bot's reply",
+"הבוט ״":"The bot “","״ נשמר ✓":"” saved ✓","הבוט נטען":"The bot was loaded",
+" כללי תשובה":" reply rules",
+"קובץ ה-JSON ירד ✓":"JSON file downloaded ✓",
+"הבוט ירד כקובץ HTML עצמאי — אפשר לשלוח לכל אחד ✓":"Your bot was downloaded as a standalone HTML file — send it to anyone ✓",
+/* auth */
+"התחברות והרשמה":"Log in and sign up","התחברות או הרשמה":"Log in or sign up",
+"ברוכים הבאים למעוף":"Welcome to Maof","מצטרפים למעוף":"Join Maof",
+"התחברו כדי לשמור את החשבון שלכם במעוף AI סטודיו.":"Log in to keep your account in Maof AI Studio.",
+"צרו חשבון חינם תוך שניות — בלי כרטיס אשראי.":"Create a free account in seconds — no credit card.",
+"הסיסמה שלך":"Your password","הצג סיסמה":"Show password","שם מלא":"Full name",
+"לפחות 6 תווים":"At least 6 characters","צור חשבון חינם":"Create a free account",
+"אפשר להמשיך ליצור גם בלי להתחבר — החשבון שומר את הפרטים שלך לפעם הבאה.":"You can keep creating without logging in — an account just saves your details for next time.",
+"כתבו כתובת אימייל תקינה.":"Please enter a valid email address.",
+"כתבו את הסיסמה שלכם.":"Please enter your password.",
+"כתבו את השם שלכם.":"Please enter your name.",
+"הסיסמה צריכה להיות באורך 6 תווים לפחות.":"Your password must be at least 6 characters.",
+"רק רגע…":"One moment…",
+"האימייל או הסיסמה שגויים. נסו שוב.":"Wrong email or password. Try again.",
+"כבר קיים חשבון עם האימייל הזה. נסו להתחבר.":"An account with this email already exists. Try logging in.",
+"בדקו שהפרטים מולאו נכון ונסו שוב.":"Check that everything is filled in correctly and try again.",
+"משהו השתבש. נסו שוב בעוד רגע.":"Something went wrong. Try again in a moment.",
+"לא הצלחנו להתחבר כרגע. בדקו את החיבור ונסו שוב.":"We couldn't connect right now. Check your connection and try again.",
+"ההתחברות עם Google נכשלה. נסו שוב.":"Google sign-in failed. Try again.",
+"מחובר למעוף AI סטודיו":"Connected to Maof AI Studio",
+"יציאה מהחשבון":"Log out","התנתקתם. להתראות 👋":"You've logged out. See you soon 👋",
+"שלום ":"Hello ","! התחברתם בהצלחה 🎉":"! You're logged in 🎉","התחברתם בהצלחה 🎉":"You're logged in 🎉",
+/* downloads */
+"הקובץ ירד להורדות ✓":"Downloaded to your downloads ✓",
+"מוריד את הקובץ…":"Downloading your file…",
+"הקובץ נפתח — שמור אותו מהתפריט להורדות":"The file opened — save it from the menu to your downloads",
+/* generic fragments (longer phrases above win) */
+"מעוף AI":"Maof AI","מעוף":"Maof"
+};
+var I18N_KEYS=Object.keys(I18N).sort(function(a,b){return b.length-a.length});
+var I18N_RE=new RegExp(I18N_KEYS.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("|"),"g");
+function translateString(s){
+  if(!s||!/[\u0590-\u05FF]/.test(s))return s;
+  var trimmed=s.trim();
+  if(Object.prototype.hasOwnProperty.call(I18N_EXACT,trimmed)){
+    var lead=s.slice(0,s.indexOf(trimmed)),trail=s.slice(s.indexOf(trimmed)+trimmed.length);
+    return lead+I18N_EXACT[trimmed]+trail;
+  }
+  var out=s.replace(I18N_RE,function(m){return I18N[m]});
+  var open=true;
+  out=out.replace(/״/g,function(){var q=open?"“":"”";open=!open;return q});
+  return out;
+}
+var i18nTextOrig=new WeakMap(),i18nAttrOrig=new WeakMap(),i18nObserver=null;
+function i18nSkipped(el,forAttr){
+  if(!el||el.nodeType!==1)return true;
+  if(el.closest("[data-no-translate],.lang-switch,script,style"))return true;
+  /* textarea content is user/sample text (never translated), but its
+     placeholder/aria-label are interface and must translate */
+  if(el.closest("textarea")&&!(forAttr&&el.tagName==="TEXTAREA"))return true;
+  return false;
+}
+function i18nApplyText(node){
+  if(!node||node.nodeType!==3)return;
+  var parent=node.parentElement;
+  if(!parent||i18nSkipped(parent))return;
+  var cur=node.nodeValue;
+  if(cur==null||!cur.trim())return;
+  var rec=i18nTextOrig.get(node);
+  if(rec&&cur===rec.shown){
+    var desired=LANG==="en"?translateString(rec.orig):rec.orig;
+    if(desired!==cur){node.nodeValue=desired;rec.shown=desired}
+    return;
+  }
+  var shown=LANG==="en"?translateString(cur):cur;
+  i18nTextOrig.set(node,{orig:cur,shown:shown});
+  if(shown!==cur)node.nodeValue=shown;
+}
+var I18N_ATTRS=["placeholder","title","aria-label","alt"];
+function i18nApplyAttr(el,attr){
+  if(i18nSkipped(el,true)||!el.hasAttribute(attr))return;
+  var cur=el.getAttribute(attr);
+  if(!cur||!cur.trim())return;
+  var recs=i18nAttrOrig.get(el);
+  if(!recs){recs={};i18nAttrOrig.set(el,recs)}
+  var rec=recs[attr];
+  if(rec&&cur===rec.shown){
+    var desired=LANG==="en"?translateString(rec.orig):rec.orig;
+    if(desired!==cur){el.setAttribute(attr,desired);rec.shown=desired}
+    return;
+  }
+  var shown=LANG==="en"?translateString(cur):cur;
+  recs[attr]={orig:cur,shown:shown};
+  if(shown!==cur)el.setAttribute(attr,shown);
+}
+function i18nWalk(root){
+  if(!root)return;
+  if(root.nodeType===3){i18nApplyText(root);return}
+  if(root.nodeType!==1)return;
+  I18N_ATTRS.forEach(function(a){i18nApplyAttr(root,a)});
+  if(root.querySelectorAll){
+    root.querySelectorAll("[placeholder],[title],[aria-label],[alt]").forEach(function(el){
+      I18N_ATTRS.forEach(function(a){i18nApplyAttr(el,a)});
+    });
+  }
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  var nodes=[],n;
+  while((n=walker.nextNode()))nodes.push(n);
+  nodes.forEach(i18nApplyText);
+}
+function i18nObserve(){
+  if(i18nObserver||!document.body)return;
+  i18nObserver=new MutationObserver(function(mutations){
+    mutations.forEach(function(m){
+      if(m.type==="characterData")i18nApplyText(m.target);
+      else if(m.type==="attributes")i18nApplyAttr(m.target,m.attributeName);
+      else if(m.type==="childList")m.addedNodes.forEach(function(node){i18nWalk(node)});
+    });
+  });
+  i18nObserver.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:I18N_ATTRS});
+}
+/* starter/default field values swap only while untouched */
+var DEFAULT_SWAPS=[
+ ["imgPrompt","שקיעה מעל הרים וים, שמיים סגולים וזהובים","Sunset over mountains and sea, purple and gold skies"],
+ ["vidTitle","המבצע הגדול התחיל!","The big sale has started!"],
+ ["vidSub","עד 50% הנחה · רק השבוע","Up to 50% off · this week only"],
+ ["vidBrand","מעוף AI","Maof AI"],
+ ["botName","מיה","Mia"],
+ ["botGreet","היי! אני מיה 👋 איך אפשר לעזור?","Hi! I'm Mia 👋 How can I help?"],
+ ["botFallback","שאלה טובה! עוד לא לימדו אותי את זה — נסה לשאול על מחירים, שעות פתיחה או משלוחים.","Good question! I haven't been taught that yet — try asking about prices, opening hours or delivery."]
+];
+var BOT_RULES_HE=[
+ {q:"מחיר,כמה עולה,עלות",a:"המחירים שלנו מתחילים מ-₪99, ויש מבצע השבוע! רוצה פירוט מלא?"},
+ {q:"שעות,פתוח,מתי",a:"אנחנו פתוחים א׳–ה׳ 9:00–19:00, וביום שישי עד 14:00 🕘"},
+ {q:"משלוח,משלוחים,שליח",a:"יש משלוחים לכל הארץ תוך 2–3 ימי עסקים, ובחינם בהזמנה מעל ₪200 🚚"},
+ {q:"שלום,היי,הי,בוקר טוב",a:"שלום וברכה! 😊 במה אוכל לעזור היום?"}
+];
+var BOT_RULES_EN=[
+ {q:"price,how much,cost",a:"Our prices start at ₪99, and there's a sale this week! Want the full details?"},
+ {q:"hours,open,when",a:"We're open Sun–Thu 9:00–19:00, and Friday until 14:00 🕘"},
+ {q:"delivery,shipping,ship",a:"We deliver nationwide within 2–3 business days, free on orders over ₪200 🚚"},
+ {q:"hello,hi,good morning",a:"Hello! 😊 How can I help today?"}
+];
+function swapDefaults(){
+  var botTouched=false,vidTouched=false;
+  DEFAULT_SWAPS.forEach(function(pair){
+    var el=document.getElementById(pair[0]);if(!el)return;
+    var from=LANG==="en"?pair[1]:pair[2],to=LANG==="en"?pair[2]:pair[1];
+    if(el.value===from){
+      el.value=to;
+      if(pair[0].indexOf("bot")===0)botTouched=true;
+      if(pair[0].indexOf("vid")===0)vidTouched=true;
+    }
+  });
+  try{
+    if(typeof botRulesData!=="undefined"&&Array.isArray(botRulesData)){
+      var fromRules=LANG==="en"?BOT_RULES_HE:BOT_RULES_EN,toRules=LANG==="en"?BOT_RULES_EN:BOT_RULES_HE;
+      var same=botRulesData.length===fromRules.length&&botRulesData.every(function(r,i){return r.q===fromRules[i].q&&r.a===fromRules[i].a});
+      if(same){botRulesData=JSON.parse(JSON.stringify(toRules));botTouched=true;if(typeof renderRules==="function")renderRules()}
+    }
+  }catch(e){}
+  if(botTouched){
+    try{if(typeof syncBotTitle==="function")syncBotTitle()}catch(e){}
+    try{if(typeof resetBotChat==="function")resetBotChat()}catch(e){}
+  }
+  if(vidTouched){try{if(typeof drawVideoFrame==="function")drawVideoFrame(0.35)}catch(e){}}
+}
+function applyLang(lang){
+  LANG=lang==="en"?"en":"he";
+  try{localStorage.setItem("maof-lang",LANG)}catch(e){}
+  document.documentElement.lang=LANG;
+  document.documentElement.dir=LANG==="en"?"ltr":"rtl";
+  document.title=L("מעוף AI סטודיו — בונה אתרים, סרטונים ותמונות AI בעברית","Maof AI Studio — AI Website, Video & Image Builder");
+  var metaDesc=document.querySelector('meta[name="description"]');
+  if(metaDesc)metaDesc.setAttribute("content",L("מעוף AI סטודיו — מתארים במילים, מעוף בונה בשבילכם: אתרים ואפליקציות בעברית, אווטאר אמיתי, סרטוני AI ארוכים, תמונות AI באיכות גבוהה, קריינות ובוטים. בלי לכתוב שורת קוד אחת.","Maof AI Studio — describe it in words and Maof builds it for you: websites and apps, a real-person avatar, long AI videos, high-quality AI images, voiceovers and bots. No code at all."));
+  document.querySelectorAll("[data-lang]").forEach(function(b){
+    var on=b.dataset.lang===LANG;
+    b.classList.toggle("on",on);
+    b.setAttribute("aria-pressed",on?"true":"false");
+  });
+  if(i18nObserver)i18nObserver.disconnect();
+  i18nWalk(document.body);
+  swapDefaults();
+  /* refresh dynamic labels in the new language */
+  try{if(typeof renderProjects==="function"&&typeof site!=="undefined"&&site)renderProjects()}catch(e){}
+  try{if(typeof renderBots==="function")renderBots()}catch(e){}
+  try{if(typeof renderVoiceHist==="function")renderVoiceHist()}catch(e){}
+  try{if(typeof renderAuthArea==="function")renderAuthArea()}catch(e){}
+  try{if(typeof updateVoiceMeta==="function")updateVoiceMeta()}catch(e){}
+  try{
+    var sv=document.getElementById("speedVal"),vs=document.getElementById("voiceSpeed");
+    if(sv&&vs&&typeof speedLabel==="function")sv.textContent=speedLabel(+vs.value);
+  }catch(e){}
+  try{
+    var note=document.getElementById("vidFormatNote");
+    if(note&&typeof VID_ASPECTS!=="undefined"&&typeof vidAspectVal!=="undefined")note.textContent=VID_ASPECTS[vidAspectVal].note;
+  }catch(e){}
+  try{if(typeof syncBotTitle==="function")syncBotTitle()}catch(e){}
+  try{if(typeof drawAvatar==="function")drawAvatar()}catch(e){}
+  try{
+    var imgPanel=document.getElementById("panel-image");
+    if(imgPanel&&imgPanel.classList.contains("on")&&typeof imgDrawn!=="undefined"&&!imgDrawn&&typeof drawImgPlaceholder==="function")drawImgPlaceholder();
+  }catch(e){}
+  try{
+    if(typeof site!=="undefined"&&site&&!site.built&&typeof previewPlaceholderHtml==="function"){
+      var frame=document.getElementById("sitePreview");
+      if(frame)frame.srcdoc=previewPlaceholderHtml();
+    }
+  }catch(e){}
+  try{
+    if(window.__maofGoogleClientId&&window.google&&google.accounts&&google.accounts.id){
+      var wrap=document.getElementById("googleBtnWrap");
+      if(wrap){wrap.innerHTML="";google.accounts.id.renderButton(wrap,{theme:"filled_black",size:"large",shape:"pill",text:"continue_with",locale:LANG,width:320})}
+    }
+  }catch(e){}
+  i18nWalk(document.body);
+  if(i18nObserver)i18nObserver.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:I18N_ATTRS});
+}
+document.querySelectorAll("[data-lang]").forEach(function(b){
+  b.onclick=function(){applyLang(b.dataset.lang)};
+});
+
+/* ================= DOWNLOADS (real files to the device Downloads) ================= */
+function fileStamp(){
+  var d=new Date(),p=function(n){return (n<10?"0":"")+n};
+  return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds());
+}
+function safeFileName(name){
+  var out=String(name||"maof-file").replace(/[\\/:*?"<>|\u0000-\u001f]/g,"-").replace(/\s+/g,"-").replace(/-+/g,"-").replace(/^[.-]+|[.-]+$/g,"");
+  return out||"maof-file";
+}
+function extForType(type,fallback){
+  var map={"image/png":"png","image/jpeg":"jpg","image/webp":"webp","image/gif":"gif",
+    "video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov",
+    "audio/mpeg":"mp3","audio/mp3":"mp3","audio/wav":"wav","audio/x-wav":"wav","audio/ogg":"ogg","audio/mp4":"m4a",
+    "text/html":"html","application/json":"json"};
+  return map[String(type||"").split(";")[0].trim().toLowerCase()]||fallback||"bin";
+}
+function triggerBlobDownload(blob,filename){
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;a.download=filename;a.rel="noopener";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){try{URL.revokeObjectURL(url)}catch(e){}a.remove()},6000);
+}
+function dataUrlToBlob(dataUrl){
+  var parts=String(dataUrl).split(","),head=parts[0]||"",data=parts.slice(1).join(",");
+  var mime=(head.match(/data:([^;]+)/)||[])[1]||"application/octet-stream";
+  if(/;base64/i.test(head)){
+    var bin=atob(data),bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    return new Blob([bytes],{type:mime});
+  }
+  return new Blob([decodeURIComponent(data)],{type:mime});
+}
+/* downloadFile(urlOrBlob, filename, opts)
+   - Blob / data URL / blob URL / external URL -> saved as a real file with `filename`
+     (use "{ext}" in filename to fill the extension from the file type)
+   - external URLs are fetched as a blob first; if that is blocked (CORS),
+     the file is opened so it can be saved from the browser menu. */
+function downloadFile(src,filename,opts){
+  opts=opts||{};
+  var btn=opts.btn||null;
+  if(btn)btn.disabled=true;
+  function restore(){if(btn)btn.disabled=false}
+  var isUrl=typeof src==="string"&&/^(https?:|blob:|data:)/i.test(src);
+  if(isUrl&&/^https?:/i.test(src))toast(L("מוריד את הקובץ…","Downloading your file…"));
+  var blobPromise;
+  if(src&&typeof Blob!=="undefined"&&src instanceof Blob){
+    blobPromise=Promise.resolve(src);
+  }else if(typeof src==="string"&&/^data:/i.test(src)){
+    blobPromise=Promise.resolve().then(function(){return dataUrlToBlob(src)});
+  }else if(isUrl){
+    blobPromise=fetch(src).then(function(r){
+      if(!r.ok)throw new Error("download fetch failed: "+r.status);
+      return r.blob();
+    }).then(function(blob){
+      if(!blob||!blob.size)throw new Error("empty download");
+      return blob;
+    });
+  }else{
+    blobPromise=Promise.resolve(new Blob([src==null?"":src],{type:opts.type||"application/octet-stream"}));
+  }
+  return blobPromise.then(function(blob){
+    var name=String(filename||"maof-file");
+    if(name.indexOf("{ext}")>-1)name=name.replace("{ext}",extForType(blob.type,opts.fallbackExt));
+    name=safeFileName(name);
+    triggerBlobDownload(blob,name);
+    toast(opts.message||L("הקובץ ירד להורדות ✓","Downloaded to your downloads ✓"));
+    restore();
+    return true;
+  }).catch(function(){
+    restore();
+    if(isUrl){
+      var name=safeFileName(String(filename||"maof-file").replace("{ext}",opts.fallbackExt||"bin"));
+      var a=document.createElement("a");
+      a.href=src;a.download=name;a.target="_blank";a.rel="noopener";
+      document.body.appendChild(a);a.click();a.remove();
+      toast(L("הקובץ נפתח — שמור אותו מהתפריט להורדות","The file opened — save it from the menu to your downloads"));
+      return false;
+    }
+    toast(L("ההורדה נכשלה — נסה שוב","Download failed — please try again"));
+    return false;
+  });
+}
+function download(name,blob){return downloadFile(blob,name)}
+
 function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 var store={get:function(k,d){try{var v=localStorage.getItem("maof-"+k);return v?JSON.parse(v):d}catch(e){return d}},
@@ -830,11 +1440,19 @@ var IDEAS=[
  "דף נחיתה למאמן אישי עם הרשמה לאימון ניסיון",
  "אתר נדל\"ן עם דירות למכירה"
 ];
-$("ideaChips").innerHTML=IDEAS.map(function(t){return '<button class="idea-chip">'+esc(t)+"</button>"}).join("");
+var IDEAS_EN=[
+ "Online kids' clothing store with a shopping cart",
+ "Fitness app with workout tracking",
+ "Restaurant website with a menu and table reservations",
+ "Landing page for a personal trainer with trial-session signup",
+ "Real estate website with apartments for sale"
+];
+$("ideaChips").innerHTML=IDEAS.map(function(t,i){return '<button class="idea-chip" data-idea="'+i+'">'+esc(t)+"</button>"}).join("");
 $("ideaChips").querySelectorAll(".idea-chip").forEach(function(b){
   b.onclick=function(){
-    $("heroPrompt").value=b.textContent;
-    heroKind=/אפליקצי/.test(b.textContent)?"app":"auto";syncKindSegs();
+    var prompt=(LANG==="en"?IDEAS_EN:IDEAS)[+b.dataset.idea];
+    $("heroPrompt").value=prompt;
+    heroKind=/אפליקצי|\bapp\b/i.test(prompt)?"app":"auto";syncKindSegs();
     startHeroBuild();
   };
 });
@@ -870,16 +1488,32 @@ var CATS={
  portfolio:{label:"תיק עבודות",emoji:"🎨",defName:"הסטודיו שלי",headline:"יוצר חוויות שזוכרים",sub:"עיצוב, מיתוג ופיתוח למותגים שרוצים לבלוט. בואו ניצור משהו גדול יחד.",cta:"בואו נדבר",feats:[["✏️","מיתוג","זהות ויזואלית שלמה"],["💻","אתרים","עיצוב ופיתוח מקצה לקצה"],["📱","סושיאל","תוכן שעוצר את הגלילה"]],items:[["פרויקט מיתוג","זהות חדשה לסטארטאפ","2026"],["אתר תדמית","עיצוב ופיתוח מלא","2026"],["קמפיין","סושיאל ופרסום","2025"]]},
  landing:{label:"דף נחיתה",emoji:"🚀",defName:"העסק שלי",headline:"הפתרון שחיכית לו כאן",sub:"שירות מקצועי, מחיר הוגן ותוצאות מוכחות. השאירו פרטים ונחזור אליכם היום.",cta:"השאירו פרטים",feats:[["⭐","לקוחות מרוצים","מאות המלצות חמות"],["⚡","מענה מהיר","חוזרים אליכם באותו יום"],["🛡️","אחריות מלאה","שביעות רצון מובטחת"]],items:[["חבילת בסיס","כל מה שצריך להתחלה","₪490"],["חבילה מומלצת","הבחירה של רוב הלקוחות","₪890"],["חבילת פרימיום","שירות VIP מלא","₪1,490"]]}
 };
+var CATS_EN={
+ restaurant:{label:"Restaurant",defName:"Taste of Home",headline:"A culinary experience you won't forget",sub:"Chef's kitchen with fresh ingredients, a warm atmosphere and heartfelt service — in the heart of the city.",cta:"Book a table",feats:[["👨‍🍳","Leading chef","A seasonal menu that changes every month"],["🥗","Fresh every day","Ingredients from the morning market"],["🍷","Wine bar","Israeli and international wines"]],items:[["Starter","Beet carpaccio with goat cheese","₪48"],["Main","Beef fillet in red wine sauce","₪128"],["Dessert","Warm chocolate soufflé","₪42"]]},
+ shop:{label:"Shop",defName:"My Shop",headline:"The new collection is here",sub:"Premium quality, fast home delivery and free returns within 30 days.",cta:"Shop the full catalog",feats:[["🚚","Fast delivery","Up to 3 business days nationwide"],["↩️","Free returns","30 days for exchanges and returns"],["💳","Secure payment","All payment methods accepted"]],items:[["Featured product","This week's best seller","₪149"],["New in","Just landed in the collection","₪199"],["Sale","50% off for a limited time","₪99"]]},
+ fitness:{label:"Fitness",defName:"Strength & Health",headline:"Your body. Its best version.",sub:"Personal training, a nutrition plan and close guidance all the way to results — free trial session.",cta:"Book a free trial",feats:[["🏋️","Personal training","A plan tailored exactly to you"],["🥦","Nutrition","A personal menu and weekly tracking"],["📈","Results","Progress measurement and tracking"]],items:[["Starter package","8 personal sessions","₪890"],["Pro package","16 sessions + nutrition","₪1,590"],["Full guidance","A month with no limits","₪2,490"]]},
+ realestate:{label:"Real Estate",defName:"Properties & Co.",headline:"Your next home starts here",sub:"Hand-picked apartments and properties in the best locations, with professional guidance until signing.",cta:"View properties",feats:[["🔑","Exclusive properties","Access before everyone else"],["📍","Top locations","The most sought-after neighborhoods"],["🤝","Full guidance","From the tour to the signing"]],items:[["4-room apartment","City center, sun balcony","₪2,450,000"],["Penthouse","Open view, 5 rooms","₪4,900,000"],["Garden apartment","80 sqm private garden","₪3,200,000"]]},
+ portfolio:{label:"Portfolio",defName:"My Studio",headline:"Creating experiences people remember",sub:"Design, branding and development for brands that want to stand out. Let's create something big together.",cta:"Let's talk",feats:[["✏️","Branding","A complete visual identity"],["💻","Websites","End-to-end design and development"],["📱","Social","Content that stops the scroll"]],items:[["Branding project","A new identity for a startup","2026"],["Showcase website","Full design and development","2026"],["Campaign","Social and advertising","2025"]]},
+ landing:{label:"Landing Page",defName:"My Business",headline:"The solution you've been waiting for is here",sub:"Professional service, a fair price and proven results. Leave your details and we'll get back to you today.",cta:"Leave your details",feats:[["⭐","Happy customers","Hundreds of warm recommendations"],["⚡","Fast response","We get back to you the same day"],["🛡️","Full warranty","Satisfaction guaranteed"]],items:[["Basic package","Everything you need to start","₪490"],["Recommended package","Most customers' choice","₪890"],["Premium package","Full VIP service","₪1,490"]]}
+};
+function catData(cat,lang){
+  var base=CATS[cat]||CATS.landing;
+  if(lang!=="en")return base;
+  var en=CATS_EN[cat]||CATS_EN.landing,out={};
+  Object.keys(base).forEach(function(k){out[k]=base[k]});
+  Object.keys(en).forEach(function(k){out[k]=en[k]});
+  return out;
+}
 function detectCat(p){
   p=p||"";
-  if(/מסעד|אוכל|שף|קפה|מאפ|פיצה|סושי/.test(p))return"restaurant";
-  if(/חנות|בגדים|קטלוג|מוצר|אופנה|תכשיט/.test(p))return"shop";
-  if(/כושר|מאמן|אימון|יוגה|בריאות|דיאט/.test(p))return"fitness";
-  if(/נדל|דירה|דירות|נכס|בית למכירה/.test(p))return"realestate";
-  if(/תיק עבודות|מעצב|צלם|אמן|פורטפוליו/.test(p))return"portfolio";
+  if(/מסעד|אוכל|שף|קפה|מאפ|פיצה|סושי|restaurant|food|chef|cafe|coffee|bakery|pizza|sushi|menu/i.test(p))return"restaurant";
+  if(/חנות|בגדים|קטלוג|מוצר|אופנה|תכשיט|shop|store|clothing|clothes|catalog|product|fashion|jewel/i.test(p))return"shop";
+  if(/כושר|מאמן|אימון|יוגה|בריאות|דיאט|fitness|trainer|workout|gym|yoga|health|diet/i.test(p))return"fitness";
+  if(/נדל|דירה|דירות|נכס|בית למכירה|real estate|apartment|property|properties|homes for sale/i.test(p))return"realestate";
+  if(/תיק עבודות|מעצב|צלם|אמן|פורטפוליו|portfolio|designer|photographer|artist/i.test(p))return"portfolio";
   return"landing";
 }
-var site={cat:"landing",theme:"maof",kind:"auto",prompt:"",name:"",headline:"",sub:"",cta:"",seo:null,seoManual:false,publishedSlug:"",sections:{features:true,items:true,gallery:true,pricing:true,contact:true},built:false,html:"",projects:store.get("projects",[])};
+var site={cat:"landing",theme:"maof",kind:"auto",lang:"he",prompt:"",name:"",headline:"",sub:"",cta:"",seo:null,seoManual:false,publishedSlug:"",sections:{features:true,items:true,gallery:true,pricing:true,contact:true},built:false,html:"",projects:store.get("projects",[])};
 $("siteColors").innerHTML=Object.keys(THEMES).map(function(k){
   return '<button class="sw'+(k==="maof"?" on":"")+'" data-theme="'+k+'" title="'+THEMES[k].name+'" style="background:linear-gradient(135deg,'+THEMES[k].main2+","+THEMES[k].main+')"></button>';
 }).join("");
@@ -893,36 +1527,37 @@ function siteSeo(s){
   return{title:s.name,desc:s.sub,keywords:s.name};
 }
 function buildSiteHtml(s){
-  var t=THEMES[s.theme],c=CATS[s.cat],seo=siteSeo(s);
+  var t=THEMES[s.theme],lang=s.lang==="en"?"en":"he",c=catData(s.cat,lang),seo=siteSeo(s);
+  var SL=function(he,en){return lang==="en"?en:he};
   var isApp=s.kind==="app";
-  var feats=s.sections.features?'<section aria-label="יתרונות"><h2>למה אנחנו?</h2><div class="grid">'+c.feats.map(function(f){
+  var feats=s.sections.features?'<section aria-label="'+SL("יתרונות","Features")+'"><h2>'+SL("למה אנחנו?","Why us?")+'</h2><div class="grid">'+c.feats.map(function(f){
     return '<article class="card"><div class="ic" role="img" aria-label="'+esc(f[1])+'">'+f[0]+'</div><h3>'+esc(f[1])+'</h3><p>'+esc(f[2])+'</p></article>'}).join("")+"</div></section>":"";
-  var itemsLabel=s.cat==="restaurant"?"מהתפריט":s.cat==="shop"?"מוצרים נבחרים":s.cat==="realestate"?"נכסים נבחרים":"נבחרים";
+  var itemsLabel=lang==="en"?(s.cat==="restaurant"?"From the menu":s.cat==="shop"?"Featured products":s.cat==="realestate"?"Featured properties":"Featured"):(s.cat==="restaurant"?"מהתפריט":s.cat==="shop"?"מוצרים נבחרים":s.cat==="realestate"?"נכסים נבחרים":"נבחרים");
   var items=s.sections.items?'<section aria-label="'+itemsLabel+'"><h2>'+itemsLabel+'</h2><div class="grid">'+c.items.map(function(it){
-    return '<article class="card item"><div class="thumb" role="img" aria-label="תמונה של '+esc(it[0])+' — '+esc(it[1])+'">'+c.emoji+'</div><h3>'+esc(it[0])+'</h3><p>'+esc(it[1])+'</p><div class="price">'+esc(it[2])+"</div></article>"}).join("")+"</div></section>":"";
-  var gallery=s.sections.gallery!==false?'<section aria-label="גלריה"><h2>גלריה</h2><div class="grid gallery">'+c.items.concat(c.feats).map(function(it,i){
+    return '<article class="card item"><div class="thumb" role="img" aria-label="'+SL("תמונה של ","Photo of ")+esc(it[0])+' — '+esc(it[1])+'">'+c.emoji+'</div><h3>'+esc(it[0])+'</h3><p>'+esc(it[1])+'</p><div class="price">'+esc(it[2])+"</div></article>"}).join("")+"</div></section>":"";
+  var gallery=s.sections.gallery!==false?'<section aria-label="'+SL("גלריה","Gallery")+'"><h2>'+SL("גלריה","Gallery")+'</h2><div class="grid gallery">'+c.items.concat(c.feats).map(function(it,i){
     var em=it[0].length<=2?it[0]:c.emoji;
-    return '<figure class="card gal"><div class="thumb" role="img" aria-label="תמונה מהגלריה של '+esc(s.name)+'">'+em+'</div><figcaption>'+esc(it[1]||it[0])+"</figcaption></figure>"}).join("")+"</div></section>":"";
-  var pricing=s.sections.pricing?'<section aria-label="מחירים"><h2>מחירים</h2><div class="grid">'+c.items.map(function(it,i){
-    return '<article class="card price-card'+(i===1?" hot":"")+'">'+(i===1?'<div class="tag">הכי פופולרי</div>':"")+"<h3>"+esc(it[0])+'</h3><div class="big">'+esc(it[2])+"</div><p>"+esc(it[1])+'</p><a class="btn" href="#contact">בחר</a></article>'}).join("")+"</div></section>":"";
-  var appShow=isApp?'<section aria-label="האפליקציה"><h2>האפליקציה בכף היד</h2><div class="phone" role="img" aria-label="מסך האפליקציה של '+esc(s.name)+'"><div class="phone-top">'+c.emoji+" "+esc(s.name)+'</div>'
+    return '<figure class="card gal"><div class="thumb" role="img" aria-label="'+SL("תמונה מהגלריה של ","Gallery photo of ")+esc(s.name)+'">'+em+'</div><figcaption>'+esc(it[1]||it[0])+"</figcaption></figure>"}).join("")+"</div></section>":"";
+  var pricing=s.sections.pricing?'<section aria-label="'+SL("מחירים","Pricing")+'"><h2>'+SL("מחירים","Pricing")+'</h2><div class="grid">'+c.items.map(function(it,i){
+    return '<article class="card price-card'+(i===1?" hot":"")+'">'+(i===1?'<div class="tag">'+SL("הכי פופולרי","Most popular")+'</div>':"")+"<h3>"+esc(it[0])+'</h3><div class="big">'+esc(it[2])+"</div><p>"+esc(it[1])+'</p><a class="btn" href="#contact">'+SL("בחר","Choose")+"</a></article>"}).join("")+"</div></section>":"";
+  var appShow=isApp?'<section aria-label="'+SL("האפליקציה","The app")+'"><h2>'+SL("האפליקציה בכף היד","The app in your hand")+'</h2><div class="phone" role="img" aria-label="'+SL("מסך האפליקציה של ","App screen of ")+esc(s.name)+'"><div class="phone-top">'+c.emoji+" "+esc(s.name)+'</div>'
     +c.items.map(function(it){return '<div class="phone-row"><span>'+esc(it[0])+'</span><b>'+esc(it[2])+"</b></div>"}).join("")
-    +'<div class="phone-cta">'+esc(s.cta)+'</div><div class="phone-nav"><span>בית</span><span>חיפוש</span><span class="on">＋</span><span>הזמנות</span><span>פרופיל</span></div></div>'
-    +'<p class="app-note">ממשק אפליקציה מלא בעברית — ניווט תחתון, כרטיסים ופעולות מהירות, מותאם למובייל.</p></section>':"";
-  var contact=s.sections.contact?'<section id="contact" aria-label="צור קשר"><h2>צור קשר</h2><form class="form" onsubmit="event.preventDefault();this.innerHTML=\'<div class=done>תודה! ההודעה נשלחה, נחזור אליכם בהקדם ✓</div>\'"><label>שם מלא<input required placeholder="שם מלא"></label><label>טלפון<input required type="tel" placeholder="טלפון"></label><label>הודעה<textarea rows="3" placeholder="איך אפשר לעזור?"></textarea></label><button class="btn">שליחה</button></form></section>':"";
-  return '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    +'<div class="phone-cta">'+esc(s.cta)+'</div><div class="phone-nav"><span>'+SL("בית","Home")+'</span><span>'+SL("חיפוש","Search")+'</span><span class="on">＋</span><span>'+SL("הזמנות","Orders")+'</span><span>'+SL("פרופיל","Profile")+'</span></div></div>'
+    +'<p class="app-note">'+SL("ממשק אפליקציה מלא בעברית — ניווט תחתון, כרטיסים ופעולות מהירות, מותאם למובייל.","A full app interface — bottom navigation, cards and quick actions, built for mobile.")+'</p></section>':"";
+  var contact=s.sections.contact?'<section id="contact" aria-label="'+SL("צור קשר","Contact")+'"><h2>'+SL("צור קשר","Contact us")+'</h2><form class="form" onsubmit="event.preventDefault();this.innerHTML=\'<div class=done>'+SL("תודה! ההודעה נשלחה, נחזור אליכם בהקדם ✓","Thank you! Your message was sent, we will get back to you soon ✓")+'</div>\'"><label>'+SL("שם מלא","Full name")+'<input required placeholder="'+SL("שם מלא","Full name")+'"></label><label>'+SL("טלפון","Phone")+'<input required type="tel" placeholder="'+SL("טלפון","Phone")+'"></label><label>'+SL("הודעה","Message")+'<textarea rows="3" placeholder="'+SL("איך אפשר לעזור?","How can we help?")+'"></textarea></label><button class="btn">'+SL("שליחה","Send")+'</button></form></section>':"";
+  return '<!doctype html><html lang="'+lang+'" dir="'+(lang==="en"?"ltr":"rtl")+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
   +'<title>'+esc(seo.title)+'</title>'
   +'<meta name="description" content="'+esc(seo.desc)+'">'
   +'<meta name="keywords" content="'+esc(seo.keywords)+'">'
   +'<meta name="robots" content="index,follow">'
-  +'<meta property="og:type" content="website"><meta property="og:locale" content="he_IL">'
+  +'<meta property="og:type" content="website"><meta property="og:locale" content="'+(lang==="en"?"en_US":"he_IL")+'">'
   +'<meta property="og:site_name" content="'+esc(s.name)+'">'
   +'<meta property="og:title" content="'+esc(seo.title)+'">'
   +'<meta property="og:description" content="'+esc(seo.desc)+'">'
   +'<meta name="twitter:card" content="summary_large_image">'
   +'<meta name="twitter:title" content="'+esc(seo.title)+'">'
   +'<meta name="twitter:description" content="'+esc(seo.desc)+'">'
-  +'<script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org","@type":isApp?"WebApplication":"LocalBusiness",name:s.name,description:seo.desc,inLanguage:"he"}).replace(/</g,"\\u003c")+'<\/script>'
+  +'<script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org","@type":isApp?"WebApplication":"LocalBusiness",name:s.name,description:seo.desc,inLanguage:lang}).replace(/</g,"\\u003c")+'<\/script>'
   +'<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet"><style>'
   +"*{box-sizing:border-box}body{margin:0;font-family:Heebo,system-ui,sans-serif;background:"+t.bg+";color:"+t.text+"}"
   +"nav{display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;position:sticky;top:0;background:"+t.bg+"e6;backdrop-filter:blur(10px);z-index:5;border-bottom:1px solid "+t.main+"33}"
@@ -955,10 +1590,10 @@ function buildSiteHtml(s){
   +"footer{text-align:center;padding:34px;color:"+t.muted+";border-top:1px solid "+t.main+"2e}"
   +"@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1}}.hero>*{animation:up .7s ease both}.card{animation:up .6s ease both}"
   +"</style></head><body>"
-  +'<nav><div class="logo">'+c.emoji+" "+esc(s.name)+'</div><div><a href="#top">בית</a><a href="#contact">צור קשר</a></div></nav>'
+  +'<nav><div class="logo">'+c.emoji+" "+esc(s.name)+'</div><div><a href="#top">'+SL("בית","Home")+'</a><a href="#contact">'+SL("צור קשר","Contact")+'</a></div></nav>'
   +'<main><header class="hero" id="top"><div class="em" role="img" aria-label="'+esc(s.name)+'">'+c.emoji+'</div><h1>'+esc(s.headline)+'</h1><p>'+esc(s.sub)+'</p><a class="btn" href="#contact">'+esc(s.cta)+"</a></header>"
   +feats+items+gallery+appShow+pricing+contact+"</main>"
-  +"<footer>"+esc(s.name)+" © "+new Date().getFullYear()+" · נבנה עם מעוף AI סטודיו</footer></body></html>";
+  +"<footer>"+esc(s.name)+" © "+new Date().getFullYear()+" · "+SL("נבנה עם מעוף AI סטודיו","Built with Maof AI Studio")+"</footer></body></html>";
 }
 function renderSite(){
   site.html=buildSiteHtml(site);
@@ -968,6 +1603,14 @@ function renderSite(){
   ["siteFull","sitePublish","siteDownload"].forEach(function(id){$(id).disabled=false});
   renderSeo();
 }
+var SEO_CAT_WORDS_EN={
+ restaurant:"restaurant, tasty food, table reservation, chef menu",
+ shop:"online store, online shopping, fast delivery, deals",
+ fitness:"fitness coach, personal training, gym, nutrition and health",
+ realestate:"real estate, apartments for sale, properties, realtor",
+ portfolio:"portfolio, designer, branding, web design",
+ landing:"professional service, get a quote, free consultation"
+};
 var SEO_CAT_WORDS={
  restaurant:"מסעדה, אוכל טעים, הזמנת שולחן, תפריט שף",
  shop:"חנות אונליין, קנייה באינטרנט, משלוח מהיר, מבצעים",
@@ -977,17 +1620,17 @@ var SEO_CAT_WORDS={
  landing:"שירות מקצועי, הצעת מחיר, ייעוץ חינם"
 };
 function makeSeo(){
-  var c=CATS[site.cat];
-  var kindWord=site.kind==="app"?"אפליקציה":c.label;
-  var title=site.name+" | "+kindWord+" בעברית — "+site.headline;
+  var lang=site.lang==="en"?"en":"he",c=catData(site.cat,lang);
+  var kindWord=site.kind==="app"?(lang==="en"?"App":"אפליקציה"):c.label;
+  var title=lang==="en"?site.name+" | "+kindWord+" — "+site.headline:site.name+" | "+kindWord+" בעברית — "+site.headline;
   if(title.length>62)title=site.name+" | "+site.headline;
   if(title.length>62)title=title.slice(0,59).trim()+"…";
   var desc=(site.prompt?site.prompt.replace(/\s+/g," ").trim()+". ":"")+site.sub;
   desc=desc.replace(/\s+/g," ").trim();
-  if(desc.length<95)desc+=" "+site.cta+" עוד היום — שירות בעברית, מענה מהיר וחוויית לקוח מעולה.";
+  if(desc.length<95)desc+=" "+site.cta+(lang==="en"?" today — fast, friendly service and a great customer experience.":" עוד היום — שירות בעברית, מענה מהיר וחוויית לקוח מעולה.");
   if(desc.length>158)desc=desc.slice(0,155).trim()+"…";
   var words=[site.name];
-  (SEO_CAT_WORDS[site.cat]||"").split(",").forEach(function(w){words.push(w.trim())});
+  ((lang==="en"?SEO_CAT_WORDS_EN:SEO_CAT_WORDS)[site.cat]||"").split(",").forEach(function(w){words.push(w.trim())});
   site.prompt.split(/[\s,]+/).forEach(function(w){
     w=w.replace(/[^\u0590-\u05FFa-zA-Z0-9]/g,"");
     if(w.length>3&&words.indexOf(w)<0&&words.length<9)words.push(w);
@@ -1004,7 +1647,7 @@ function seoChecks(){
    ["תגיות Open Graph לשיתוף בוואטסאפ ופייסבוק",true],
    ["כותרת H1 אחת ומבנה כותרות נכון (H2 לכל מדור)",true],
    ["טקסט חלופי (alt) לתמונות ולאייקונים",true],
-   ["מותאם למובייל + עברית RTL + נתונים מובנים (Schema)",true]
+   [site.lang==="en"?"מותאם למובייל + אנגלית LTR + נתונים מובנים (Schema)":"מותאם למובייל + עברית RTL + נתונים מובנים (Schema)",true]
   ];
 }
 function renderSeo(){
@@ -1030,7 +1673,7 @@ $("seoApply").onclick=function(){
   toast("ה-SEO עודכן באתר 🔍 ציון: "+$("seoScore").textContent);
 };
 function siteSnapshot(){
-  return JSON.parse(JSON.stringify({cat:site.cat,theme:site.theme,kind:site.kind,prompt:site.prompt,name:site.name,headline:site.headline,sub:site.sub,cta:site.cta,seo:site.seo,seoManual:site.seoManual,publishedSlug:site.publishedSlug,sections:site.sections}));
+  return JSON.parse(JSON.stringify({cat:site.cat,theme:site.theme,kind:site.kind,lang:site.lang||"he",prompt:site.prompt,name:site.name,headline:site.headline,sub:site.sub,cta:site.cta,seo:site.seo,seoManual:site.seoManual,publishedSlug:site.publishedSlug,sections:site.sections}));
 }
 function saveProject(){
   var snap=siteSnapshot();
@@ -1071,21 +1714,27 @@ var STAGE_SECTIONS=[
  {features:true,items:true,gallery:true,pricing:true,contact:true},
  {features:true,items:true,gallery:true,pricing:true,contact:true}
 ];
-function deriveName(prompt,c){
+function deriveName(prompt,c,lang){
   var m=prompt.match(/לבגדי\s+(\S+)/);if(m)return "בגדי "+m[1]+" אונליין";
   m=prompt.match(/ל(מסעד\w*|חנות|מאמן|קליניקה|סטודיו|מוסך|סלון|משרד)\s+(\S+(?:\s+\S+)?)/);
   if(m)return (m[1]+" "+m[2]).replace(/[.,!]+$/,"");
   m=prompt.match(/בשם\s+["״]?([^"״,.]+)/);if(m)return m[1].trim();
+  if(lang==="en"){
+    if(/kids'?\s+clothing/i.test(prompt))return "Kids Clothing Online";
+    m=prompt.match(/named\s+["']?([^"',.]+)/i);if(m)return m[1].trim();
+    m=prompt.match(/for\s+(?:a|an|the)?\s*(restaurant|shop|store|coach|clinic|studio|salon|office)\s+([A-Za-z][\w ]{1,28})/i);
+    if(m)return (m[1]+" "+m[2]).replace(/\s+(with|and|that)\b.*$/i,"").trim().replace(/\b\w/g,function(ch){return ch.toUpperCase()});
+  }
   return c.defName;
 }
 function skeletonHtml(name){
   var bar=function(w,h){return '<div class="sk" style="width:'+w+';height:'+h+'px"></div>'};
-  return '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>'
+  return '<!doctype html><html lang="'+LANG+'" dir="'+(LANG==="en"?"ltr":"rtl")+'"><head><meta charset="utf-8"><style>'
   +'body{margin:0;font-family:system-ui,sans-serif;background:#050816;color:#f8fafc;padding:26px}'
   +'.sk{border-radius:14px;margin:14px auto;background:linear-gradient(100deg,#111735 40%,#232a5e 50%,#111735 60%);background-size:200% 100%;animation:sh 1.2s linear infinite}'
   +'@keyframes sh{to{background-position:-200% 0}}'
   +'h1{text-align:center;font-size:26px}.row{display:flex;gap:14px;max-width:760px;margin:0 auto}.row .sk{flex:1}'
-  +'</style></head><body><h1>✦ בונה את ״'+esc(name)+'״…</h1>'
+  +'</style></head><body><h1>✦ '+L("בונה את ״","Building “")+esc(name)+L("״…","”…")+'</h1>'
   +bar("46%",30)+bar("72%",20)+bar("30%",52)
   +'<div class="row">'+bar("30%",150)+bar("30%",150)+bar("30%",150)+"</div>"
   +bar("60%",22)+'<div class="row">'+bar("30%",120)+bar("30%",120)+bar("30%",120)+"</div>"
@@ -1104,6 +1753,7 @@ function chatScroll(){var el=$("buildChat");el.scrollTop=el.scrollHeight}
 function chatMsg(who,text){
   var d=document.createElement("div");
   d.className="bmsg "+who;d.textContent=text;
+  if(who==="me")d.setAttribute("data-no-translate","");
   $("buildChat").appendChild(d);chatScroll();
   return d;
 }
@@ -1151,22 +1801,26 @@ $("deviceSeg").querySelectorAll("button").forEach(function(b){b.onclick=function
   $("sitePreview").classList.toggle("mobile",deviceMode==="mobile");
 }});
 chatMsg("bot","היי! אני מעוף ✦ תאר לי איזה אתר או אפליקציה לבנות — בתיבה למעלה או כאן בצ'אט — ואבנה אותו לנגד העיניים, שלב אחר שלב. אחרי הבנייה אפשר לבקש כאן שינויים, למשל ״שנה צבע לסגול״ או ״הוסף מחירים״.");
-$("sitePreview").srcdoc='<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>body{margin:0;font-family:system-ui,sans-serif;background:radial-gradient(700px 400px at 50% 0%,#2a1b5e,#050816 70%);color:#f8fafc;display:grid;place-items:center;min-height:100vh;text-align:center;padding:30px}.big{font-size:64px}h1{font-size:32px;margin:14px 0 8px}p{color:#a5b0d6;font-size:17px;line-height:1.7;max-width:420px;margin:0 auto}</style></head><body><div><div class="big">✦</div><h1>האתר שלך יופיע כאן</h1><p>תאר בצ\'אט שבצד מה לבנות, ותראה את האתר נבנה כאן בזמן אמת.</p></div></body></html>';
+function previewPlaceholderHtml(){
+  return '<!doctype html><html lang="'+LANG+'" dir="'+(LANG==="en"?"ltr":"rtl")+'"><head><meta charset="utf-8"><style>body{margin:0;font-family:system-ui,sans-serif;background:radial-gradient(700px 400px at 50% 0%,#2a1b5e,#050816 70%);color:#f8fafc;display:grid;place-items:center;min-height:100vh;text-align:center;padding:30px}.big{font-size:64px}h1{font-size:32px;margin:14px 0 8px}p{color:#a5b0d6;font-size:17px;line-height:1.7;max-width:420px;margin:0 auto}</style></head><body><div><div class="big">✦</div><h1>'+L("האתר שלך יופיע כאן","Your site will appear here")+'</h1><p>'+L("תאר בצ'אט שבצד מה לבנות, ותראה את האתר נבנה כאן בזמן אמת.","Describe what to build in the side chat, and watch your site being built here in real time.")+'</p></div></body></html>';
+}
+$("sitePreview").srcdoc=previewPlaceholderHtml();
 function genSite(){
   if(building)return;
   var prompt=$("sitePrompt").value.trim();
   if(!prompt){toast("כתוב קודם מה תרצה לבנות ✦");$("sitePrompt").focus();return}
   var catSel=$("siteCat").value;
   site.cat=catSel==="auto"?detectCat(prompt):catSel;
-  var c=CATS[site.cat];
-  site.kind=heroKind==="auto"?( /אפליקצי/.test(prompt)?"app":"site"):heroKind;
+  site.lang=LANG;
+  var c=catData(site.cat,site.lang);
+  site.kind=heroKind==="auto"?( /אפליקצי|\bapp\b|application/i.test(prompt)?"app":"site"):heroKind;
   site.prompt=prompt;
-  site.name=$("siteName").value.trim()||deriveName(prompt,c);
+  site.name=$("siteName").value.trim()||deriveName(prompt,c,site.lang);
   site.headline=c.headline;
   site.sub=prompt.length>=18?prompt.replace(/\s+/g," ")+" — "+c.sub:c.sub;
   if(site.sub.length>190)site.sub=c.sub;
-  site.cta=site.kind==="app"?"פתח את האפליקציה":c.cta;
-  if(/יוקרת|פרימיום|יוקרה/.test(prompt))site.theme="gold";
+  site.cta=site.kind==="app"?(site.lang==="en"?"Open the app":"פתח את האפליקציה"):c.cta;
+  if(/יוקרת|פרימיום|יוקרה|luxury|premium/i.test(prompt))site.theme="gold";
   site.sections={features:true,items:true,gallery:true,pricing:true,contact:true};
   site.seoManual=false;site.publishedSlug="";
   site.seo=makeSeo();
@@ -1178,7 +1832,7 @@ function genSite(){
   $("siteTitle").textContent="בונה את ״"+site.name+"״…";
   $("prevLabel").textContent="בונה עכשיו · "+site.name;
   chatMsg("me",prompt);
-  chatMsg("bot","מעולה! בונה לך "+(site.kind==="app"?"אפליקציה":"אתר "+c.label)+" בשם ״"+site.name+"״. תראה את התצוגה מתעדכנת עם כל שלב 👁️");
+  chatMsg("bot","מעולה! בונה לך "+(site.kind==="app"?"אפליקציה":"אתר "+CATS[site.cat].label)+" בשם ״"+site.name+"״. תראה את התצוגה מתעדכנת עם כל שלב 👁️");
   var stepsUi=chatSteps(BUILD_STEPS);
   $("buildProgWrap").classList.add("on");
   if(window.innerWidth<=900)setB44Tab("preview");
@@ -1221,11 +1875,11 @@ function renderProjects(){
   var el=$("siteProjects");
   if(!site.projects.length){el.innerHTML='<div class="empty">אין עדיין פרויקטים. בנה את הראשון למעלה.</div>';return}
   el.innerHTML=site.projects.map(function(p,i){
-    return '<div class="item"><span style="font-size:24px">'+CATS[p.cat].emoji+'</span><div class="grow"><b>'+esc(p.name)+'</b><small>'+CATS[p.cat].label+" · "+THEMES[p.theme].name+(p.publishedSlug?" · "+p.publishedSlug+".maof-studio.onrender.com":"")+'</small></div><button class="btn ghost small" data-load="'+i+'">טען</button><button class="btn ghost small" data-del="'+i+'">מחק</button></div>';
+    return '<div class="item"><span style="font-size:24px">'+CATS[p.cat].emoji+'</span><div class="grow"><b data-no-translate>'+esc(p.name)+'</b><small>'+CATS[p.cat].label+" · "+THEMES[p.theme].name+(p.publishedSlug?" · "+p.publishedSlug+".maof-studio.onrender.com":"")+'</small></div><button class="btn ghost small" data-load="'+i+'">טען</button><button class="btn ghost small" data-del="'+i+'">מחק</button></div>';
   }).join("");
   el.querySelectorAll("[data-load]").forEach(function(b){b.onclick=function(){
     var p=site.projects[+b.dataset.load];
-    Object.assign(site,JSON.parse(JSON.stringify(p)));site.built=true;
+    Object.assign(site,JSON.parse(JSON.stringify(p)));site.built=true;if(!site.lang)site.lang="he";
     if(!site.seo)site.seo=makeSeo();
     $("siteName").value=site.name;$("sitePrompt").value=site.prompt||"";
     heroKind=site.kind||"auto";syncKindSegs();
@@ -1237,7 +1891,9 @@ function renderProjects(){
   }});
 }
 renderProjects();
-var COLOR_WORDS={"מעוף":"maof","זהב":"gold","כחול":"blue","ירוק":"green","סגול":"purple","אדום":"red","טורקיז":"teal","ורוד":"pink","שחור":"black"};
+var COLOR_WORDS={"מעוף":"maof","זהב":"gold","כחול":"blue","ירוק":"green","סגול":"purple","אדום":"red","טורקיז":"teal","ורוד":"pink","שחור":"black",
+"maof":"maof","gold":"gold","blue":"blue","green":"green","purple":"purple","red":"red","teal":"teal","pink":"pink","black":"black"};
+var COLOR_HE={maof:"מעוף",gold:"זהב",blue:"כחול",green:"ירוק",purple:"סגול",red:"אדום",teal:"טורקיז",pink:"ורוד",black:"שחור"};
 var chatBusy=false;
 function siteChat(){
   var v=$("siteChatInp").value.trim();if(!v||chatBusy)return;
@@ -1250,16 +1906,23 @@ function siteChat(){
   }
   chatMsg("me",v);
   var done=[];
-  Object.keys(COLOR_WORDS).forEach(function(w){if(v.indexOf(w)>-1){site.theme=COLOR_WORDS[w];done.push("הצבע שונה ל"+w)}});
-  if(/כהה|דארק/.test(v)){site.theme="maof";done.push("עברנו למצב כהה מעוף")}
-  if(/בהיר/.test(v)){site.theme="blue";done.push("עברנו למצב בהיר")}
-  var m=v.match(/כותרת[:\s]+(.+)/);if(m){site.headline=m[1].trim();done.push("הכותרת עודכנה")}
-  var m2=v.match(/שם[:\s]+(.+)/);if(m2){site.name=m2[1].trim();done.push("שם האתר עודכן")}
-  var m3=v.match(/כפתור[:\s]+(.+)/);if(m3){site.cta=m3[1].trim();done.push("טקסט הכפתור עודכן")}
-  [["מחירים","pricing"],["גלריה","gallery"],["מוצרים","items"],["תפריט","items"],["יתרונות","features"],["צור קשר","contact"]].forEach(function(pair){
-    if(v.indexOf(pair[0])>-1){
-      if(/הסר|הורד|בלי|מחק/.test(v)){site.sections[pair[1]]=false;done.push("הוסר מקטע "+pair[0])}
-      else{site.sections[pair[1]]=true;done.push("נוסף מקטע "+pair[0])}
+  var vl=v.toLowerCase();
+  Object.keys(COLOR_WORDS).forEach(function(w){
+    var hit=/^[a-z]+$/.test(w)?new RegExp("\\b"+w+"\\b").test(vl):v.indexOf(w)>-1;
+    if(hit){site.theme=COLOR_WORDS[w];done.push("הצבע שונה ל"+COLOR_HE[COLOR_WORDS[w]])}
+  });
+  if(/כהה|דארק|dark mode/i.test(v)){site.theme="maof";done.push("עברנו למצב כהה מעוף")}
+  if(/בהיר|light mode/i.test(v)){site.theme="blue";done.push("עברנו למצב בהיר")}
+  var m=v.match(/(?:כותרת|headline|title)[:\s]+(.+)/i);if(m){site.headline=m[1].trim();done.push("הכותרת עודכנה")}
+  var m2=v.match(/(?:שם|name)[:\s]+(.+)/i);if(m2){site.name=m2[1].trim();done.push("שם האתר עודכן")}
+  var m3=v.match(/(?:כפתור|button|cta)[:\s]+(.+)/i);if(m3){site.cta=m3[1].trim();done.push("טקסט הכפתור עודכן")}
+  [["מחירים","pricing"],["גלריה","gallery"],["מוצרים","items"],["תפריט","items"],["יתרונות","features"],["צור קשר","contact"],
+   ["pricing","pricing"],["prices","pricing"],["gallery","gallery"],["products","items"],["menu","items"],["features","features"],["benefits","features"],["contact","contact"]].forEach(function(pair){
+    var heName={pricing:"מחירים",gallery:"גלריה",items:pair[0]==="תפריט"||pair[0]==="menu"?"תפריט":"מוצרים",features:"יתרונות",contact:"צור קשר"}[pair[1]];
+    var hit=/^[a-z]+$/.test(pair[0])?new RegExp("\\b"+pair[0]+"\\b").test(vl):v.indexOf(pair[0])>-1;
+    if(hit&&done.indexOf("הוסר מקטע "+heName)<0&&done.indexOf("נוסף מקטע "+heName)<0){
+      if(/הסר|הורד|בלי|מחק|remove|delete|hide|without/i.test(v)){site.sections[pair[1]]=false;done.push("הוסר מקטע "+heName)}
+      else{site.sections[pair[1]]=true;done.push("נוסף מקטע "+heName)}
     }
   });
   if(!done.length){
@@ -1268,6 +1931,8 @@ function siteChat(){
   }
   chatBusy=true;
   var stepsUi=chatSteps([["מבין את הבקשה",v],["מעדכן את האתר",done.join(" · ")],["בודק ומרענן תצוגה","מוודא שהשינוי נראה טוב במחשב ובנייד"]]);
+  var reqDetail=document.querySelector("#buildChat .bsteps:last-of-type .bstep small");
+  if(reqDetail)reqDetail.setAttribute("data-no-translate","");
   stepsUi.set(0,"active");
   sleep(550).then(function(){
     stepsUi.set(0,"done");stepsUi.set(1,"active");
@@ -1285,8 +1950,7 @@ $("siteChatBtn").onclick=siteChat;
 $("siteChatInp").addEventListener("keydown",function(e){if(e.key==="Enter")siteChat()});
 $("siteDownload").onclick=function(){
   if(!site.built)return;
-  download(site.name.replace(/\s+/g,"-")+".html",new Blob([site.html],{type:"text/html"}));
-  toast("האתר ירד כקובץ HTML — אפשר לפתוח בכל דפדפן או להעלות לאירוח");
+  downloadFile(new Blob([site.html],{type:"text/html;charset=utf-8"}),safeFileName(site.name)+".html",{btn:this});
 };
 var publishedSites=store.get("published",[]);
 var HE_SLUG={"א":"a","ב":"b","ג":"g","ד":"d","ה":"h","ו":"v","ז":"z","ח":"h","ט":"t","י":"y","כ":"k","ך":"k","ל":"l","מ":"m","ם":"m","נ":"n","ן":"n","ס":"s","ע":"a","פ":"p","ף":"f","צ":"ts","ץ":"ts","ק":"k","ר":"r","ש":"sh","ת":"t"};
@@ -1394,7 +2058,7 @@ function openPublishedFromHash(){
   if(!m)return;
   var rec=publishedSites.find(function(x){return x.slug===m[1]});
   if(!rec){toast("האתר הזה לא נמצא כאן");return}
-  Object.assign(site,JSON.parse(JSON.stringify(rec.snapshot)));site.built=true;
+  Object.assign(site,JSON.parse(JSON.stringify(rec.snapshot)));site.built=true;if(!site.lang)site.lang="he";
   if(!site.seo)site.seo=makeSeo();
   $("siteName").value=site.name;$("sitePrompt").value=site.prompt||"";
   renderSite();
@@ -1617,7 +2281,7 @@ function drawAvatar(){
   if(!av2.ready){
     ctx.fillStyle="rgba(247,234,208,.85)";ctx.textAlign="center";
     ctx.font="700 40px Heebo, sans-serif";
-    ctx.fillText("העלה תמונה כדי ליצור אווטאר",W/2,H/2);
+    ctx.fillText(L("העלה תמונה כדי ליצור אווטאר","Upload a photo to create your avatar"),W/2,H/2);
     return;
   }
   /* portrait geometry */
@@ -1700,12 +2364,12 @@ function drawAvatar(){
   /* example badge */
   if(av2.isExample){
     ctx.font="800 27px Heebo, sans-serif";
-    var bw=ctx.measureText("דוגמה").width+44;
+    var bw=ctx.measureText(L("דוגמה","Example")).width+44;
     ctx.fillStyle="rgba(10,8,4,.72)";
     ctx.beginPath();ctx.roundRect(W-bw-34,34,bw,52,26);ctx.fill();
     ctx.strokeStyle="rgba(212,175,55,.8)";ctx.lineWidth=2;ctx.stroke();
     ctx.fillStyle="#f5d67b";ctx.textAlign="center";
-    ctx.fillText("דוגמה",W-bw/2-34,69);
+    ctx.fillText(L("דוגמה","Example"),W-bw/2-34,69);
   }
 }
 $("avDownload").onclick=function(){
@@ -1713,9 +2377,9 @@ $("avDownload").onclick=function(){
   drawAvatar();
   $("avCanvas").toBlob(function(b){
     if(!b){toast("ההורדה נכשלה — נסה שוב");return}
-    download("maof-avatar.png",b);
     addRecent("🧑‍🎨","אווטאר ריאליסטי (PNG)","avatar");
-    toast(av2.isExample?"האווטאר ירד כ-PNG ✓ זו דוגמה — העלה תמונה משלך לאווטאר אישי":"האווטאר שלך ירד כ-PNG ✓");
+    downloadFile(b,"maof-avatar-"+fileStamp()+".png",{btn:$("avDownload"),
+      message:av2.isExample?L("הקובץ ירד להורדות ✓ (תמונת דוגמה)","Downloaded to your downloads ✓ (example photo)"):L("הקובץ ירד להורדות ✓","Downloaded to your downloads ✓")});
   },"image/png");
 };
 avLoadImage(AV_EXAMPLES[0].src,true);
@@ -1854,9 +2518,19 @@ var VID_TOPICS=[
  ["⚽ ספורט","שחקן כדורגל בועט את הכדור המכריע באצטדיון מלא, הקהל קם על הרגליים וחוגג"],
  ["💼 עסק","בעל עסק גאה פותח את החנות החדשה שלו בבוקר, לקוחות נכנסים ומחייכים, אווירת הצלחה"]
 ];
+var VID_TOPICS_EN=[
+ "A touching story about a little boy searching for his dog in the fields at sunset, and finally finding him and hugging him tight",
+ "A warm family sitting around a Friday night table, candles lit, children laughing, a cozy and moving home atmosphere",
+ "A huge waterfall in the heart of a green forest, sunbeams breaking through the trees, birds flying, camera drifting slowly",
+ "A majestic lion walking across the African savanna at sunrise, mane flowing in the wind, powerful gaze at the camera",
+ "A spaceship flying among stars and colorful galaxies, Earth visible in the distance, a sense of wonder and discovery",
+ "Old Jerusalem at sunrise, the Western Wall and the Old City in golden light, doves flying above the walls",
+ "A soccer player scoring the winning goal in a packed stadium, the crowd rising to its feet and celebrating",
+ "A proud business owner opening his new store in the morning, customers walking in and smiling, an atmosphere of success"
+];
 $("vidTopics").innerHTML=VID_TOPICS.map(function(t,i){return '<button class="topic-chip" data-topic="'+i+'">'+t[0]+"</button>"}).join("");
 $("vidTopics").querySelectorAll("[data-topic]").forEach(function(b){b.onclick=function(){
-  $("vidPrompt").value=VID_TOPICS[+b.dataset.topic][1];
+  $("vidPrompt").value=LANG==="en"?VID_TOPICS_EN[+b.dataset.topic]:VID_TOPICS[+b.dataset.topic][1];
   $("vidPrompt").focus();
 }});
 seg($("vidStyle"),[["cinematic","ריאליסטי קולנועי"],["documentary","תיעודי"],["animation","אנימציה"],["anime","אנימה"],["render3d","תלת־ממד"]],vidStyle,function(v){vidStyle=v});
@@ -1927,7 +2601,6 @@ function createVideo(){
     finish();
     vidResultUrl=res.url;
     var v=$("vidResultVideo");v.src=res.url;
-    $("vidDownload").href=res.url;
     $("vidEmpty").style.display="none";
     $("vidResult").classList.add("on");
     createStatus($("vidStatus"),"ok","✓ הסרטון מוכן! אפשר לצפות ולהוריד אותו כ-MP4 🎬");
@@ -1948,14 +2621,10 @@ function createVideo(){
 }
 $("vidCreate").onclick=createVideo;
 $("vidAgain").onclick=function(){$("vidPrompt").focus();window.scrollTo({top:0,behavior:"smooth"})};
-$("vidDownload").addEventListener("click",function(e){
-  if(!vidResultUrl)return;
-  e.preventDefault();
-  var url=vidResultUrl;
-  fetch(url).then(function(r){if(!r.ok)throw new Error("bad");return r.blob()}).then(function(blob){
-    download("maof-video.mp4",blob);toast("הסרטון ירד ✓");
-  }).catch(function(){window.open(url,"_blank")});
-});
+$("vidDownload").onclick=function(){
+  if(!vidResultUrl){toast(L("קודם צור סרטון","Create a video first"));return}
+  downloadFile(vidResultUrl,"maof-video-"+fileStamp()+".{ext}",{btn:this,fallbackExt:"mp4"});
+};
 /* ---- quick local animation mode ---- */
 function wrapText(ctx,text,x,y,maxW,lh){
   var words=text.split(/\s+/),line="",yy=y;
@@ -1993,7 +2662,7 @@ function drawVideoFrame(t){
   var slide=Math.min(1,Math.max(0,(t-0.06)*3.2));slide=1-Math.pow(1-slide,3);
   ctx.save();ctx.globalAlpha=slide;ctx.translate(0,(1-slide)*46*scale);
   ctx.fillStyle="#fff";ctx.font="900 "+Math.round(54*scale)+"px Heebo, sans-serif";
-  var endY=wrapText(ctx,$("vidTitle").value||"הכותרת שלך",W/2,H*0.52,W-90*scale,66*scale);
+  var endY=wrapText(ctx,$("vidTitle").value||L("הכותרת שלך","Your title"),W/2,H*0.52,W-90*scale,66*scale);
   ctx.fillStyle=th[2];ctx.font="700 "+Math.round(32*scale)+"px Heebo, sans-serif";
   wrapText(ctx,$("vidSub").value||"",W/2,endY+62*scale,W-110*scale,42*scale);
   ctx.restore();
@@ -2040,7 +2709,8 @@ $("vidRecord").onclick=function(){
     var blob=new Blob(chunks,{type:"video/webm"});
     var url=URL.createObjectURL(blob);
     $("vidLocalResult").innerHTML='<video src="'+url+'" controls playsinline style="width:100%;border-radius:14px;border:1px solid var(--line)"></video>'
-      +'<a class="btn" style="display:block;text-align:center;margin-top:10px;text-decoration:none" href="'+url+'" download="maof-animation.webm">⬇ הורד את האנימציה</a>';
+      +'<button class="btn" id="vidAnimDownload" style="display:block;width:100%;margin-top:10px">⬇ הורד את האנימציה</button>';
+    $("vidAnimDownload").onclick=function(){downloadFile(blob,"maof-animation-"+fileStamp()+".webm",{btn:this})};
     addRecent("🎬","אנימציה: "+($("vidTitle").value||""),"video");
     toast("האנימציה מוכנה! 🎬");
     $("vidRecord").disabled=false;$("vidPlay").disabled=false;$("vidStop").style.display="none";
@@ -2062,9 +2732,9 @@ function drawImgPlaceholder(){
   ctx.fillStyle=g;ctx.fillRect(0,0,768,768);
   ctx.fillStyle="#f5d67b";ctx.textAlign="center";ctx.font="90px serif";ctx.fillText("✦",384,320);
   ctx.fillStyle="#f7ead0";ctx.font="900 40px Heebo, sans-serif";
-  ctx.fillText("התמונה שלך תופיע כאן",384,410);
+  ctx.fillText(L("התמונה שלך תופיע כאן","Your image will appear here"),384,410);
   ctx.fillStyle="#b8a888";ctx.font="700 27px Heebo, sans-serif";
-  ctx.fillText("כתוב תיאור ולחץ ״צור תמונה״",384,462);
+  ctx.fillText(L("כתוב תיאור ולחץ ״צור תמונה״","Describe it and tap “Create image”"),384,462);
 }
 function setImgMode(v){
   imgMode=v;
@@ -2212,15 +2882,15 @@ $("imgVar").onclick=function(){
   imgSeed++;genImage();toast("וריאציה חדשה 🎨");
 };
 $("imgDownload").onclick=function(){
+  var btn=this;
   if($("imgAiResult").classList.contains("on")&&imgAiUrl){
-    var url=imgAiUrl;
-    fetch(url).then(function(r){if(!r.ok)throw new Error("bad");return r.blob()}).then(function(blob){
-      var ext=blob.type.indexOf("png")>-1?"png":"jpg";
-      download("maof-image."+ext,blob);toast("התמונה ירדה ✓");
-    }).catch(function(){window.open(url,"_blank")});
+    downloadFile(imgAiUrl,"maof-image-"+fileStamp()+".{ext}",{btn:btn,fallbackExt:"png"});
     return;
   }
-  $("imgCanvas").toBlob(function(b){download("maof-image.png",b);toast("התמונה ירדה ✓")},"image/png");
+  $("imgCanvas").toBlob(function(b){
+    if(!b){toast(L("ההורדה נכשלה — נסה שוב","Download failed — please try again"));return}
+    downloadFile(b,"maof-image-"+fileStamp()+".png",{btn:btn});
+  },"image/png");
 };
 
 /* ================= VOICE ================= */
@@ -2304,7 +2974,14 @@ function playVoiceUrl(url,text,meta){
   voicePlayer.src=url;
   $("voicePlayerWrap").style.display="block";
   $("voiceResultTitle").textContent="הקריינות מוכנה 🎉";
-  $("voiceResultSub").textContent=(meta||"")+(text?" · ״"+text.slice(0,64)+(text.length>64?"…":"")+"״":"");
+  var subEl=$("voiceResultSub");subEl.innerHTML="";
+  if(meta)subEl.appendChild(document.createTextNode(meta));
+  if(text){
+    var q=document.createElement("span");
+    q.setAttribute("data-no-translate","");
+    q.textContent=(meta?" · ":"")+"״"+text.slice(0,64)+(text.length>64?"…":"")+"״";
+    subEl.appendChild(q);
+  }
   var pr=voicePlayer.play();
   if(pr&&pr.catch)pr.catch(function(){});
 }
@@ -2345,18 +3022,15 @@ function createNarration(){
 $("voiceCreate").onclick=createNarration;
 $("voiceAgain").onclick=function(){$("voiceText").focus();$("voiceText").select()};
 $("voiceDownload").onclick=function(){
-  if(!voiceUrl)return;
-  var url=voiceUrl;
-  fetch(url).then(function(r){if(!r.ok)throw new Error("bad");return r.blob()}).then(function(blob){
-    download("maof-voice.mp3",blob);toast("הקריינות ירדה כ-MP3 ✓");
-  }).catch(function(){window.open(url,"_blank")});
+  if(!voiceUrl){toast(L("קודם צור קריינות","Create a narration first"));return}
+  downloadFile(voiceUrl,"maof-voice-"+fileStamp()+".{ext}",{btn:this,fallbackExt:"mp3"});
 };
 function renderVoiceHist(){
   var el=$("voiceHistory");
   if(!voiceHist.length){el.innerHTML='<div class="empty">עוד לא יצרת קריינות. כתוב טקסט ולחץ ״צור קריינות״.</div>';return}
   el.innerHTML=voiceHist.map(function(h,i){
     var meta=h.url?voiceLabel(h.voice)+(h.style?" · "+styleLabel(h.style):""):"טקסט שמור";
-    return '<div class="item"><span style="font-size:22px">🎙️</span><div class="grow"><b>'+esc(h.text.slice(0,70))+'</b><small>'+esc(meta)+'</small></div>'
+    return '<div class="item"><span style="font-size:22px">🎙️</span><div class="grow"><b data-no-translate>'+esc(h.text.slice(0,70))+'</b><small>'+esc(meta)+'</small></div>'
       +(h.url?'<button class="btn ghost small" data-play="'+i+'">▶ השמע</button>':"")
       +'<button class="btn ghost small" data-load="'+i+'">טען טקסט</button></div>';
   }).join("");
@@ -2409,14 +3083,15 @@ function botReply(cfg,text){
   });
   var ans=best?best.a:cfg.fallback;
   if(cfg.persona==="funny"&&best)ans+=" 😄";
-  if(cfg.persona==="sales"&&best)ans+=" 🔥 רוצה שאשמור לך אחד?";
+  if(cfg.persona==="sales"&&best)ans+=L(" 🔥 רוצה שאשמור לך אחד?"," 🔥 Want me to save you one?");
   return ans;
 }
 function syncBotTitle(){$("botChatTitle").textContent="צ'אט בדיקה — "+($("botName").value.trim()||"בוט")}
 $("botName").addEventListener("input",syncBotTitle);
 function addMsg(who,text){
   var log=$("botChat"),d=document.createElement("div");
-  d.className="msg "+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;
+  d.className="msg "+who;d.textContent=text;d.setAttribute("data-no-translate","");
+  log.appendChild(d);log.scrollTop=log.scrollHeight;
 }
 function resetBotChat(){var cfg=botConfig();$("botChat").innerHTML="";addMsg("bot",cfg.greet||("היי! אני "+cfg.name))}
 resetBotChat();
@@ -2430,7 +3105,7 @@ function sendBotChat(text){
 }
 $("botChatBtn").onclick=function(){sendBotChat()};
 $("botChatInp").addEventListener("keydown",function(e){if(e.key==="Enter")sendBotChat()});
-document.querySelectorAll(".bot-q").forEach(function(b){b.onclick=function(){sendBotChat(b.textContent)}});
+document.querySelectorAll(".bot-q").forEach(function(b){b.onclick=function(){sendBotChat(LANG==="en"?(b.dataset.qEn||b.textContent):(b.dataset.qHe||b.textContent))}});
 $("botSave").onclick=function(){
   var cfg=botConfig();
   var i=savedBots.findIndex(function(b){return b.name===cfg.name});
@@ -2443,7 +3118,7 @@ function renderBots(){
   var el=$("botList");
   if(!savedBots.length){el.innerHTML='<div class="empty">עוד לא שמרת בוט.</div>';return}
   el.innerHTML=savedBots.map(function(b,i){
-    return '<div class="item"><span style="font-size:24px">🤖</span><div class="grow"><b>'+esc(b.name)+'</b><small>'+b.rules.length+' כללי תשובה</small></div><button class="btn ghost small" data-bload="'+i+'">טען</button><button class="btn ghost small" data-bdel="'+i+'">מחק</button></div>';
+    return '<div class="item"><span style="font-size:24px">🤖</span><div class="grow"><b data-no-translate>'+esc(b.name)+'</b><small>'+b.rules.length+' כללי תשובה</small></div><button class="btn ghost small" data-bload="'+i+'">טען</button><button class="btn ghost small" data-bdel="'+i+'">מחק</button></div>';
   }).join("");
   el.querySelectorAll("[data-bload]").forEach(function(btn){btn.onclick=function(){
     var b=savedBots[+btn.dataset.bload];
@@ -2453,12 +3128,12 @@ function renderBots(){
   el.querySelectorAll("[data-bdel]").forEach(function(btn){btn.onclick=function(){savedBots.splice(+btn.dataset.bdel,1);store.set("bots",savedBots);renderBots()}});
 }
 $("botExportJson").onclick=function(){
-  download("bot-"+botConfig().name+".json",new Blob([JSON.stringify(botConfig(),null,2)],{type:"application/json"}));
-  toast("קובץ ה-JSON ירד ✓");
+  downloadFile(new Blob([JSON.stringify(botConfig(),null,2)],{type:"application/json"}),
+    "maof-bot-"+safeFileName(botConfig().name)+"-"+fileStamp()+".json",{btn:this});
 };
 $("botExportHtml").onclick=function(){
   var cfg=botConfig();
-  var html='<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(cfg.name)+'</title>'
+  var html='<!doctype html><html lang="'+LANG+'" dir="'+(LANG==="en"?"ltr":"rtl")+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(cfg.name)+'</title>'
   +'<style>body{margin:0;font-family:system-ui,sans-serif;background:#0d0b07;color:#f7ead0;display:flex;flex-direction:column;height:100vh}'
   +'header{padding:16px 20px;border-bottom:1px solid rgba(212,175,55,.3);font-weight:900;font-size:20px}'
   +'#log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}'
@@ -2468,7 +3143,7 @@ $("botExportHtml").onclick=function(){
   +'input{flex:1;padding:13px;border-radius:12px;border:1px solid rgba(212,175,55,.35);background:#171410;color:#f7ead0;font:inherit}'
   +'button{background:linear-gradient(135deg,#f5d67b,#c9a227);border:0;border-radius:12px;padding:0 24px;font-weight:900;cursor:pointer}</style></head><body>'
   +'<header>🤖 '+esc(cfg.name)+'</header><div id="log"></div>'
-  +'<form id="f"><input id="i" placeholder="כתוב הודעה…" autocomplete="off"><button>שלח</button></form>'
+  +'<form id="f"><input id="i" placeholder="'+L("כתוב הודעה…","Write a message…")+'" autocomplete="off"><button>'+L("שלח","Send")+'</button></form>'
   +'<script>var CFG='+JSON.stringify(cfg).replace(/</g,"\\u003c")+';'
   +'var log=document.getElementById("log");'
   +'function add(w,t){var d=document.createElement("div");d.className="m "+w;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}'
@@ -2476,8 +3151,8 @@ $("botExportHtml").onclick=function(){
   +'add("bot",CFG.greet);'
   +'document.getElementById("f").onsubmit=function(e){e.preventDefault();var i=document.getElementById("i"),v=i.value.trim();if(!v)return;i.value="";add("me",v);setTimeout(function(){add("bot",reply(v))},500)};'
   +'<\/script></body></html>';
-  download("bot-"+cfg.name+".html",new Blob([html],{type:"text/html"}));
-  toast("הבוט ירד כקובץ HTML עצמאי — אפשר לשלוח לכל אחד ✓");
+  downloadFile(new Blob([html],{type:"text/html;charset=utf-8"}),
+    "maof-bot-"+safeFileName(cfg.name)+"-"+fileStamp()+".html",{btn:this});
 };
 renderBots();
 /* ================= AUTH ================= */
@@ -2494,11 +3169,11 @@ function authFetch(path,body){
       var data=null;try{data=txt?JSON.parse(txt):null}catch(e){}
       if(!res.ok){
         var msg=(data&&(data.error||data.message))||"";
-        if(!/[\u0590-\u05FF]/.test(msg)){
-          msg=res.status===401?"האימייל או הסיסמה שגויים. נסו שוב.":
-              res.status===409?"כבר קיים חשבון עם האימייל הזה. נסו להתחבר.":
-              res.status===400?"בדקו שהפרטים מולאו נכון ונסו שוב.":
-              "משהו השתבש. נסו שוב בעוד רגע.";
+        if(LANG==="en"||!/[\u0590-\u05FF]/.test(msg)){
+          msg=res.status===401?L("האימייל או הסיסמה שגויים. נסו שוב.","Wrong email or password. Try again."):
+              res.status===409?L("כבר קיים חשבון עם האימייל הזה. נסו להתחבר.","An account with this email already exists. Try logging in."):
+              res.status===400?L("בדקו שהפרטים מולאו נכון ונסו שוב.","Check that everything is filled in correctly and try again."):
+              L("משהו השתבש. נסו שוב בעוד רגע.","Something went wrong. Try again in a moment.");
         }
         throw{message:msg,status:res.status};
       }
@@ -2507,7 +3182,7 @@ function authFetch(path,body){
   }).catch(function(err){
     clearTimeout(timer);
     if(err&&err.message&&err.status)throw err;
-    throw{message:"לא הצלחנו להתחבר כרגע. בדקו את החיבור ונסו שוב."};
+    throw{message:L("לא הצלחנו להתחבר כרגע. בדקו את החיבור ונסו שוב.","We couldn't connect right now. Check your connection and try again.")};
   });
 }
 function renderAuthArea(){
@@ -2523,9 +3198,9 @@ function renderAuthArea(){
   area.innerHTML='<div class="user-chip">'
     +'<button class="user-chip-btn" id="userChipBtn" aria-haspopup="true">'
     +(u.picture?'<img src="'+esc(u.picture)+'" alt="">':'<span class="uinit">'+esc(initial)+"</span>")
-    +'<span class="uname">'+esc(name)+'</span><span aria-hidden="true">▾</span></button>'
-    +'<div class="user-menu" id="userMenu"><b>'+esc(name)+"</b>"
-    +(u.email?"<small>"+esc(u.email)+"</small>":"<small>מחובר למעוף AI סטודיו</small>")
+    +'<span class="uname" data-no-translate>'+esc(name)+'</span><span aria-hidden="true">▾</span></button>'
+    +'<div class="user-menu" id="userMenu"><b data-no-translate>'+esc(name)+"</b>"
+    +(u.email?'<small data-no-translate>'+esc(u.email)+"</small>":"<small>מחובר למעוף AI סטודיו</small>")
     +'<button class="btn ghost" id="logoutBtn">יציאה מהחשבון</button></div></div>';
   $("userChipBtn").onclick=function(e){
     e.stopPropagation();
@@ -2631,6 +3306,7 @@ function onGoogleCredential(response){
     .catch(function(err){authError(err.message)});
 }
 function initGoogle(clientId){
+  window.__maofGoogleClientId=clientId;
   var sc=document.createElement("script");
   sc.src="https://accounts.google.com/gsi/client";
   sc.async=true;sc.defer=true;
@@ -2639,7 +3315,7 @@ function initGoogle(clientId){
       google.accounts.id.initialize({client_id:clientId,callback:onGoogleCredential});
       google.accounts.id.renderButton($("googleBtnWrap"),{
         theme:"filled_black",size:"large",shape:"pill",
-        text:"continue_with",locale:"he",width:320
+        text:"continue_with",locale:LANG,width:320
       });
       $("googleSection").style.display="block";
     }catch(e){}
@@ -2656,6 +3332,8 @@ function initGoogle(clientId){
 renderAuthArea();
 
 openPublishedFromHash();
+i18nObserve();
+applyLang(LANG);
 </script>
 </body>
 </html>
