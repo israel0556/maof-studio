@@ -278,6 +278,58 @@ iframe.b44-iframe.mobile{max-width:390px}
 .create-status.err{border-color:rgba(255,120,120,.55);background:rgba(255,90,90,.07)}
 .create-status.ok{border-color:rgba(52,211,153,.55)}
 .create-status .btn{margin-top:10px}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.auth-btn{border:0;border-radius:999px;padding:11px 24px;font-weight:900;font-size:15.5px;color:#fff;background:var(--grad);box-shadow:0 8px 24px rgba(99,102,241,.42);transition:.2s;min-height:46px;white-space:nowrap}
+.auth-btn:hover{transform:translateY(-1px)}
+.user-chip{position:relative}
+.user-chip-btn{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(139,92,246,.14);color:var(--cream);border-radius:999px;padding:6px 14px 6px 8px;font-weight:800;font-size:15px;min-height:46px;max-width:230px}
+.user-chip-btn img{width:33px;height:33px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2)}
+.user-chip-btn .uinit{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font-weight:900;font-size:16px;flex:0 0 auto}
+.user-chip-btn .uname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-menu{display:none;position:absolute;top:calc(100% + 9px);inset-inline-end:0;min-width:225px;background:linear-gradient(180deg,#171c3a,#0b1023);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:0 24px 55px rgba(0,0,0,.6);z-index:70;text-align:right}
+.user-menu.on{display:block;animation:rise .25s ease both}
+.user-menu b{display:block;font-size:16.5px}
+.user-menu small{display:block;color:var(--muted);margin:2px 0 13px;word-break:break-all}
+.user-menu .btn{width:100%}
+.auth-overlay{position:fixed;inset:0;z-index:82;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,5,18,.78);backdrop-filter:blur(4px);overflow-y:auto}
+.auth-overlay.on{display:flex}
+.auth-card{position:relative;background:linear-gradient(180deg,#171c3a,#0b1023);border:1px solid var(--line);border-radius:26px;padding:28px 26px;max-width:440px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 50px rgba(139,92,246,.28);animation:pop .4s cubic-bezier(.2,1.35,.4,1) both;margin:auto}
+.auth-card .auth-logo{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;font-size:29px;color:#fff;background:var(--grad);margin:0 auto 13px;box-shadow:0 12px 30px rgba(139,92,246,.45)}
+.auth-card h3{text-align:center;margin:0;font-size:26px;font-weight:900}
+.auth-card .auth-sub{text-align:center;color:var(--muted);margin:6px 0 19px;line-height:1.55;font-size:15px}
+.auth-close{position:absolute;top:13px;inset-inline-end:13px;width:40px;height:40px;min-height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);font-size:16px}
+.auth-close:hover{color:#fff;border-color:var(--gold2)}
+.auth-tabs{display:flex;gap:5px;background:rgba(255,255,255,.05);border:1px solid rgba(139,92,246,.3);border-radius:15px;padding:5px;margin-bottom:19px}
+.auth-tabs button{flex:1;border:0;background:transparent;color:var(--muted);border-radius:11px;padding:11px;font-weight:900;font-size:16px;min-height:47px;transition:.18s}
+.auth-tabs button.on{background:var(--grad);color:#fff}
+.auth-card form{display:none}
+.auth-card form.on{display:block}
+.pass-wrap{position:relative}
+.pass-wrap .inp{padding-inline-end:50px}
+.pass-eye{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:5px;width:41px;height:41px;min-height:41px;border:0;background:transparent;font-size:18px;border-radius:10px}
+.auth-err{display:none;border:1px solid rgba(255,120,120,.55);background:rgba(255,90,90,.09);color:#fecaca;border-radius:13px;padding:11px 14px;line-height:1.55;font-size:14.5px;margin-bottom:14px}
+.auth-err.on{display:block}
+.auth-submit{width:100%;margin-top:19px}
+.auth-divider{display:flex;align-items:center;gap:13px;color:var(--muted);font-size:14px;font-weight:700;margin:20px 0 15px}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:rgba(139,92,246,.35)}
+#googleBtnWrap{display:flex;justify-content:center;min-height:44px}
+.auth-fine{text-align:center;color:#7c89b8;font-size:13px;line-height:1.6;margin:17px 0 0}
+@media(max-width:680px){.topbar .badge{display:none}.auth-card{padding:24px 19px}}
+/* ---- voice studio ---- */
+.voice-gender{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.voice-gender button{border:1.5px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);border-radius:18px;padding:17px 10px;font-weight:900;font-size:19px;min-height:86px;transition:.2s;line-height:1.35}
+.voice-gender button .vg-ic{display:block;font-size:33px;margin-bottom:4px}
+.voice-gender button small{display:block;font-size:13px;font-weight:600;color:#7c89b8;margin-top:2px}
+.voice-gender button.on{color:#fff;border-color:var(--gold2);background:linear-gradient(135deg,rgba(139,92,246,.4),rgba(20,184,166,.22));box-shadow:0 12px 30px rgba(99,102,241,.35)}
+.voice-gender button.on small{color:#c4b5fd}
+.seg.big button{padding:11px 17px;font-size:15.5px;border-radius:13px;min-height:47px}
+.audio-stage{text-align:center;padding:8px 2px 2px}
+.audio-stage .mic-orb{width:104px;height:104px;margin:8px auto 15px;border-radius:50%;display:grid;place-items:center;font-size:47px;background:radial-gradient(circle at 32% 26%,rgba(45,212,191,.45),rgba(139,92,246,.22) 62%,rgba(11,16,35,.4));border:1.5px solid var(--line);box-shadow:0 18px 44px rgba(99,102,241,.35)}
+.wave{display:flex;align-items:center;justify-content:center;gap:4px;height:44px;margin:4px 0 15px}
+.wave i{width:5px;border-radius:99px;background:var(--grad);height:22%;opacity:.55}
+.wave.playing i{opacity:1;animation:wavebar .9s ease-in-out infinite alternate}
+@keyframes wavebar{from{height:14%}to{height:96%}}
+audio.voice-player{width:100%;height:50px;border-radius:14px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -285,7 +337,10 @@ iframe.b44-iframe.mobile{max-width:390px}
 <div class="wrap">
   <div class="topbar">
     <div class="logo"><div class="logo-mark">✦</div><div>מעוף<span class="dot">.</span> AI<small>MAOF AI STUDIO</small></div></div>
-    <div class="badge">אתרים · סרטונים · תמונות — בעברית, בלי קוד</div>
+    <div class="topbar-right">
+      <div class="badge">אתרים · סרטונים · תמונות — בעברית, בלי קוד</div>
+      <div id="authArea"><button class="auth-btn" id="authOpen">התחברות</button></div>
+    </div>
   </div>
 
   <!-- HOME -->
@@ -571,27 +626,49 @@ iframe.b44-iframe.mobile{max-width:390px}
   <!-- VOICE -->
   <section class="panel" id="panel-voice">
     <button class="back-btn" data-back>→ חזרה לבית</button>
-    <div class="studio-head"><div class="ic">🎙️</div><div><h2>קריינות AI</h2><p>הקראה אמיתית של הטקסט שלך בקולות המכשיר — בחר קול, מהירות וגובה, והאזן מיד.</p></div></div>
+    <div class="studio-head"><div class="ic">🎙️</div><div><h2>קריינות מקצועית בעברית</h2><p>כתבו טקסט בעברית, בחרו קול של גבר או אישה וסגנון הקראה — וקבלו קריינות מוכנה להאזנה ולהורדה כ-MP3.</p></div></div>
     <div class="cols">
       <div class="box">
         <label class="f" for="voiceText">הטקסט לקריינות</label>
-        <textarea class="inp" id="voiceText" rows="5" placeholder="כתוב כאן את הטקסט שיוקרא בקול…">ברוכים הבאים למעוף AI סטודיו! כאן יוצרים אתרים, סרטונים, תמונות ובוטים — הכול במקום אחד.</textarea>
+        <textarea class="inp big-prompt" id="voiceText" rows="5" maxlength="1200" placeholder="כתבו כאן את הטקסט שיוקרא בקול…">ברוכים הבאים למעוף AI סטודיו! כאן יוצרים אתרים, סרטונים, תמונות ובוטים — הכול במקום אחד, ובעברית.</textarea>
         <div class="kv"><span id="voiceChars">0 תווים</span><span id="voiceEst"></span></div>
-        <label class="f" for="voiceSel">קול</label>
-        <select class="inp" id="voiceSel"><option value="">קול ברירת מחדל</option></select>
-        <label class="f" for="voiceRate">מהירות <span id="rateVal">1.0×</span></label>
-        <input type="range" id="voiceRate" min="0.5" max="1.8" step="0.1" value="1">
-        <label class="f" for="voicePitch">גובה קול <span id="pitchVal">1.0</span></label>
-        <input type="range" id="voicePitch" min="0.5" max="1.8" step="0.1" value="1">
-        <div class="row" style="margin-top:10px">
-          <button class="btn" id="voicePlay" style="flex:1">▶ הקרא</button>
-          <button class="btn ghost" id="voicePause">⏸ השהה</button>
-          <button class="btn ghost" id="voiceStop">⏹ עצור</button>
+        <div class="topic-chips" id="voiceSamples"></div>
+
+        <label class="f">קול הקריין</label>
+        <div class="voice-gender" id="voiceGender" role="group" aria-label="בחירת קול גבר או אישה">
+          <button data-gender="male" class="on"><span class="vg-ic">👨</span>קול גבר<small>עמוק, חם וסמכותי</small></button>
+          <button data-gender="female"><span class="vg-ic">👩</span>קול אישה<small>חם, ברור ומזמין</small></button>
         </div>
+        <label class="f">סוג הקול</label>
+        <div class="seg big" id="voiceVariant"></div>
+
+        <label class="f">סגנון / רגש</label>
+        <div class="seg big" id="voiceStyle"></div>
+
+        <label class="f" for="voiceSpeed">מהירות הקראה <span id="speedVal">רגילה</span></label>
+        <input type="range" id="voiceSpeed" min="0.7" max="1.3" step="0.05" value="1">
+
+        <div style="height:12px"></div>
+        <button class="build-big" id="voiceCreate">🎙️ צור קריינות</button>
+        <div class="progress" id="voiceProg"><i></i></div>
+        <div class="create-status" id="voiceStatus" aria-live="polite"></div>
       </div>
       <div class="box">
-        <h3>הקריינויות שלי</h3>
-        <div class="list" id="voiceHistory"><div class="empty">עוד לא הקראת טקסט. כתוב משהו ולחץ ״הקרא״.</div></div>
+        <div class="audio-stage">
+          <div class="mic-orb">🎙️</div>
+          <b style="font-size:19px" id="voiceResultTitle">הקריינות שלך תופיע כאן</b>
+          <p class="sub" style="margin:6px 0 0" id="voiceResultSub">בחרו קול וסגנון, לחצו ״צור קריינות״ — והאזינו לתוצאה.</p>
+          <div class="wave" id="voiceWave" aria-hidden="true"></div>
+          <div id="voicePlayerWrap" style="display:none">
+            <audio class="voice-player" id="voicePlayer" controls preload="metadata"></audio>
+            <div class="row" style="margin-top:14px">
+              <button class="btn" id="voiceDownload" style="flex:1">⬇ הורד MP3</button>
+              <button class="btn ghost" id="voiceAgain">צור עוד אחת</button>
+            </div>
+          </div>
+        </div>
+        <h3 style="margin-top:24px">קריינויות אחרונות</h3>
+        <div class="list" id="voiceHistory"><div class="empty">עוד לא יצרת קריינות. כתוב טקסט ולחץ ״צור קריינות״.</div></div>
       </div>
     </div>
   </section>
@@ -644,14 +721,8 @@ iframe.b44-iframe.mobile{max-width:390px}
     </div>
   </section>
 
-  <!-- MY CREATIONS -->
-  <section class="panel" id="panel-creations">
-    <button class="back-btn" data-back>→ חזרה לבית</button>
-    <div class="studio-head"><div class="ic">🎨</div><div><h2>היצירות שלי</h2><p>היצירות שלך נשמרות במכשיר הזה ויופיעו כאן גם בביקור הבא. לגיבוי או שיתוף — הורד כל יצירה כקובץ מהסטודיו שלה.</p></div></div>
-    <div id="recent"><div class="empty">עוד לא יצרת כלום.<br>חזור לבית, בחר סטודיו והתחל ליצור ✦</div></div>
-  </section>
 
-  <footer>מעוף AI סטודיו ✦ מתארים במילים — מעוף בונה בשבילכם<br>היצירות נשמרות במכשיר הזה, וניתנות להורדה כקבצים.</footer>
+  <footer>מעוף AI סטודיו ✦ מתארים במילים — מעוף בונה בשבילכם</footer>
 </div>
 
 <canvas id="confettiCanvas" aria-hidden="true"></canvas>
@@ -673,6 +744,40 @@ iframe.b44-iframe.mobile{max-width:390px}
   <div class="bar"><b id="modalTitle"></b><button class="btn ghost small" id="modalClose">✕ סגור</button></div>
   <iframe id="modalFrame" title="תצוגה מלאה" sandbox="allow-scripts"></iframe>
 </div>
+<div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-label="התחברות והרשמה">
+  <div class="auth-card">
+    <button class="auth-close" id="authClose" aria-label="סגור">✕</button>
+    <div class="auth-logo">✦</div>
+    <h3 id="authTitle">ברוכים הבאים למעוף</h3>
+    <p class="auth-sub" id="authSub">התחברו כדי לשמור את החשבון שלכם במעוף AI סטודיו.</p>
+    <div class="auth-tabs" role="tablist" aria-label="התחברות או הרשמה">
+      <button id="authTabLogin" class="on" role="tab">התחברות</button>
+      <button id="authTabRegister" role="tab">הרשמה</button>
+    </div>
+    <div class="auth-err" id="authErr" role="alert"></div>
+    <form id="loginForm" class="on" novalidate>
+      <label class="f" for="loginEmail">אימייל</label>
+      <input class="inp" id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr" style="text-align:left">
+      <label class="f" for="loginPass">סיסמה</label>
+      <div class="pass-wrap"><input class="inp" id="loginPass" type="password" autocomplete="current-password" placeholder="הסיסמה שלך"><button type="button" class="pass-eye" data-eye="loginPass" aria-label="הצג סיסמה">👁️</button></div>
+      <button class="build-big auth-submit" id="loginSubmit" type="submit">התחבר</button>
+    </form>
+    <form id="registerForm" novalidate>
+      <label class="f" for="regName">שם מלא</label>
+      <input class="inp" id="regName" type="text" autocomplete="name" placeholder="לדוגמה: ישראל מאיר">
+      <label class="f" for="regEmail">אימייל</label>
+      <input class="inp" id="regEmail" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr" style="text-align:left">
+      <label class="f" for="regPass">סיסמה</label>
+      <div class="pass-wrap"><input class="inp" id="regPass" type="password" autocomplete="new-password" placeholder="לפחות 6 תווים"><button type="button" class="pass-eye" data-eye="regPass" aria-label="הצג סיסמה">👁️</button></div>
+      <button class="build-big auth-submit" id="regSubmit" type="submit">צור חשבון חינם</button>
+    </form>
+    <div id="googleSection" style="display:none">
+      <div class="auth-divider">או</div>
+      <div id="googleBtnWrap"></div>
+    </div>
+    <p class="auth-fine">אפשר להמשיך ליצור גם בלי להתחבר — החשבון שומר את הפרטים שלך לפעם הבאה.</p>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -686,18 +791,8 @@ function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i)
 function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 var store={get:function(k,d){try{var v=localStorage.getItem("maof-"+k);return v?JSON.parse(v):d}catch(e){return d}},
 set:function(k,v){try{localStorage.setItem("maof-"+k,JSON.stringify(v))}catch(e){}}};
-var recent=store.get("recent",[]).map(function(r){r.time=new Date(r.time);return r});
-function addRecent(icon,title,studio,url){recent.unshift({icon:icon,title:title,studio:studio,url:url||"",time:new Date()});recent=recent.slice(0,30);store.set("recent",recent);renderRecent()}
-function renderRecent(){
-  var el=$("recent");
-  if(!recent.length){el.innerHTML='<div class="empty">עוד לא יצרת כלום.<br>חזור לבית, בחר סטודיו והתחל ליצור ✦</div>';return}
-  el.innerHTML='<div class="list">'+recent.map(function(r){
-    return '<div class="item"><span style="font-size:24px">'+r.icon+'</span><div class="grow"><b>'+esc(r.title)+'</b><small>'+r.time.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})+'</small></div>'+(r.url&&/^https?:/.test(r.url)?'<a class="btn ghost small" href="'+esc(r.url)+'" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">פתח</a>':"")+'<button class="btn ghost small" data-goto="'+r.studio+'">פתח סטודיו</button></div>';
-  }).join("")+"</div>";
-  el.querySelectorAll("[data-goto]").forEach(function(b){b.onclick=function(){show(b.dataset.goto)}});
-}
-
-renderRecent();
+var recent=store.get("recent",[]);
+function addRecent(icon,title,studio,url){try{recent.unshift({icon:icon,title:title,studio:studio,url:url||"",time:new Date()});recent=recent.slice(0,30);store.set("recent",recent)}catch(e){}}
 /* ---------- navigation ---------- */
 var STUDIOS=[
  {id:"home",icon:"🏠",name:"בית"},
@@ -705,13 +800,11 @@ var STUDIOS=[
  {id:"avatar",icon:"🧑‍🎨",name:"יוצר אווטאר",desc:"העלה סלפי וקבל אווטאר של בן אדם אמיתי — רקע יוקרתי, שיפור תאורה ומסגרת זהב, להורדה כ-PNG."},
  {id:"video",icon:"🎬",name:"יוצר סרטונים",desc:"סרטון מלא בכל נושא — סיפור, משפחה, טבע, חיות, חלל ועוד. מתארים במילים ומקבלים סרטון להורדה."},
  {id:"image",icon:"🖼️",name:"יוצר תמונות",desc:"תמונת AI ברמה גבוהה בכל סגנון ויחס גובה־רוחב, עם שדרוג איכות אוטומטי, וריאציות והורדה."},
- {id:"voice",icon:"🎙️",name:"קריינות AI",desc:"הקראה אמיתית של כל טקסט בקולות המכשיר, עם שליטה במהירות ובגובה."},
- {id:"bot",icon:"🤖",name:"בונה בוטים",desc:"בוט עם אישיות וכללים משלך, צ'אט בדיקה חי וייצוא כקובץ עצמאי."},
- {id:"creations",icon:"🎨",name:"היצירות שלי",desc:"כל מה שיצרת עד עכשיו, שמור במכשיר הזה — פתח כל יצירה בסטודיו שלה."}
+ {id:"voice",icon:"🎙️",name:"קריינות מקצועית בעברית",desc:"קריינות בעברית בקול גבר או אישה — פרסומי, חדשותי, סיפורי או רגוע, להאזנה ולהורדת MP3."},
+ {id:"bot",icon:"🤖",name:"בונה בוטים",desc:"בוט עם אישיות וכללים משלך, צ'אט בדיקה חי וייצוא כקובץ עצמאי."}
 ];
 $("cards").innerHTML=STUDIOS.slice(1).map(function(s,i){
-  var wide=s.id==="creations";
-  return '<button class="card'+(wide?" wide":"")+'" data-card="'+s.id+'" style="animation-delay:'+(i*0.07)+'s"><div class="ic">'+s.icon+'</div><div class="card-txt"><h3>'+s.name+'</h3><p>'+s.desc+'</p></div><div class="go">'+(wide?"צפה ביצירות ←":"התחל ליצור ←")+'</div></button>';
+  return '<button class="card" data-card="'+s.id+'" style="animation-delay:'+(i*0.07)+'s"><div class="ic">'+s.icon+'</div><div class="card-txt"><h3>'+s.name+'</h3><p>'+s.desc+'</p></div><div class="go">התחל ליצור ←</div></button>';
 }).join("");
 function show(id){
   document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id==="panel-"+id)});
@@ -1639,6 +1732,8 @@ function apiRequest(path,opts){
     var ctrl=("AbortController" in window)?new AbortController():null;
     var timer=setTimeout(function(){if(ctrl)ctrl.abort()},timeout);
     var init={method:opts.method||"GET",headers:{"Content-Type":"application/json"}};
+    var _auth=store.get("auth",null);
+    if(_auth&&_auth.token)init.headers["Authorization"]="Bearer "+_auth.token;
     if(ctrl)init.signal=ctrl.signal;
     if(opts.body)init.body=JSON.stringify(opts.body);
     return fetch(MAOF_API+path,init).then(function(res){
@@ -2129,66 +2224,157 @@ $("imgDownload").onclick=function(){
 };
 
 /* ================= VOICE ================= */
-var voiceHist=store.get("voice",[]);
-function loadVoices(){
-  var vs=speechSynthesis.getVoices();
-  var sel=$("voiceSel"),cur=sel.value;
-  sel.innerHTML='<option value="">קול ברירת מחדל</option>'+vs.map(function(v,i){
-    return '<option value="'+i+'">'+esc(v.name)+" ("+esc(v.lang)+")</option>";
+var VOICE_VARIANTS={
+ male:[["male-deep","גבר עמוק"],["male-warm","גבר חם"],["male-young","גבר צעיר"]],
+ female:[["female-warm","אישה חמה"],["female-pro","אישה מקצועית"],["female-young","אישה צעירה"]]
+};
+var VOICE_STYLES=[["promo","📣 פרסומי"],["news","📰 חדשותי"],["story","📖 סיפורי"],["calm","🌿 רגוע"]];
+var voiceGender="male",voiceId="male-deep",voiceStyleVal="promo",voiceBusy=false,voiceCancelled=false,voiceUrl="";
+var voiceHist=store.get("voice",[]).filter(function(h){return h&&h.text});
+function segRender(el,items,cur,cb){
+  el.innerHTML=items.map(function(it){
+    return '<button data-v="'+it[0]+'"'+(it[0]===cur?' class="on"':'')+'>'+it[1]+"</button>";
   }).join("");
-  var heIdx=vs.findIndex(function(v){return v.lang&&v.lang.toLowerCase().indexOf("he")===0});
-  sel.value=cur||(heIdx>-1?String(heIdx):"");
+  el.querySelectorAll("button").forEach(function(b){b.onclick=function(){cb(b.dataset.v)}});
 }
-if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function renderVoiceVariants(){
+  segRender($("voiceVariant"),VOICE_VARIANTS[voiceGender],voiceId,function(v){voiceId=v;renderVoiceVariants()});
+}
+function renderVoiceStyles(){
+  segRender($("voiceStyle"),VOICE_STYLES,voiceStyleVal,function(v){voiceStyleVal=v;renderVoiceStyles()});
+}
+$("voiceGender").querySelectorAll("button").forEach(function(b){
+  b.onclick=function(){
+    voiceGender=b.dataset.gender;
+    voiceId=VOICE_VARIANTS[voiceGender][0][0];
+    $("voiceGender").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+    renderVoiceVariants();
+  };
+});
+renderVoiceVariants();renderVoiceStyles();
+var VOICE_SAMPLES=[
+ ["📣 פרסומת","המבצע הגדול התחיל! עד חמישים אחוז הנחה על כל הקולקציה, רק עד סוף השבוע. אל תפספסו!"],
+ ["🎂 ברכה","מזל טוב ליום ההולדת! מאחלים לך שנה של בריאות, שמחה והצלחה בכל מה שתעשה."],
+ ["📰 חדשות","ערב טוב, אלה החדשות: מזג האוויר מחר יהיה נאה וחם מהרגיל לעונה, עם טמפרטורות של עד שלושים מעלות."],
+ ["📖 סיפור","פעם, לפני שנים רבות, בכפר קטן בין ההרים, גר ילד סקרן שאהב לשאול שאלות על הכוכבים."]
+];
+$("voiceSamples").innerHTML=VOICE_SAMPLES.map(function(sm,i){
+  return '<button class="topic-chip" data-sample="'+i+'">'+sm[0]+"</button>";
+}).join("");
+$("voiceSamples").querySelectorAll("[data-sample]").forEach(function(b){
+  b.onclick=function(){$("voiceText").value=VOICE_SAMPLES[+b.dataset.sample][1];updateVoiceMeta();$("voiceText").focus()};
+});
+function speedLabel(v){return v<0.9?"איטית":v<1.05?"רגילה":v<1.2?"מהירה":"מהירה מאוד"}
 function updateVoiceMeta(){
-  var n=$("voiceText").value.length;
+  var n=$("voiceText").value.trim().length;
   $("voiceChars").textContent=n+" תווים";
-  $("voiceEst").textContent=n?"זמן הקראה משוער: כ-"+Math.max(2,Math.round(n/13/ +$("voiceRate").value))+" שניות":"";
+  $("voiceEst").textContent=n?"זמן הקראה משוער: כ-"+Math.max(2,Math.round(n/13/ +$("voiceSpeed").value))+" שניות":"";
 }
 $("voiceText").addEventListener("input",updateVoiceMeta);
-$("voiceRate").addEventListener("input",function(){$("rateVal").textContent=(+$("voiceRate").value).toFixed(1)+"×";updateVoiceMeta()});
-$("voicePitch").addEventListener("input",function(){$("pitchVal").textContent=(+$("voicePitch").value).toFixed(1)});
+$("voiceSpeed").addEventListener("input",function(){
+  $("speedVal").textContent=speedLabel(+$("voiceSpeed").value);
+  updateVoiceMeta();
+});
 updateVoiceMeta();
-function speakText(text){
-  if(!("speechSynthesis" in window)){toast("הדפדפן הזה לא תומך בהקראה");return}
-  speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(text);
-  var vs=speechSynthesis.getVoices();
-  var idx=$("voiceSel").value;
-  if(idx!==""&&vs[+idx]){u.voice=vs[+idx];u.lang=vs[+idx].lang}else u.lang="he-IL";
-  u.rate=+$("voiceRate").value;u.pitch=+$("voicePitch").value;
-  u.onend=function(){$("voicePlay").textContent="▶ הקרא"};
-  u.onerror=function(){$("voicePlay").textContent="▶ הקרא"};
-  speechSynthesis.speak(u);
-  $("voicePlay").textContent="🔊 מקריא…";
+/* decorative waveform */
+(function(){
+  var w=$("voiceWave"),html="";
+  for(var i=0;i<34;i++){
+    var h=18+Math.round(62*Math.abs(Math.sin(i*0.62))* (0.55+0.45*Math.sin(i*1.7+1)));
+    html+='<i style="height:'+h+"%;animation-delay:"+(i*0.045)+'s"></i>';
+  }
+  w.innerHTML=html;
+})();
+var voicePlayer=$("voicePlayer");
+voicePlayer.addEventListener("play",function(){$("voiceWave").classList.add("playing")});
+["pause","ended"].forEach(function(ev){
+  voicePlayer.addEventListener(ev,function(){$("voiceWave").classList.remove("playing")});
+});
+function voiceLabel(id){
+  var all=VOICE_VARIANTS.male.concat(VOICE_VARIANTS.female);
+  for(var i=0;i<all.length;i++)if(all[i][0]===id)return all[i][1];
+  return id==="female"?"קול אישה":"קול גבר";
 }
-$("voicePlay").onclick=function(){
+function styleLabel(id){
+  for(var i=0;i<VOICE_STYLES.length;i++)if(VOICE_STYLES[i][0]===id)return VOICE_STYLES[i][1].replace(/^\S+\s/,"");
+  return "";
+}
+function playVoiceUrl(url,text,meta){
+  voiceUrl=url;
+  voicePlayer.src=url;
+  $("voicePlayerWrap").style.display="block";
+  $("voiceResultTitle").textContent="הקריינות מוכנה 🎉";
+  $("voiceResultSub").textContent=(meta||"")+(text?" · ״"+text.slice(0,64)+(text.length>64?"…":"")+"״":"");
+  var pr=voicePlayer.play();
+  if(pr&&pr.catch)pr.catch(function(){});
+}
+function createNarration(){
+  if(voiceBusy)return;
   var text=$("voiceText").value.trim();
-  if(!text){toast("כתוב קודם טקסט לקריינות");return}
-  speakText(text);
-  voiceHist.unshift({text:text,rate:$("voiceRate").value});voiceHist=voiceHist.slice(0,20);store.set("voice",voiceHist);
-  renderVoiceHist();
-  addRecent("🎙️","קריינות: "+text.slice(0,40)+"…","voice");
-};
-$("voicePause").onclick=function(){
-  if(!("speechSynthesis" in window))return;
-  if(speechSynthesis.paused){speechSynthesis.resume();$("voicePause").textContent="⏸ השהה"}
-  else if(speechSynthesis.speaking){speechSynthesis.pause();$("voicePause").textContent="▶ המשך"}
-};
-$("voiceStop").onclick=function(){
-  if("speechSynthesis" in window)speechSynthesis.cancel();
-  $("voicePlay").textContent="▶ הקרא";$("voicePause").textContent="⏸ השהה";
+  if(!text){toast("כתבו קודם טקסט לקריינות");$("voiceText").focus();return}
+  voiceBusy=true;voiceCancelled=false;
+  apiWake();
+  var job=progressJob($("voiceProg"),$("voiceStatus"),"מקליט את הקריינות בקול "+voiceLabel(voiceId)+"…",function(){voiceCancelled=true});
+  $("voiceCreate").disabled=true;
+  apiRequest("/api/voice",{method:"POST",timeout:180000,retries:2,
+    body:{text:text,voice:voiceId,style:voiceStyleVal,speed:+$("voiceSpeed").value},
+    isCancelled:function(){return voiceCancelled}
+  }).then(function(res){
+    job.stop();voiceBusy=false;$("voiceCreate").disabled=false;
+    var url=res&&(res.url||res.audioUrl||res.mp3);
+    if(!url)throw{message:"הקריינות נכשלה, נסו שוב."};
+    var meta=voiceLabel(voiceId)+" · "+styleLabel(voiceStyleVal);
+    playVoiceUrl(url,text,meta);
+    createStatus($("voiceStatus"),"ok","✓ הקריינות מוכנה! האזינו למטה או הורידו כ-MP3.");
+    voiceHist.unshift({text:text,url:url,voice:voiceId,style:voiceStyleVal,time:Date.now()});
+    voiceHist=voiceHist.slice(0,20);store.set("voice",voiceHist);
+    renderVoiceHist();
+    addRecent("🎙️","קריינות: "+text.slice(0,40)+"…","voice",url);
+    toast("הקריינות מוכנה 🎙️");
+  }).catch(function(err){
+    job.stop();voiceBusy=false;$("voiceCreate").disabled=false;
+    if(voiceCancelled||(err&&err.code==="cancelled")){
+      createStatus($("voiceStatus"),"","הקריינות בוטלה. אפשר לנסות שוב כשתרצו.");
+      return;
+    }
+    createStatus($("voiceStatus"),"err","הקריינות נכשלה. נסו שוב בעוד רגע.<br><button class=\"btn ghost small\" data-retry=\"1\">נסה שוב</button>");
+    var rb=$("voiceStatus").querySelector("[data-retry]");
+    if(rb)rb.onclick=createNarration;
+  });
+}
+$("voiceCreate").onclick=createNarration;
+$("voiceAgain").onclick=function(){$("voiceText").focus();$("voiceText").select()};
+$("voiceDownload").onclick=function(){
+  if(!voiceUrl)return;
+  var url=voiceUrl;
+  fetch(url).then(function(r){if(!r.ok)throw new Error("bad");return r.blob()}).then(function(blob){
+    download("maof-voice.mp3",blob);toast("הקריינות ירדה כ-MP3 ✓");
+  }).catch(function(){window.open(url,"_blank")});
 };
 function renderVoiceHist(){
   var el=$("voiceHistory");
-  if(!voiceHist.length){el.innerHTML='<div class="empty">עוד לא הקראת טקסט.</div>';return}
+  if(!voiceHist.length){el.innerHTML='<div class="empty">עוד לא יצרת קריינות. כתוב טקסט ולחץ ״צור קריינות״.</div>';return}
   el.innerHTML=voiceHist.map(function(h,i){
-    return '<div class="item"><span style="font-size:22px">🎙️</span><div class="grow"><b>'+esc(h.text.slice(0,70))+'</b><small>מהירות '+h.rate+'×</small></div><button class="btn ghost small" data-say="'+i+'">▶ השמע</button></div>';
+    var meta=h.url?voiceLabel(h.voice)+(h.style?" · "+styleLabel(h.style):""):"טקסט שמור";
+    return '<div class="item"><span style="font-size:22px">🎙️</span><div class="grow"><b>'+esc(h.text.slice(0,70))+'</b><small>'+esc(meta)+'</small></div>'
+      +(h.url?'<button class="btn ghost small" data-play="'+i+'">▶ השמע</button>':"")
+      +'<button class="btn ghost small" data-load="'+i+'">טען טקסט</button></div>';
   }).join("");
-  el.querySelectorAll("[data-say]").forEach(function(b){b.onclick=function(){speakText(voiceHist[+b.dataset.say].text)}});
+  el.querySelectorAll("[data-play]").forEach(function(b){
+    b.onclick=function(){
+      var h=voiceHist[+b.dataset.play];
+      playVoiceUrl(h.url,h.text,voiceLabel(h.voice)+(h.style?" · "+styleLabel(h.style):""));
+    };
+  });
+  el.querySelectorAll("[data-load]").forEach(function(b){
+    b.onclick=function(){
+      $("voiceText").value=voiceHist[+b.dataset.load].text;
+      updateVoiceMeta();$("voiceText").focus();
+    };
+  });
 }
-
 renderVoiceHist();
+
 /* ================= BOT ================= */
 var botRulesData=[
  {q:"מחיר,כמה עולה,עלות",a:"המחירים שלנו מתחילים מ-₪99, ויש מבצע השבוע! רוצה פירוט מלא?"},
@@ -2294,6 +2480,181 @@ $("botExportHtml").onclick=function(){
   toast("הבוט ירד כקובץ HTML עצמאי — אפשר לשלוח לכל אחד ✓");
 };
 renderBots();
+/* ================= AUTH ================= */
+var authState=store.get("auth",null);
+if(!authState||!authState.token||!authState.user)authState=null;
+function authFetch(path,body){
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=setTimeout(function(){if(ctrl)ctrl.abort()},90000);
+  var init={method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body||{})};
+  if(ctrl)init.signal=ctrl.signal;
+  return fetch(MAOF_API+path,init).then(function(res){
+    clearTimeout(timer);
+    return res.text().then(function(txt){
+      var data=null;try{data=txt?JSON.parse(txt):null}catch(e){}
+      if(!res.ok){
+        var msg=(data&&(data.error||data.message))||"";
+        if(!/[\u0590-\u05FF]/.test(msg)){
+          msg=res.status===401?"האימייל או הסיסמה שגויים. נסו שוב.":
+              res.status===409?"כבר קיים חשבון עם האימייל הזה. נסו להתחבר.":
+              res.status===400?"בדקו שהפרטים מולאו נכון ונסו שוב.":
+              "משהו השתבש. נסו שוב בעוד רגע.";
+        }
+        throw{message:msg,status:res.status};
+      }
+      return data||{};
+    });
+  }).catch(function(err){
+    clearTimeout(timer);
+    if(err&&err.message&&err.status)throw err;
+    throw{message:"לא הצלחנו להתחבר כרגע. בדקו את החיבור ונסו שוב."};
+  });
+}
+function renderAuthArea(){
+  var area=$("authArea");
+  if(!authState){
+    area.innerHTML='<button class="auth-btn" id="authOpen">התחברות</button>';
+    $("authOpen").onclick=function(){openAuth("login")};
+    return;
+  }
+  var u=authState.user||{};
+  var name=u.name||u.email||"משתמש";
+  var initial=(name.trim()[0]||"מ").toUpperCase();
+  area.innerHTML='<div class="user-chip">'
+    +'<button class="user-chip-btn" id="userChipBtn" aria-haspopup="true">'
+    +(u.picture?'<img src="'+esc(u.picture)+'" alt="">':'<span class="uinit">'+esc(initial)+"</span>")
+    +'<span class="uname">'+esc(name)+'</span><span aria-hidden="true">▾</span></button>'
+    +'<div class="user-menu" id="userMenu"><b>'+esc(name)+"</b>"
+    +(u.email?"<small>"+esc(u.email)+"</small>":"<small>מחובר למעוף AI סטודיו</small>")
+    +'<button class="btn ghost" id="logoutBtn">יציאה מהחשבון</button></div></div>';
+  $("userChipBtn").onclick=function(e){
+    e.stopPropagation();
+    $("userMenu").classList.toggle("on");
+  };
+  $("logoutBtn").onclick=function(){
+    authState=null;
+    try{localStorage.removeItem("maof-auth")}catch(e){}
+    renderAuthArea();
+    toast("התנתקתם. להתראות 👋");
+  };
+}
+document.addEventListener("click",function(e){
+  var m=$("userMenu");
+  if(m&&m.classList.contains("on")&&!e.target.closest(".user-chip"))m.classList.remove("on");
+});
+function setAuth(data){
+  if(!data||!data.token)throw{message:"משהו השתבש. נסו שוב בעוד רגע."};
+  authState={token:data.token,user:data.user||{}};
+  store.set("auth",authState);
+  renderAuthArea();
+  closeAuth();
+  var first=((authState.user.name||"").trim().split(/\s+/)[0])||"";
+  toast(first?"שלום "+first+"! התחברתם בהצלחה 🎉":"התחברתם בהצלחה 🎉");
+}
+function authError(msg){
+  var el=$("authErr");
+  if(msg){el.textContent=msg;el.classList.add("on")}
+  else{el.textContent="";el.classList.remove("on")}
+}
+function setAuthTab(tab){
+  var login=tab!=="register";
+  $("authTabLogin").classList.toggle("on",login);
+  $("authTabRegister").classList.toggle("on",!login);
+  $("loginForm").classList.toggle("on",login);
+  $("registerForm").classList.toggle("on",!login);
+  $("authTitle").textContent=login?"ברוכים הבאים למעוף":"מצטרפים למעוף";
+  $("authSub").textContent=login
+    ?"התחברו כדי לשמור את החשבון שלכם במעוף AI סטודיו."
+    :"צרו חשבון חינם תוך שניות — בלי כרטיס אשראי.";
+  authError("");
+}
+function openAuth(tab){
+  setAuthTab(tab||"login");
+  $("authOverlay").classList.add("on");
+  apiWake();
+  setTimeout(function(){
+    var f=tab==="register"?$("regName"):$("loginEmail");
+    if(f)f.focus();
+  },80);
+}
+function closeAuth(){$("authOverlay").classList.remove("on");authError("")}
+$("authTabLogin").onclick=function(){setAuthTab("login")};
+$("authTabRegister").onclick=function(){setAuthTab("register")};
+$("authClose").onclick=closeAuth;
+$("authOverlay").addEventListener("click",function(e){if(e.target===this)closeAuth()});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&$("authOverlay").classList.contains("on"))closeAuth();
+});
+document.querySelectorAll("[data-eye]").forEach(function(b){
+  b.onclick=function(){
+    var inp=$(b.dataset.eye);
+    inp.type=inp.type==="password"?"text":"password";
+    inp.focus();
+  };
+});
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+function authBusy(btn,busy,label){
+  btn.disabled=busy;
+  btn.textContent=busy?"רק רגע…":label;
+}
+$("loginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var email=$("loginEmail").value.trim(),pass=$("loginPass").value;
+  if(!validEmail(email)){authError("כתבו כתובת אימייל תקינה.");$("loginEmail").focus();return}
+  if(!pass){authError("כתבו את הסיסמה שלכם.");$("loginPass").focus();return}
+  authError("");
+  var btn=$("loginSubmit");authBusy(btn,true,"התחבר");
+  authFetch("/api/auth/login",{email:email,password:pass})
+    .then(setAuth)
+    .catch(function(err){authError(err.message)})
+    .then(function(){authBusy(btn,false,"התחבר")});
+});
+$("registerForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("regName").value.trim(),email=$("regEmail").value.trim(),pass=$("regPass").value;
+  if(name.length<2){authError("כתבו את השם שלכם.");$("regName").focus();return}
+  if(!validEmail(email)){authError("כתבו כתובת אימייל תקינה.");$("regEmail").focus();return}
+  if(pass.length<6){authError("הסיסמה צריכה להיות באורך 6 תווים לפחות.");$("regPass").focus();return}
+  authError("");
+  var btn=$("regSubmit");authBusy(btn,true,"צור חשבון חינם");
+  authFetch("/api/auth/register",{name:name,email:email,password:pass})
+    .then(setAuth)
+    .catch(function(err){authError(err.message)})
+    .then(function(){authBusy(btn,false,"צור חשבון חינם")});
+});
+/* ---- Google sign-in (shown only when configured) ---- */
+function onGoogleCredential(response){
+  if(!response||!response.credential){authError("ההתחברות עם Google נכשלה. נסו שוב.");return}
+  authError("");
+  authFetch("/api/auth/google",{credential:response.credential})
+    .then(setAuth)
+    .catch(function(err){authError(err.message)});
+}
+function initGoogle(clientId){
+  var sc=document.createElement("script");
+  sc.src="https://accounts.google.com/gsi/client";
+  sc.async=true;sc.defer=true;
+  sc.onload=function(){
+    try{
+      google.accounts.id.initialize({client_id:clientId,callback:onGoogleCredential});
+      google.accounts.id.renderButton($("googleBtnWrap"),{
+        theme:"filled_black",size:"large",shape:"pill",
+        text:"continue_with",locale:"he",width:320
+      });
+      $("googleSection").style.display="block";
+    }catch(e){}
+  };
+  document.head.appendChild(sc);
+}
+(function loadAuthConfig(){
+  fetch(MAOF_API+"/api/auth/config").then(function(res){
+    return res.ok?res.json():null;
+  }).then(function(cfg){
+    if(cfg&&cfg.googleClientId)initGoogle(cfg.googleClientId);
+  }).catch(function(){});
+})();
+renderAuthArea();
+
 openPublishedFromHash();
 </script>
 </body>
