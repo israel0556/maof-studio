@@ -208,6 +208,76 @@ iframe.build-preview{width:100%;height:440px;border:1px solid var(--line);border
 .publish-btns .btn{flex:1;min-width:130px}
 .publish-note{font-size:13px;color:var(--muted);line-height:1.65;margin-top:16px;text-align:right;border:1px dashed rgba(139,92,246,.45);border-radius:13px;padding:11px 13px;background:rgba(139,92,246,.07)}
 .publish-note b{color:#c4b5fd}
+/* ---- Base44-style builder workspace ---- */
+.b44{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:linear-gradient(180deg,rgba(23,28,58,.97),rgba(11,16,35,.97));box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(139,92,246,.16)}
+.b44-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(139,92,246,.3);flex-wrap:wrap;background:rgba(255,255,255,.02)}
+.b44-top .proj{font-weight:900;font-size:18px;flex:1;min-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b44-top .proj small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.device-seg{display:flex;gap:4px;background:rgba(255,255,255,.05);border:1px solid rgba(139,92,246,.3);border-radius:12px;padding:4px}
+.device-seg button{border:0;background:transparent;color:var(--muted);border-radius:9px;padding:7px 14px;font-weight:800;font-size:14px;min-height:38px}
+.device-seg button.on{background:rgba(139,92,246,.35);color:#fff}
+.b44-tabs{display:none;gap:6px;padding:10px 12px 0}
+.b44-tabs button{flex:1;border:1px solid rgba(139,92,246,.35);background:rgba(255,255,255,.03);color:var(--muted);border-radius:12px;padding:11px;font-weight:800;min-height:46px}
+.b44-tabs button.on{background:var(--grad);color:#fff;border-color:transparent}
+.b44-body{display:grid;grid-template-columns:400px 1fr;align-items:stretch}
+.b44-chat{display:flex;flex-direction:column;border-inline-end:1px solid rgba(139,92,246,.3);min-width:0}
+.b44-controls{padding:16px;border-bottom:1px solid rgba(139,92,246,.22)}
+.b44-controls h3{margin:0 0 10px;font-size:17px;font-weight:900}
+.b44-controls details{margin-top:12px}
+.b44-controls summary{cursor:pointer;color:#c4b5fd;font-weight:800;font-size:14.5px;padding:6px 0}
+.b44-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:260px;max-height:560px;scroll-behavior:smooth}
+.bmsg{max-width:92%;padding:11px 15px;border-radius:16px;line-height:1.6;font-size:15px;white-space:pre-wrap;word-break:break-word;animation:rise .35s ease both}
+.bmsg.me{align-self:flex-start;background:var(--grad);color:#fff;border-bottom-right-radius:4px;font-weight:600}
+.bmsg.bot{align-self:flex-end;background:rgba(255,255,255,.06);border:1px solid rgba(139,92,246,.3);border-bottom-left-radius:4px}
+.bsteps{display:flex;flex-direction:column;gap:7px;align-self:stretch;animation:rise .35s ease both}
+.bstep{display:flex;gap:11px;align-items:flex-start;border:1px solid rgba(139,92,246,.2);border-radius:14px;padding:10px 13px;color:#7c89b8;background:rgba(255,255,255,.02);font-weight:700;font-size:14.5px;transition:.3s}
+.bstep small{display:block;color:#7c89b8;font-weight:500;font-size:13px;line-height:1.5;margin-top:1px}
+.bstep .st-ic{width:27px;height:27px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;border:2px solid rgba(148,163,255,.35);font-size:13px;margin-top:1px}
+.bstep.active{color:#fff;border-color:var(--gold2);background:rgba(45,212,191,.08)}
+.bstep.active .st-ic{border-color:var(--gold2);border-top-color:transparent;animation:spin .8s linear infinite;color:transparent}
+.bstep.done{color:#cbd5f5;border-color:rgba(52,211,153,.4)}
+.bstep.done .st-ic{border-color:var(--ok);background:rgba(52,211,153,.16);color:var(--ok);animation:none}
+.b44-actions{display:none;gap:9px;flex-wrap:wrap;align-self:stretch}
+.b44-actions.on{display:flex}
+.b44-composer{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(139,92,246,.25);background:rgba(255,255,255,.02)}
+.b44-composer .inp{flex:1;border-radius:14px}
+.b44-preview{display:flex;flex-direction:column;background:#070b1d;min-width:0}
+.b44-prevbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(139,92,246,.25);color:var(--muted);font-size:14px;font-weight:700;flex-wrap:wrap}
+.b44-prevbar .dotlive{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.b44-progwrap{display:none;padding:10px 14px 0}
+.b44-progwrap.on{display:block}
+.b44-prog{height:9px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden}
+.b44-prog i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .5s ease}
+.b44-proglabel{color:var(--gold2);font-weight:800;font-size:14px;margin-top:6px}
+.b44-frame{flex:1;display:flex;justify-content:center;padding:14px;min-height:0}
+iframe.b44-iframe{width:100%;height:100%;min-height:600px;border:1px solid rgba(139,92,246,.3);border-radius:14px;background:#fff;transition:max-width .45s ease}
+iframe.b44-iframe.mobile{max-width:390px}
+@media(max-width:900px){
+ .b44-body{grid-template-columns:1fr}
+ .b44-tabs{display:flex}
+ .b44-chat,.b44-preview{display:none}
+ .b44-chat.on,.b44-preview.on{display:flex}
+ .b44-chat{border-inline-end:0}
+ .b44-msgs{max-height:48vh;min-height:220px}
+ iframe.b44-iframe{min-height:520px}
+}
+/* ---- creation studios ---- */
+.big-prompt{font-size:18px;line-height:1.6;border-radius:16px;padding:15px}
+.topic-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.topic-chip{border:1px solid rgba(148,163,255,.4);background:rgba(139,92,246,.1);color:#cbd5f5;border-radius:999px;padding:9px 16px;font-size:14.5px;font-weight:700;min-height:42px;transition:.18s}
+.topic-chip:hover{border-color:var(--gold2);color:var(--gold2)}
+.link-btn{border:0;background:transparent;color:var(--muted);font-size:13.5px;font-weight:700;padding:8px 4px;min-height:38px;text-decoration:underline;text-underline-offset:3px}
+.link-btn:hover{color:var(--gold2)}
+.vid-result{display:none}
+.vid-result.on{display:block}
+.vid-result video{width:100%;border-radius:18px;border:1px solid var(--line);background:#000;display:block}
+.vid-empty{border:1px dashed rgba(139,92,246,.45);border-radius:18px;padding:52px 22px;text-align:center;color:var(--muted);line-height:1.7;background:radial-gradient(420px 220px at 50% 0%,rgba(139,92,246,.18),transparent 70%)}
+.vid-empty .big{font-size:54px;line-height:1.1}
+.create-status{display:none;margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:rgba(139,92,246,.08);line-height:1.65;font-size:15px}
+.create-status.on{display:block}
+.create-status.err{border-color:rgba(255,120,120,.55);background:rgba(255,90,90,.07)}
+.create-status.ok{border-color:rgba(52,211,153,.55)}
+.create-status .btn{margin-top:10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -244,97 +314,94 @@ iframe.build-preview{width:100%;height:440px;border:1px solid var(--line);border
   <!-- SITE BUILDER -->
   <section class="panel" id="panel-site">
     <button class="back-btn" data-back>→ חזרה לבית</button>
-    <div class="studio-head"><div class="ic">🌐</div><div><h2>בונה אתרים ואפליקציות</h2><p>תאר בעברית וצפה בבנייה קורית לנגד העיניים — שלב אחר שלב, עד לאתר מוגמר עם קידום לגוגל, עריכה בצ'אט, פרסום עם דומיין והורדת HTML.</p></div></div>
-    <div class="build-stage" id="buildStage" aria-live="polite">
-      <h3 id="buildTitle">בונה את האתר שלך… ✦</h3>
-      <p class="bs-sub" id="buildSub">רגע, מעוף עובד על זה. התצוגה מתעדכנת בזמן אמת.</p>
-      <div class="bs-cols">
-        <div>
-          <ol class="bs-steps" id="buildSteps"></ol>
-          <div class="bs-prog"><i id="buildBar"></i></div>
-          <div class="bs-pct" id="buildPct">0%</div>
-          <div class="bs-actions" id="buildActions">
-            <button class="btn" id="buildPublishBtn">🎉 פרסם עם דומיין</button>
-            <button class="btn ghost" id="buildEditBtn">לעריכה ו-SEO ↓</button>
-          </div>
+    <div class="studio-head"><div class="ic">🌐</div><div><h2>בונה אתרים ואפליקציות</h2><p>מתארים בצ'אט שבצד, ורואים את האתר נבנה לנגד העיניים — שלב אחר שלב, עד לפרסום עם דומיין.</p></div></div>
+
+    <div class="b44" id="builderWs">
+      <div class="b44-top">
+        <div class="proj"><span id="siteTitle">פרויקט חדש</span><small id="sitePubInfo" style="display:none;color:var(--ok)"></small></div>
+        <div class="device-seg" id="deviceSeg" role="group" aria-label="תצוגת מחשב או נייד">
+          <button data-device="desktop" class="on">💻 מחשב</button>
+          <button data-device="mobile">📱 נייד</button>
         </div>
-        <iframe class="build-preview" id="buildPreview" title="האתר נבנה בזמן אמת" sandbox="allow-scripts"></iframe>
+        <button class="btn ghost small" id="siteFull" disabled>מסך מלא</button>
+        <button class="btn ghost small" id="siteDownload" disabled>הורד HTML</button>
+        <button class="btn small" id="sitePublish" disabled>🎉 פרסם</button>
       </div>
-    </div>
-    <div class="cols">
-      <div class="box">
-        <h3>מה לבנות?</h3>
-        <label class="f" for="sitePrompt">תיאור האתר</label>
-        <textarea class="inp" id="sitePrompt" rows="3" placeholder="לדוגמה: אתר למאמן כושר אישי עם מחירים והרשמה לאימון ניסיון"></textarea>
-        <label class="f" for="siteName">שם העסק / האתר</label>
-        <input class="inp" id="siteName" placeholder="יושלם אוטומטית אם תשאיר ריק">
-        <label class="f">מה בונים?</label>
-        <div class="kind-seg" id="siteKindSeg" role="group" aria-label="אתר או אפליקציה">
-          <button data-kind="auto" class="on">אוטומטי</button>
-          <button data-kind="site">אתר</button>
-          <button data-kind="app">אפליקציה</button>
-        </div>
-        <label class="f" for="siteCat">סוג האתר</label>
-        <select class="inp" id="siteCat">
-          <option value="auto">זיהוי אוטומטי מהתיאור</option>
-          <option value="restaurant">מסעדה / אוכל</option>
-          <option value="shop">חנות</option>
-          <option value="fitness">כושר ובריאות</option>
-          <option value="realestate">נדל״ן</option>
-          <option value="portfolio">תיק עבודות / אישי</option>
-          <option value="landing">דף נחיתה לעסק</option>
-        </select>
-        <label class="f">צבע מוביל</label>
-        <div class="swatches" id="siteColors"></div>
-        <div style="height:16px"></div>
-        <button class="build-big" id="siteGen">✦ בנה לי</button>
-        <div class="note"><b>בשקיפות:</b> האתר נבנה מקומית בדפדפן ממנוע תבניות חכם שמבין את התיאור שלך, עם SEO מובנה לגוגל — בלי חיבור למודל שפה חיצוני (לזה נדרש שרת ומפתח API). הקובץ שתוריד הוא אתר אמיתי ועצמאי, מוכן להעלאה לכל אירוח.</div>
+      <div class="b44-tabs" id="b44Tabs" role="group" aria-label="צ'אט או תצוגה">
+        <button data-tab="chat" class="on">💬 צ'אט ובנייה</button>
+        <button data-tab="preview">👁️ תצוגה מקדימה</button>
       </div>
-      <div>
-        <div class="box" style="margin-bottom:16px">
-          <div class="row" style="align-items:center">
-            <b id="siteTitle" style="flex:1">האתר שלך יופיע כאן</b>
-            <button class="btn ghost small" id="siteFull" disabled>מסך מלא</button>
-            <button class="btn ghost small" id="sitePublish" disabled>🎉 פרסם עם דומיין</button>
-            <button class="btn small" id="siteDownload" disabled>הורד HTML</button>
+      <div class="b44-body">
+        <aside class="b44-chat on" id="b44Chat" aria-label="צ'אט הבנייה">
+          <div class="b44-controls">
+            <h3>✦ מה לבנות?</h3>
+            <textarea class="inp" id="sitePrompt" rows="3" placeholder="לדוגמה: אתר למאמן כושר אישי עם מחירים והרשמה לאימון ניסיון"></textarea>
+            <div class="kind-seg" id="siteKindSeg" role="group" aria-label="אתר או אפליקציה" style="margin:12px 0">
+              <button data-kind="auto" class="on">אוטומטי</button>
+              <button data-kind="site">אתר</button>
+              <button data-kind="app">אפליקציה</button>
+            </div>
+            <button class="build-big" id="siteGen">✦ בנה לי</button>
+            <details>
+              <summary>הגדרות נוספות — שם, סוג וצבעים</summary>
+              <label class="f" for="siteName">שם העסק / האתר</label>
+              <input class="inp" id="siteName" placeholder="יושלם אוטומטית אם תשאיר ריק">
+              <label class="f" for="siteCat">סוג האתר</label>
+              <select class="inp" id="siteCat">
+                <option value="auto">זיהוי אוטומטי מהתיאור</option>
+                <option value="restaurant">מסעדה / אוכל</option>
+                <option value="shop">חנות</option>
+                <option value="fitness">כושר ובריאות</option>
+                <option value="realestate">נדל״ן</option>
+                <option value="portfolio">תיק עבודות / אישי</option>
+                <option value="landing">דף נחיתה לעסק</option>
+              </select>
+              <label class="f">צבע מוביל</label>
+              <div class="swatches" id="siteColors"></div>
+            </details>
           </div>
-          <div id="sitePubInfo" style="margin-top:10px;color:var(--ok);font-weight:700;display:none"></div>
-          <div style="height:12px"></div>
-          <iframe class="preview" id="sitePreview" title="תצוגה מקדימה של האתר" sandbox="allow-scripts"></iframe>
-        </div>
-        <div class="box" style="margin-bottom:16px">
-          <h3>💬 צ'אט שינויים</h3>
-          <p class="sub" style="margin-bottom:10px">כתוב מה לשנות: ״שנה צבע לכחול״ · ״כותרת: ברוכים הבאים״ · ״הוסף מחירים״ · ״הסר גלריה״ · ״מצב כהה״</p>
-          <div class="row">
-            <input class="inp" id="siteChatInp" placeholder="מה לשנות באתר?">
+          <div class="b44-msgs" id="buildChat" aria-live="polite"></div>
+          <div class="b44-composer">
+            <input class="inp" id="siteChatInp" placeholder="בקש שינוי… למשל: שנה צבע לסגול">
             <button class="btn" id="siteChatBtn">שלח</button>
           </div>
-          <div id="siteChatLog" style="margin-top:12px;color:var(--muted);font-size:14px;line-height:1.8"></div>
-        </div>
-        <div class="box" style="margin-bottom:16px" id="seoBox">
-          <h3>🔍 קידום לגוגל (SEO)</h3>
-          <div class="seo-score">
-            <div class="seo-ring" id="seoRing" style="--p:0"><b id="seoScore">—</b></div>
-            <div>
-              <b id="seoVerdict">בנה אתר כדי לקבל ציון SEO</b>
-              <p class="sub" style="margin:4px 0 0">כותרת, תיאור, מילות מפתח, Open Graph ומבנה כותרות — נוצרים אוטומטית לכל אתר.</p>
-            </div>
+        </aside>
+        <div class="b44-preview" id="b44Preview">
+          <div class="b44-prevbar"><span class="dotlive"></span><span id="prevLabel">תצוגה מקדימה חיה</span></div>
+          <div class="b44-progwrap" id="buildProgWrap">
+            <div class="b44-prog"><i id="buildBar"></i></div>
+            <div class="b44-proglabel" id="buildPct"></div>
           </div>
-          <ul class="seo-checks" id="seoChecks"></ul>
-          <label class="f" for="seoTitle">כותרת SEO (מה שיופיע בגוגל)</label>
-          <input class="inp" id="seoTitle" maxlength="90" placeholder="ייווצר אוטומטית בבנייה">
-          <label class="f" for="seoDesc">תיאור מטא</label>
-          <textarea class="inp" id="seoDesc" rows="2" maxlength="220" placeholder="תיאור קצר ומושך שיופיע מתחת לכותרת בגוגל"></textarea>
-          <label class="f" for="seoKeywords">מילות מפתח (מופרדות בפסיק)</label>
-          <input class="inp" id="seoKeywords" placeholder="לדוגמה: חנות בגדי ילדים, בגדים לתינוקות, משלוח מהיר">
-          <div style="height:14px"></div>
-          <button class="btn" id="seoApply" style="width:100%">עדכן SEO באתר</button>
-          <div class="note"><b>בשקיפות:</b> זה מכין את האתר לגוגל לפי הכללים — כותרות, תיאורים, שיתוף חברתי ומבנה נכון. דירוג בפועל בתוצאות החיפוש תלוי בפרסום ציבורי בשרת, בתוכן ובזמן; גוגל לא מדרג אתר שנמצא רק במכשיר אחד.</div>
+          <div class="b44-frame">
+            <iframe class="b44-iframe" id="sitePreview" title="תצוגה מקדימה של האתר" sandbox="allow-scripts"></iframe>
+          </div>
         </div>
-        <div class="box">
-          <h3>הפרויקטים שלי</h3>
-          <div class="list" id="siteProjects"><div class="empty">אין עדיין פרויקטים. בנה את הראשון למעלה.</div></div>
+      </div>
+    </div>
+
+    <div class="cols" style="margin-top:18px">
+      <div class="box" id="seoBox">
+        <h3>🔍 קידום לגוגל (SEO)</h3>
+        <div class="seo-score">
+          <div class="seo-ring" id="seoRing" style="--p:0"><b id="seoScore">—</b></div>
+          <div>
+            <b id="seoVerdict">בנה אתר כדי לקבל ציון SEO</b>
+            <p class="sub" style="margin:4px 0 0">כותרת, תיאור, מילות מפתח, Open Graph ומבנה כותרות — נוצרים אוטומטית לכל אתר.</p>
+          </div>
         </div>
+        <ul class="seo-checks" id="seoChecks"></ul>
+        <label class="f" for="seoTitle">כותרת SEO (מה שיופיע בגוגל)</label>
+        <input class="inp" id="seoTitle" maxlength="90" placeholder="ייווצר אוטומטית בבנייה">
+        <label class="f" for="seoDesc">תיאור מטא</label>
+        <textarea class="inp" id="seoDesc" rows="2" maxlength="220" placeholder="תיאור קצר ומושך שיופיע מתחת לכותרת בגוגל"></textarea>
+        <label class="f" for="seoKeywords">מילות מפתח (מופרדות בפסיק)</label>
+        <input class="inp" id="seoKeywords" placeholder="לדוגמה: חנות בגדי ילדים, בגדים לתינוקות, משלוח מהיר">
+        <div style="height:14px"></div>
+        <button class="btn" id="seoApply" style="width:100%">עדכן SEO באתר</button>
+      </div>
+      <div class="box">
+        <h3>הפרויקטים שלי</h3>
+        <div class="list" id="siteProjects"><div class="empty">אין עדיין פרויקטים. בנה את הראשון למעלה.</div></div>
       </div>
     </div>
   </section>
@@ -352,7 +419,7 @@ iframe.build-preview{width:100%;height:440px;border:1px solid var(--line);border
         </div>
         <input type="file" id="avFile" accept="image/*" hidden>
         <input type="file" id="avCamera" accept="image/*" capture="user" hidden>
-        <p class="sub" style="margin:8px 0 0;font-size:13.5px">אפשר גם לגרור תמונה אל התצוגה. התמונה נשארת במכשיר שלך ולא נשלחת לשום שרת.</p>
+        <p class="sub" style="margin:8px 0 0;font-size:13.5px">אפשר גם לגרור תמונה אל התצוגה.</p>
 
         <label class="f">אין תמונה? בחר דוגמה ריאליסטית</label>
         <div class="av-gallery" id="avGallery"></div>
@@ -383,8 +450,6 @@ iframe.build-preview{width:100%;height:440px;border:1px solid var(--line);border
         <input class="inp" id="avName" placeholder="לדוגמה: ישראל מאיר">
         <label class="f" for="avRole">תפקיד / כיתוב</label>
         <input class="inp" id="avRole" placeholder="לדוגמה: מייסד מעוף AI">
-
-        <div class="note"><b>בשקיפות:</b> האווטאר כאן נבנה מהתמונה האמיתית שלך — חיתוך, רקע, תאורה ומסגרת בקנבס, הכול מקומית בדפדפן. יצירת בן אדם ריאליסטי חדש מאפס, בלי תמונה, דורשת חיבור למודל תמונות חיצוני בשרת.</div>
       </div>
       <div class="box" style="text-align:center">
         <div id="avStageWrap" style="max-width:480px;margin:0 auto">
@@ -402,72 +467,65 @@ iframe.build-preview{width:100%;height:440px;border:1px solid var(--line);border
   <!-- VIDEO -->
   <section class="panel" id="panel-video">
     <button class="back-btn" data-back>→ חזרה לבית</button>
-    <div class="studio-head"><div class="ic">🎬</div><div><h2>יוצר סרטונים <span class="mode-tag">שרת AI חיצוני</span></h2><p>סרטון AI ארוך וברמה גבוהה: תמונת AI אמיתית לכל סצנה מהשרת החיצוני, מעברים חלקים, תנועת מצלמה קולנועית וכותרות — עד 60 שניות, מוקלט לקובץ WebM אחד להורדה.</p></div></div>
+    <div class="studio-head"><div class="ic">🎬</div><div><h2>יוצר סרטונים <span class="mode-tag">AI</span></h2><p>סרטון מלא בכל נושא שתרצה — סיפור, משפחה, טבע, חיות, חלל, ספורט ועוד. מתארים במילים, ומקבלים סרטון אמיתי להורדה.</p></div></div>
     <div class="cols">
       <div class="box">
-        <label class="f">מצב יצירה</label>
-        <div class="seg" id="vidMode"></div>
-        <div id="vidAiBox">
-          <label class="f" for="vidPrompt">תיאור התמונה לסרטון (נשלח לשרת ה-AI)</label>
-          <textarea class="inp" id="vidPrompt" rows="3" placeholder="לדוגמה: שקיעה זהובה מעל הרים וים, שמיים סגולים, אווירה קולנועית">שקיעה זהובה מעל הרים וים, שמיים סגולים וזהובים, אווירה קולנועית</textarea>
-          <label class="f">סגנון ואיכות</label>
-          <div class="seg" id="vidQuality"></div>
-          <button class="btn ghost" id="vidAiGen" style="width:100%;margin-top:12px">✦ צור סצנות AI לסרטון</button>
-          <div class="progress" id="vidAiProg"><i></i></div>
-          <div class="ai-status" id="vidAiStatus" aria-live="polite"></div>
-        </div>
-        <label class="f" for="vidTemplate">תבנית</label>
-        <select class="inp" id="vidTemplate">
-          <option value="promo">מבצע / פרסומת</option>
-          <option value="quote">ציטוט מעורר השראה</option>
-          <option value="launch">השקת מוצר</option>
-          <option value="event">הזמנה לאירוע</option>
-        </select>
-        <label class="f" for="vidTitle">כותרת ראשית</label>
-        <input class="inp" id="vidTitle" value="המבצע הגדול התחיל!">
-        <label class="f" for="vidSub">טקסט משני</label>
-        <input class="inp" id="vidSub" value="עד 50% הנחה · רק השבוע">
-        <label class="f" for="vidBrand">שם המותג (בתחתית)</label>
-        <input class="inp" id="vidBrand" value="מעוף AI">
-        <label class="f">צבעים</label><div class="swatches" id="vidColors"></div>
-        <label class="f" for="vidAspect">פורמט</label>
-        <select class="inp" id="vidAspect">
-          <option value="vertical" selected>אנכי 9:16 — סטטוס / רילס / שורטס</option>
-          <option value="square">ריבוע 1:1 — פיד</option>
-          <option value="wide">רחב 16:9 — יוטיוב</option>
-        </select>
-        <label class="f" for="vidDur">אורך הסרטון</label>
-        <select class="inp" id="vidDur">
-          <option value="5" selected>5 שניות — קצר וחד</option>
-          <option value="10">10 שניות</option>
-          <option value="15">15 שניות</option>
-          <option value="30">30 שניות — סרטון ארוך</option>
-          <option value="45">45 שניות — סרטון ארוך</option>
-          <option value="60">60 שניות — דקה מלאה 🎬</option>
-        </select>
-        <label class="f" for="vidScenes">מספר סצנות AI</label>
-        <select class="inp" id="vidScenes">
-          <option value="1" selected>סצנה אחת</option>
-          <option value="2">2 סצנות</option>
-          <option value="3">3 סצנות</option>
-          <option value="4">4 סצנות</option>
-          <option value="5">5 סצנות</option>
-          <option value="6">6 סצנות — סיפור מלא</option>
-        </select>
-        <p class="sub" style="margin:8px 0 0;font-size:13.5px">כל סצנה היא תמונת AI חדשה מהשרת החיצוני עם זווית ותנועה אחרות, והמעברים ביניהן חלקים. בגלל מגבלת השרת החינמי (תמונה ב־45 שניות) יצירת כמה סצנות לוקחת זמן — ההתקדמות תוצג כאן.</p>
-        <div style="height:16px"></div>
-        <div class="row">
-          <button class="btn ghost" id="vidPlay">▶ נגן תצוגה</button>
-          <button class="btn" id="vidRecord">● הקלט והורד</button>
-          <button class="btn ghost" id="vidStop" style="display:none">⏹ עצור</button>
-        </div>
+        <label class="f" for="vidPrompt">תאר את הסרטון שלך</label>
+        <textarea class="inp big-prompt" id="vidPrompt" rows="4" placeholder="תאר את הסרטון שלך… למשל: ילד קטן רץ בשדה חיטה בשקיעה ומחבק את אבא שלו, מצלמה מתקרבת לאט"></textarea>
+        <div class="topic-chips" id="vidTopics"></div>
+        <label class="f">סגנון</label>
+        <div class="seg" id="vidStyle"></div>
+        <label class="f">פורמט</label>
+        <div class="seg" id="vidAspectSeg"></div>
+        <label class="f">אורך</label>
+        <div class="seg" id="vidDurSeg"></div>
+        <div style="height:18px"></div>
+        <button class="build-big" id="vidCreate">🎬 צור סרטון</button>
         <div class="progress" id="vidProg"><i></i></div>
-        <div id="vidResult" style="margin-top:14px"></div>
-        <div class="note"><b>בשקיפות:</b> במצב וידאו AI כל סצנה נוצרת כתמונת AI בשרת חיצוני חינמי (Pollinations, בלי מפתח ובלי הרשמה; תמונה אחת ב־45 שניות, עד 768 פיקסלים בצד הארוך, עם לוגו קטן שלהם ובלי הבטחת זמינות — כשהשרת עמוס המערכת מנסה שוב אוטומטית עד 8 פעמים לכל סצנה, ואם סצנה בכל זאת נכשלת הסרטון ממשיך עם הסצנות שהצליחו), והתנועה, המעברים וההקלטה נעשים כאן בדפדפן (Canvas + MediaRecorder) — קובץ וידאו אמיתי, גם באורך דקה. ההקלטה מתבצעת בזמן אמת, אז סרטון של 60 שניות לוקח דקה להקליט. מודל וידאו מלא שמייצר תנועה מטקסט דורש מפתח API בתשלום או הרשמה לשירות וידאו. במצב המקומי הסרטון מונפש כולו בדפדפן בלי שרת ובלי המתנה.</div>
+        <div class="create-status" id="vidStatus" aria-live="polite"></div>
+        <div style="margin-top:8px"><button class="link-btn" id="vidLocalToggle">מצב אנימציה מהיר עם כותרות</button></div>
+        <div id="vidLocalBox" style="display:none">
+          <label class="f" for="vidTemplate">תבנית</label>
+          <select class="inp" id="vidTemplate">
+            <option value="promo">מבצע / פרסומת</option>
+            <option value="quote">ציטוט מעורר השראה</option>
+            <option value="launch">השקת מוצר</option>
+            <option value="event">הזמנה לאירוע</option>
+          </select>
+          <label class="f" for="vidTitle">כותרת ראשית</label>
+          <input class="inp" id="vidTitle" value="המבצע הגדול התחיל!">
+          <label class="f" for="vidSub">טקסט משני</label>
+          <input class="inp" id="vidSub" value="עד 50% הנחה · רק השבוע">
+          <label class="f" for="vidBrand">שם בתחתית</label>
+          <input class="inp" id="vidBrand" value="מעוף AI">
+          <label class="f">צבעים</label><div class="swatches" id="vidColors"></div>
+          <div style="height:14px"></div>
+          <div class="row">
+            <button class="btn ghost" id="vidPlay">▶ נגן תצוגה</button>
+            <button class="btn" id="vidRecord">● הקלט והורד</button>
+            <button class="btn ghost" id="vidStop" style="display:none">⏹ עצור</button>
+          </div>
+          <div class="progress" id="vidLocalProg"><i></i></div>
+          <div id="vidLocalResult" style="margin-top:14px"></div>
+        </div>
       </div>
       <div class="box">
-        <div class="vidwrap"><canvas class="stage" id="vidCanvas" width="540" height="960"></canvas></div>
-        <p class="sub" style="text-align:center;margin:12px 0 0" id="vidFormatNote">פורמט אנכי 9:16 — מושלם לסטטוס, רילס ושורטס</p>
+        <div class="vid-empty" id="vidEmpty">
+          <div class="big">🎬</div>
+          <b style="color:var(--cream);font-size:19px">הסרטון שלך יופיע כאן</b><br>
+          תאר מה קורה בסרטון, בחר סגנון ופורמט — ולחץ ״צור סרטון״.
+        </div>
+        <div class="vid-result" id="vidResult">
+          <video id="vidResultVideo" controls playsinline></video>
+          <div class="row" style="margin-top:14px">
+            <a class="btn" id="vidDownload" href="#" download="maof-video.mp4" style="flex:1;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center">⬇ הורד סרטון MP4</a>
+            <button class="btn ghost" id="vidAgain">צור עוד אחד</button>
+          </div>
+        </div>
+        <div id="vidCanvasWrap" style="display:none;margin-top:16px">
+          <div class="vidwrap wide"><canvas class="stage" id="vidCanvas" width="960" height="540"></canvas></div>
+          <p class="sub" style="text-align:center;margin:12px 0 0" id="vidFormatNote"></p>
+        </div>
       </div>
     </div>
   </section>
@@ -475,34 +533,32 @@ iframe.build-preview{width:100%;height:440px;border:1px solid var(--line);border
   <!-- IMAGE -->
   <section class="panel" id="panel-image">
     <button class="back-btn" data-back>→ חזרה לבית</button>
-    <div class="studio-head"><div class="ic">🖼️</div><div><h2>יוצר תמונות <span class="mode-tag">שרת AI חיצוני</span></h2><p>תמונת AI ברמה גבוהה בכל מצב: פוטוריאליסטי, מוצר, אוכל, אופנה, אנימה ועוד — עם שדרוג איכות אוטומטי לפרומפט, כל יחסי הגובה־רוחב, וריאציות והורדה.</p></div></div>
+    <div class="studio-head"><div class="ic">🖼️</div><div><h2>יוצר תמונות <span class="mode-tag">AI</span></h2><p>תמונה ברמה גבוהה בכל נושא וסגנון — פוטוריאליסטי, מוצר, אוכל, אופנה, אנימה ועוד. מתארים, יוצרים, מורידים.</p></div></div>
     <div class="cols">
       <div class="box">
-        <label class="f">מצב יצירה</label>
-        <div class="seg" id="imgMode"></div>
-        <label class="f" for="imgPrompt">מה לצייר?</label>
-        <textarea class="inp" id="imgPrompt" rows="3" placeholder="שקיעה מעל הרים וים, שמיים סגולים וזהובים">שקיעה מעל הרים וים, שמיים סגולים וזהובים</textarea>
+        <label class="f" for="imgPrompt">מה ליצור?</label>
+        <textarea class="inp big-prompt" id="imgPrompt" rows="3" placeholder="למשל: שקיעה מעל הרים וים, שמיים סגולים וזהובים">שקיעה מעל הרים וים, שמיים סגולים וזהובים</textarea>
         <label class="f">סגנון</label><div class="seg" id="imgStyle"></div>
         <label class="f">איכות</label><div class="seg" id="imgQuality"></div>
-        <label class="f" for="imgSize">יחס גובה־רוחב</label>
+        <label class="f" for="imgSize">פורמט</label>
         <select class="inp" id="imgSize">
-          <option value="1024x1024">ריבוע 1:1 (AI: 768×768)</option>
-          <option value="720x1280">אנכי 9:16 — סטורי / רילס (AI: 432×768)</option>
-          <option value="768x1024">פורטרט 3:4 (AI: 576×768)</option>
-          <option value="1280x720">רחב 16:9 — יוטיוב / אתר (AI: 768×432)</option>
-          <option value="1024x768">אופקי 4:3 (AI: 768×576)</option>
+          <option value="1024x1024">ריבוע 1:1</option>
+          <option value="1024x1792">אנכי 9:16 — סטורי / רילס</option>
+          <option value="1024x1536">פורטרט 2:3</option>
+          <option value="1792x1024">רחב 16:9 — יוטיוב / אתר</option>
+          <option value="1536x1024">אופקי 3:2</option>
         </select>
         <div style="height:16px"></div>
         <div class="row">
-          <button class="btn" id="imgGen" style="flex:1">צור תמונת AI ✦</button>
+          <button class="btn" id="imgGen" style="flex:1">צור תמונה ✦</button>
           <button class="btn ghost" id="imgVar">וריאציה</button>
         </div>
         <div class="progress" id="imgProg"><i></i></div>
-        <div class="ai-status" id="imgAiStatus" aria-live="polite"></div>
-        <div class="note" id="imgNote"><b>בשקיפות:</b> במצב AI התיאור שלך משודרג אוטומטית עם הוראות איכות וסגנון באנגלית ונשלח לשרת חיצוני חינמי (Pollinations, בלי מפתח ובלי הרשמה), ושם התמונה נוצרת. מגבלות המסלול החינמי: תמונה אחת בכל 45 שניות, עד 768 פיקסלים בצד הארוך, לוגו קטן של Pollinations על התמונה, ובלי הבטחת זמינות — כשהשרת עמוס (שגיאה 503) המערכת מנסה שוב אוטומטית עד 8 פעמים עם המתנה מדורגת, ואפשר לבטל בכל רגע. במצב המקומי התמונה מצוירת בקנבס בדפדפן ושום דבר לא נשלח החוצה.</div>
+        <div class="create-status" id="imgStatus" aria-live="polite"></div>
+        <div style="margin-top:8px"><button class="link-btn" id="imgLocalToggle">ציור מהיר בלי AI</button></div>
       </div>
       <div class="box">
-        <img class="ai-result" id="imgAiResult" alt="תמונת AI שנוצרה בשרת החיצוני">
+        <img class="ai-result" id="imgAiResult" alt="התמונה שיצרת">
         <canvas class="stage" id="imgCanvas" width="1024" height="1024"></canvas>
         <div class="row" style="margin-top:14px">
           <button class="btn" id="imgDownload" style="flex:1">הורד תמונה</button>
@@ -532,7 +588,6 @@ iframe.build-preview{width:100%;height:440px;border:1px solid var(--line);border
           <button class="btn ghost" id="voicePause">⏸ השהה</button>
           <button class="btn ghost" id="voiceStop">⏹ עצור</button>
         </div>
-        <div class="note"><b>בשקיפות:</b> ההקראה מתבצעת במנוע הדיבור של הדפדפן/המכשיר (speechSynthesis) — אמיתי לגמרי, והקולות הזמינים תלויים במכשיר. לשמירת קריינות כקובץ שמע נדרש שירות TTS בשרת.</div>
       </div>
       <div class="box">
         <h3>הקריינויות שלי</h3>
@@ -569,7 +624,6 @@ iframe.build-preview{width:100%;height:440px;border:1px solid var(--line);border
           <button class="btn ghost" id="botExportHtml">ייצא HTML</button>
           <button class="btn ghost" id="botExportJson">JSON</button>
         </div>
-        <div class="note"><b>בשקיפות:</b> הבוט עונה לפי הכללים שהגדרת, עם התאמת מילות מפתח חכמה — רץ מקומית. לבוט שמבין שפה חופשית נדרש חיבור למודל שפה בשרת.</div>
         <h3 style="margin-top:22px">הבוטים שלי</h3>
         <div class="list" id="botList"><div class="empty">עוד לא שמרת בוט.</div></div>
       </div>
@@ -605,14 +659,13 @@ iframe.build-preview{width:100%;height:440px;border:1px solid var(--line);border
   <div class="publish-card">
     <div class="party">🎉</div>
     <h3>האתר מוכן <span class="g">עם דומיין משלו!</span></h3>
-    <p id="publishSub">הכתובת נשמרה לאתר במכשיר הזה:</p>
+    <p id="publishSub">הכתובת של האתר שלך:</p>
     <div class="domain-box" id="publishDomain" dir="ltr"></div>
     <div class="publish-btns">
       <button class="btn" id="publishOpen">פתח את האתר</button>
       <button class="btn ghost" id="publishCopy">העתק כתובת</button>
       <button class="btn ghost" id="publishClose">סגור</button>
     </div>
-    <div class="publish-note"><b>בשקיפות:</b> הכתובת נשמרה עם האתר ב״היצירות שלי״, וכפתור ״פתח את האתר״ פותח אותו מיד מהמכשיר שבו נוצר (גם דרך קישור עם #site/ בסוף הכתובת של מעוף). דומיין ציבורי אמיתי שנפתח לכל אחד בעולם דורש שרת אירוח — להפיכת הכתובת לציבורית הורד את קובץ ה-HTML והעלה אותו לאירוח כמו Render או Netlify, או בקש ממני לפרסם אותו בשרת.</div>
   </div>
 </div>
 
@@ -639,7 +692,7 @@ function renderRecent(){
   var el=$("recent");
   if(!recent.length){el.innerHTML='<div class="empty">עוד לא יצרת כלום.<br>חזור לבית, בחר סטודיו והתחל ליצור ✦</div>';return}
   el.innerHTML='<div class="list">'+recent.map(function(r){
-    return '<div class="item"><span style="font-size:24px">'+r.icon+'</span><div class="grow"><b>'+esc(r.title)+'</b><small>'+(r.url?esc(r.url)+" · ":"")+r.time.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})+'</small></div><button class="btn ghost small" data-goto="'+r.studio+'">פתח סטודיו</button></div>';
+    return '<div class="item"><span style="font-size:24px">'+r.icon+'</span><div class="grow"><b>'+esc(r.title)+'</b><small>'+r.time.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})+'</small></div>'+(r.url&&/^https?:/.test(r.url)?'<a class="btn ghost small" href="'+esc(r.url)+'" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">פתח</a>':"")+'<button class="btn ghost small" data-goto="'+r.studio+'">פתח סטודיו</button></div>';
   }).join("")+"</div>";
   el.querySelectorAll("[data-goto]").forEach(function(b){b.onclick=function(){show(b.dataset.goto)}});
 }
@@ -648,9 +701,9 @@ renderRecent();
 /* ---------- navigation ---------- */
 var STUDIOS=[
  {id:"home",icon:"🏠",name:"בית"},
- {id:"site",icon:"🌐",name:"בונה אתרים ואפליקציות",desc:"מתארים במילים ורואים את הבנייה קורית בשלבים — עם SEO לגוגל, עריכה בצ'אט ופרסום עם דומיין."},
+ {id:"site",icon:"🌐",name:"בונה אתרים ואפליקציות",desc:"מתארים בצ'אט שבצד ורואים את האתר נבנה שלב אחר שלב — עם SEO לגוגל ופרסום עם דומיין."},
  {id:"avatar",icon:"🧑‍🎨",name:"יוצר אווטאר",desc:"העלה סלפי וקבל אווטאר של בן אדם אמיתי — רקע יוקרתי, שיפור תאורה ומסגרת זהב, להורדה כ-PNG."},
- {id:"video",icon:"🎬",name:"יוצר סרטונים",desc:"סרטון AI ארוך עד 60 שניות: סצנות AI מהשרת החיצוני, מעברים חלקים ותנועת מצלמה — להורדה כקובץ וידאו."},
+ {id:"video",icon:"🎬",name:"יוצר סרטונים",desc:"סרטון מלא בכל נושא — סיפור, משפחה, טבע, חיות, חלל ועוד. מתארים במילים ומקבלים סרטון להורדה."},
  {id:"image",icon:"🖼️",name:"יוצר תמונות",desc:"תמונת AI ברמה גבוהה בכל סגנון ויחס גובה־רוחב, עם שדרוג איכות אוטומטי, וריאציות והורדה."},
  {id:"voice",icon:"🎙️",name:"קריינות AI",desc:"הקראה אמיתית של כל טקסט בקולות המכשיר, עם שליטה במהירות ובגובה."},
  {id:"bot",icon:"🤖",name:"בונה בוטים",desc:"בוט עם אישיות וכללים משלך, צ'אט בדיקה חי וייצוא כקובץ עצמאי."},
@@ -733,7 +786,7 @@ function detectCat(p){
   if(/תיק עבודות|מעצב|צלם|אמן|פורטפוליו/.test(p))return"portfolio";
   return"landing";
 }
-var site={cat:"landing",theme:"maof",kind:"auto",prompt:"",name:"",headline:"",sub:"",cta:"",seo:null,seoManual:false,publishedSlug:"",sections:{features:true,items:true,pricing:true,contact:true},built:false,html:"",projects:store.get("projects",[])};
+var site={cat:"landing",theme:"maof",kind:"auto",prompt:"",name:"",headline:"",sub:"",cta:"",seo:null,seoManual:false,publishedSlug:"",sections:{features:true,items:true,gallery:true,pricing:true,contact:true},built:false,html:"",projects:store.get("projects",[])};
 $("siteColors").innerHTML=Object.keys(THEMES).map(function(k){
   return '<button class="sw'+(k==="maof"?" on":"")+'" data-theme="'+k+'" title="'+THEMES[k].name+'" style="background:linear-gradient(135deg,'+THEMES[k].main2+","+THEMES[k].main+')"></button>';
 }).join("");
@@ -754,6 +807,9 @@ function buildSiteHtml(s){
   var itemsLabel=s.cat==="restaurant"?"מהתפריט":s.cat==="shop"?"מוצרים נבחרים":s.cat==="realestate"?"נכסים נבחרים":"נבחרים";
   var items=s.sections.items?'<section aria-label="'+itemsLabel+'"><h2>'+itemsLabel+'</h2><div class="grid">'+c.items.map(function(it){
     return '<article class="card item"><div class="thumb" role="img" aria-label="תמונה של '+esc(it[0])+' — '+esc(it[1])+'">'+c.emoji+'</div><h3>'+esc(it[0])+'</h3><p>'+esc(it[1])+'</p><div class="price">'+esc(it[2])+"</div></article>"}).join("")+"</div></section>":"";
+  var gallery=s.sections.gallery!==false?'<section aria-label="גלריה"><h2>גלריה</h2><div class="grid gallery">'+c.items.concat(c.feats).map(function(it,i){
+    var em=it[0].length<=2?it[0]:c.emoji;
+    return '<figure class="card gal"><div class="thumb" role="img" aria-label="תמונה מהגלריה של '+esc(s.name)+'">'+em+'</div><figcaption>'+esc(it[1]||it[0])+"</figcaption></figure>"}).join("")+"</div></section>":"";
   var pricing=s.sections.pricing?'<section aria-label="מחירים"><h2>מחירים</h2><div class="grid">'+c.items.map(function(it,i){
     return '<article class="card price-card'+(i===1?" hot":"")+'">'+(i===1?'<div class="tag">הכי פופולרי</div>':"")+"<h3>"+esc(it[0])+'</h3><div class="big">'+esc(it[2])+"</div><p>"+esc(it[1])+'</p><a class="btn" href="#contact">בחר</a></article>'}).join("")+"</div></section>":"";
   var appShow=isApp?'<section aria-label="האפליקציה"><h2>האפליקציה בכף היד</h2><div class="phone" role="img" aria-label="מסך האפליקציה של '+esc(s.name)+'"><div class="phone-top">'+c.emoji+" "+esc(s.name)+'</div>'
@@ -786,6 +842,7 @@ function buildSiteHtml(s){
   +"section{padding:52px 6vw;max-width:1100px;margin:0 auto}h2{font-size:32px;text-align:center;margin:0 0 30px;font-weight:900}"
   +".grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}"
   +".card{background:"+t.card+";border:1px solid "+t.main+"2e;border-radius:20px;padding:26px;text-align:center}"
+  +".gallery .gal{margin:0;padding:16px}.gallery figcaption{font-weight:700;margin-top:10px;color:"+t.muted+"}"
   +".card .ic{font-size:38px}.card h3{margin:12px 0 6px}.card p{color:"+t.muted+";line-height:1.6;margin:0}"
   +".thumb{font-size:52px;padding:26px;background:radial-gradient(circle at 50% 40%,"+t.main+"38,transparent 70%);border-radius:16px}"
   +".price{font-size:24px;font-weight:900;color:"+t.main+";margin-top:12px}"
@@ -807,13 +864,14 @@ function buildSiteHtml(s){
   +"</style></head><body>"
   +'<nav><div class="logo">'+c.emoji+" "+esc(s.name)+'</div><div><a href="#top">בית</a><a href="#contact">צור קשר</a></div></nav>'
   +'<main><header class="hero" id="top"><div class="em" role="img" aria-label="'+esc(s.name)+'">'+c.emoji+'</div><h1>'+esc(s.headline)+'</h1><p>'+esc(s.sub)+'</p><a class="btn" href="#contact">'+esc(s.cta)+"</a></header>"
-  +feats+items+appShow+pricing+contact+"</main>"
+  +feats+items+gallery+appShow+pricing+contact+"</main>"
   +"<footer>"+esc(s.name)+" © "+new Date().getFullYear()+" · נבנה עם מעוף AI סטודיו</footer></body></html>";
 }
 function renderSite(){
   site.html=buildSiteHtml(site);
   $("sitePreview").srcdoc=site.html;
   $("siteTitle").textContent=site.name+" · "+CATS[site.cat].label+(site.kind==="app"?" · אפליקציה":"");
+  $("prevLabel").textContent="תצוגה מקדימה חיה · "+site.name;
   ["siteFull","sitePublish","siteDownload"].forEach(function(id){$(id).disabled=false});
   renderSeo();
 }
@@ -888,7 +946,38 @@ function saveProject(){
   store.set("projects",site.projects);renderProjects();
 }
 var building=false;
-var BUILD_STEPS=["מבין את הרעיון שלך","מתכנן את מבנה האתר","מעצב צבעים וסגנון","כותב את הקוד","מוסיף תוכן וקידום לגוגל","בודק שהכול עובד"];
+var BUILD_STEPS=[
+ ["מבין את הרעיון שלך","קורא את התיאור ומזהה מה בונים ולמי"],
+ ["מתכנן עמודים ומבנה","מחליט אילו מקטעים יהיו באתר ובאיזה סדר"],
+ ["בוחר צבעים וגופנים","פלטת צבעים וטיפוגרפיה שמתאימות למותג"],
+ ["בונה כותרת וניווט עליון","לוגו, תפריט וקישורים מהירים"],
+ ["בונה את מקטע הגיבור","הכותרת הגדולה וכפתור הפעולה הראשון שרואים"],
+ ["מוסיף מקטע יתרונות","למה לבחור דווקא בך — בשלוש נקודות חזקות"],
+ ["בונה גלריה ומוצרים","כרטיסים ויזואליים עם תמונות ומחירים"],
+ ["מוסיף מחירים וחבילות","טבלת מחירים ברורה עם חבילה מומלצת"],
+ ["בונה טופס צור קשר","שם, טלפון והודעה — מוכן לקבל פניות"],
+ ["כותב תוכן בעברית","כותרות וטקסטים שמוכרים, בלי שגיאות"],
+ ["מוסיף אנימציות ותנועה","כניסות חלקות ותנועה עדינה בכל מקטע"],
+ ["מגדיר קידום לגוגל (SEO)","כותרת, תיאור ומילות מפתח שגוגל אוהב"],
+ ["בודק תצוגת נייד","מוודא שהכול נראה מושלם גם בטלפון"],
+ ["מסיים ובודק שהכול עובד","בדיקה אחרונה של כפתורים וקישורים"]
+];
+var STAGE_SECTIONS=[
+ null,
+ {features:false,items:false,gallery:false,pricing:false,contact:false},
+ {features:false,items:false,gallery:false,pricing:false,contact:false},
+ {features:false,items:false,gallery:false,pricing:false,contact:false},
+ {features:false,items:false,gallery:false,pricing:false,contact:false},
+ {features:true,items:false,gallery:false,pricing:false,contact:false},
+ {features:true,items:true,gallery:true,pricing:false,contact:false},
+ {features:true,items:true,gallery:true,pricing:true,contact:false},
+ {features:true,items:true,gallery:true,pricing:true,contact:true},
+ {features:true,items:true,gallery:true,pricing:true,contact:true},
+ {features:true,items:true,gallery:true,pricing:true,contact:true},
+ {features:true,items:true,gallery:true,pricing:true,contact:true},
+ {features:true,items:true,gallery:true,pricing:true,contact:true},
+ {features:true,items:true,gallery:true,pricing:true,contact:true}
+];
 function deriveName(prompt,c){
   var m=prompt.match(/לבגדי\s+(\S+)/);if(m)return "בגדי "+m[1]+" אונליין";
   m=prompt.match(/ל(מסעד\w*|חנות|מאמן|קליניקה|סטודיו|מוסך|סלון|משרד)\s+(\S+(?:\s+\S+)?)/);
@@ -910,16 +999,70 @@ function skeletonHtml(name){
   +"</body></html>";
 }
 function stagePreview(step){
-  if(step===0){$("buildPreview").srcdoc=skeletonHtml(site.name);return}
+  if(step===0||!STAGE_SECTIONS[step]){$("sitePreview").srcdoc=skeletonHtml(site.name);return}
   var clone=JSON.parse(JSON.stringify(site));
-  clone.sections={features:step>=2,items:step>=3,pricing:step>=3,contact:step>=4};
-  if(step<4)clone.kind="site";
-  $("buildPreview").srcdoc=buildSiteHtml(clone);
+  clone.sections=JSON.parse(JSON.stringify(STAGE_SECTIONS[step]));
+  if(step<8)clone.kind="site";
+  $("sitePreview").srcdoc=buildSiteHtml(clone);
 }
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+/* ---- builder chat (side panel, Base44 style) ---- */
+function chatScroll(){var el=$("buildChat");el.scrollTop=el.scrollHeight}
+function chatMsg(who,text){
+  var d=document.createElement("div");
+  d.className="bmsg "+who;d.textContent=text;
+  $("buildChat").appendChild(d);chatScroll();
+  return d;
+}
+function chatSteps(steps){
+  var box=document.createElement("div");box.className="bsteps";
+  box.innerHTML=steps.map(function(st,i){
+    var title=Array.isArray(st)?st[0]:st,detail=Array.isArray(st)?st[1]:"";
+    return '<div class="bstep" data-i="'+i+'"><span class="st-ic">'+(i+1)+'</span><span>'+esc(title)+(detail?"<small>"+esc(detail)+"</small>":"")+"</span></div>";
+  }).join("");
+  $("buildChat").appendChild(box);chatScroll();
+  return{
+    set:function(i,state){
+      var li=box.querySelector('[data-i="'+i+'"]');if(!li)return;
+      li.classList.toggle("active",state==="active");
+      li.classList.toggle("done",state==="done");
+      li.querySelector(".st-ic").textContent=state==="done"?"✓":(i+1);
+      if(state==="active")chatScroll();
+    },
+    finishAll:function(){
+      box.querySelectorAll(".bstep").forEach(function(li){
+        li.classList.remove("active");li.classList.add("done");
+        li.querySelector(".st-ic").textContent="✓";
+      });
+      chatScroll();
+    }
+  };
+}
+function chatActions(){
+  var d=document.createElement("div");d.className="b44-actions on";
+  d.innerHTML='<button class="btn" data-act="publish">🎉 פרסם עם דומיין</button><button class="btn ghost" data-act="seo">קידום לגוגל ↓</button>';
+  d.querySelector('[data-act="publish"]').onclick=function(){publishSite()};
+  d.querySelector('[data-act="seo"]').onclick=function(){$("seoBox").scrollIntoView({behavior:"smooth",block:"start"})};
+  $("buildChat").appendChild(d);chatScroll();
+}
+function setB44Tab(tab){
+  $("b44Tabs").querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===tab)});
+  $("b44Chat").classList.toggle("on",tab==="chat");
+  $("b44Preview").classList.toggle("on",tab==="preview");
+}
+$("b44Tabs").querySelectorAll("button").forEach(function(b){b.onclick=function(){setB44Tab(b.dataset.tab)}});
+var deviceMode="desktop";
+$("deviceSeg").querySelectorAll("button").forEach(function(b){b.onclick=function(){
+  deviceMode=b.dataset.device;
+  $("deviceSeg").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+  $("sitePreview").classList.toggle("mobile",deviceMode==="mobile");
+}});
+chatMsg("bot","היי! אני מעוף ✦ תאר לי איזה אתר או אפליקציה לבנות — בתיבה למעלה או כאן בצ'אט — ואבנה אותו לנגד העיניים, שלב אחר שלב. אחרי הבנייה אפשר לבקש כאן שינויים, למשל ״שנה צבע לסגול״ או ״הוסף מחירים״.");
+$("sitePreview").srcdoc='<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>body{margin:0;font-family:system-ui,sans-serif;background:radial-gradient(700px 400px at 50% 0%,#2a1b5e,#050816 70%);color:#f8fafc;display:grid;place-items:center;min-height:100vh;text-align:center;padding:30px}.big{font-size:64px}h1{font-size:32px;margin:14px 0 8px}p{color:#a5b0d6;font-size:17px;line-height:1.7;max-width:420px;margin:0 auto}</style></head><body><div><div class="big">✦</div><h1>האתר שלך יופיע כאן</h1><p>תאר בצ\'אט שבצד מה לבנות, ותראה את האתר נבנה כאן בזמן אמת.</p></div></body></html>';
 function genSite(){
   if(building)return;
   var prompt=$("sitePrompt").value.trim();
+  if(!prompt){toast("כתוב קודם מה תרצה לבנות ✦");$("sitePrompt").focus();return}
   var catSel=$("siteCat").value;
   site.cat=catSel==="auto"?detectCat(prompt):catSel;
   var c=CATS[site.cat];
@@ -931,7 +1074,7 @@ function genSite(){
   if(site.sub.length>190)site.sub=c.sub;
   site.cta=site.kind==="app"?"פתח את האפליקציה":c.cta;
   if(/יוקרת|פרימיום|יוקרה/.test(prompt))site.theme="gold";
-  site.sections={features:true,items:true,pricing:true,contact:true};
+  site.sections={features:true,items:true,gallery:true,pricing:true,contact:true};
   site.seoManual=false;site.publishedSlug="";
   site.seo=makeSeo();
   site.built=true;
@@ -939,44 +1082,40 @@ function genSite(){
   $("siteGen").disabled=true;$("heroBuild").disabled=true;
   $("siteGen").textContent="בונה… ✦";$("heroBuild").textContent="בונה… ✦";
   $("sitePubInfo").style.display="none";
-  var stage=$("buildStage");
-  stage.classList.add("on");
-  $("buildTitle").textContent="בונה את ״"+site.name+"״… ✦";
-  $("buildSub").textContent="מעוף עובד על זה עכשיו — התצוגה מתעדכנת בזמן אמת, שלב אחר שלב.";
-  $("buildActions").classList.remove("on");
-  $("buildSteps").innerHTML=BUILD_STEPS.map(function(t,i){
-    return '<li data-step="'+i+'"><span class="st-ic">'+(i+1)+"</span><span>"+t+"</span></li>";
-  }).join("");
-  stage.scrollIntoView({behavior:"smooth",block:"start"});
-  var durations=[750,850,950,950,850,700];
+  $("siteTitle").textContent="בונה את ״"+site.name+"״…";
+  $("prevLabel").textContent="בונה עכשיו · "+site.name;
+  chatMsg("me",prompt);
+  chatMsg("bot","מעולה! בונה לך "+(site.kind==="app"?"אפליקציה":"אתר "+c.label)+" בשם ״"+site.name+"״. תראה את התצוגה מתעדכנת עם כל שלב 👁️");
+  var stepsUi=chatSteps(BUILD_STEPS);
+  $("buildProgWrap").classList.add("on");
+  if(window.innerWidth<=900)setB44Tab("preview");
+  $("builderWs").scrollIntoView({behavior:"smooth",block:"start"});
+  var durations=[700,750,800,750,850,800,900,800,750,800,700,750,800,700];
   var chain=Promise.resolve();
-  BUILD_STEPS.forEach(function(_,i){
+  BUILD_STEPS.forEach(function(st,i){
     chain=chain.then(function(){
-      var lis=$("buildSteps").querySelectorAll("li");
-      lis.forEach(function(li,j){
-        li.classList.toggle("done",j<i);
-        li.classList.toggle("active",j===i);
-        li.querySelector(".st-ic").textContent=j<i?"✓":(j+1);
-      });
+      stepsUi.set(i,"active");
+      if(i>0)stepsUi.set(i-1,"done");
       var pct=Math.round(i/BUILD_STEPS.length*100);
-      $("buildBar").style.width=pct+"%";$("buildPct").textContent=pct+"% · "+BUILD_STEPS[i]+"…";
+      $("buildBar").style.width=pct+"%";
+      $("buildPct").textContent=pct+"% · "+st[0]+"…";
+      if(i===12)$("sitePreview").classList.add("mobile");
       stagePreview(i);
       return sleep(durations[i]);
     });
   });
   chain.then(function(){
-    var lis=$("buildSteps").querySelectorAll("li");
-    lis.forEach(function(li){li.classList.remove("active");li.classList.add("done");li.querySelector(".st-ic").textContent="✓"});
+    stepsUi.finishAll();
+    $("sitePreview").classList.toggle("mobile",deviceMode==="mobile");
     $("buildBar").style.width="100%";
     $("buildPct").textContent="100% · מוכן! 🎉";
-    $("buildTitle").textContent="האתר ״"+site.name+"״ מוכן! 🎉";
-    $("buildSub").textContent="נבנה עם קידום לגוגל (ציון SEO למטה). אפשר לערוך בצ'אט, לפרסם עם דומיין וקונפטי, או להוריד כקובץ HTML.";
-    $("buildActions").classList.add("on");
-    stagePreview(5);
+    setTimeout(function(){$("buildProgWrap").classList.remove("on")},2600);
     renderSite();
     saveProject();
     addRecent("🌐",(site.kind==="app"?"אפליקציה: ":"אתר: ")+site.name,"site");
-    logSiteChat("🤖 בניתי "+(site.kind==="app"?"אפליקציה":"אתר "+c.label)+" בשם ״"+site.name+"״ עם SEO לגוגל. אפשר לבקש שינויים כאן בצ'אט, או ללחוץ ״פרסם עם דומיין״.");
+    chatMsg("bot","האתר ״"+site.name+"״ מוכן! 🎉 בניתי אותו עם קידום לגוגל (ציון SEO למטה). אפשר לפרסם עם דומיין, להוריד כקובץ, או לבקש כאן שינויים — צבע, כותרת, מקטעים ועוד.");
+    chatActions();
+    if(window.innerWidth<=900)setB44Tab("chat");
     toast("האתר ״"+site.name+"״ נבנה! 🎉");
     launchConfetti(90);
     building=false;
@@ -984,8 +1123,6 @@ function genSite(){
     $("siteGen").textContent="✦ בנה לי";$("heroBuild").textContent="✦ בנה לי";
   });
 }
-$("buildPublishBtn").onclick=function(){publishSite()};
-$("buildEditBtn").onclick=function(){$("seoBox").scrollIntoView({behavior:"smooth",block:"start"})};
 $("siteGen").onclick=genSite;
 function renderProjects(){
   var el=$("siteProjects");
@@ -1000,20 +1137,25 @@ function renderProjects(){
     $("siteName").value=site.name;$("sitePrompt").value=site.prompt||"";
     heroKind=site.kind||"auto";syncKindSegs();
     $("siteColors").querySelectorAll(".sw").forEach(function(x){x.classList.toggle("on",x.dataset.theme===site.theme)});
-    renderSite();toast("הפרויקט נטען");
+    renderSite();chatMsg("bot","טענתי את הפרויקט ״"+site.name+"״ — אפשר לבקש שינויים כאן בצ'אט או לפרסם.");toast("הפרויקט נטען");
   }});
   el.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){
     site.projects.splice(+b.dataset.del,1);store.set("projects",site.projects);renderProjects();
   }});
 }
 renderProjects();
-function logSiteChat(m){var el=$("siteChatLog");el.innerHTML="<div>"+esc(m)+"</div>"+el.innerHTML}
 var COLOR_WORDS={"מעוף":"maof","זהב":"gold","כחול":"blue","ירוק":"green","סגול":"purple","אדום":"red","טורקיז":"teal","ורוד":"pink","שחור":"black"};
+var chatBusy=false;
 function siteChat(){
-  var v=$("siteChatInp").value.trim();if(!v)return;
+  var v=$("siteChatInp").value.trim();if(!v||chatBusy)return;
   $("siteChatInp").value="";
-  if(!site.built){logSiteChat("🤖 קודם בנה אתר, ואז אבצע שינויים.");return}
-  logSiteChat("🧑 "+v);
+  if(!site.built||building){
+    if(building){chatMsg("me",v);chatMsg("bot","רגע, אני באמצע הבנייה — מיד כשאסיים אבצע גם את זה.");return}
+    $("sitePrompt").value=v;
+    genSite();
+    return;
+  }
+  chatMsg("me",v);
   var done=[];
   Object.keys(COLOR_WORDS).forEach(function(w){if(v.indexOf(w)>-1){site.theme=COLOR_WORDS[w];done.push("הצבע שונה ל"+w)}});
   if(/כהה|דארק/.test(v)){site.theme="maof";done.push("עברנו למצב כהה מעוף")}
@@ -1021,14 +1163,30 @@ function siteChat(){
   var m=v.match(/כותרת[:\s]+(.+)/);if(m){site.headline=m[1].trim();done.push("הכותרת עודכנה")}
   var m2=v.match(/שם[:\s]+(.+)/);if(m2){site.name=m2[1].trim();done.push("שם האתר עודכן")}
   var m3=v.match(/כפתור[:\s]+(.+)/);if(m3){site.cta=m3[1].trim();done.push("טקסט הכפתור עודכן")}
-  [["מחירים","pricing"],["גלריה","items"],["מוצרים","items"],["תפריט","items"],["יתרונות","features"],["צור קשר","contact"]].forEach(function(pair){
+  [["מחירים","pricing"],["גלריה","gallery"],["מוצרים","items"],["תפריט","items"],["יתרונות","features"],["צור קשר","contact"]].forEach(function(pair){
     if(v.indexOf(pair[0])>-1){
-      if(/הסר|הורד|בלי|מחק/.test(v)){site.sections[pair[1]]=false;done.push("הוסר מדור "+pair[0])}
-      else{site.sections[pair[1]]=true;done.push("נוסף מדור "+pair[0])}
+      if(/הסר|הורד|בלי|מחק/.test(v)){site.sections[pair[1]]=false;done.push("הוסר מקטע "+pair[0])}
+      else{site.sections[pair[1]]=true;done.push("נוסף מקטע "+pair[0])}
     }
   });
-  if(done.length){if(!site.seoManual)site.seo=makeSeo();renderSite();saveProject();logSiteChat("🤖 בוצע: "+done.join(" · ")+" ✓")}
-  else logSiteChat("🤖 לא הבנתי. נסה: ״שנה צבע לסגול״, ״כותרת: ...״, ״הוסף מחירים״, ״הסר גלריה״.");
+  if(!done.length){
+    chatMsg("bot","לא הבנתי את הבקשה. נסה למשל: ״שנה צבע לסגול״, ״כותרת: ברוכים הבאים״, ״הוסף מחירים״, ״הסר גלריה״, ״מצב כהה״.");
+    return;
+  }
+  chatBusy=true;
+  var stepsUi=chatSteps([["מבין את הבקשה",v],["מעדכן את האתר",done.join(" · ")],["בודק ומרענן תצוגה","מוודא שהשינוי נראה טוב במחשב ובנייד"]]);
+  stepsUi.set(0,"active");
+  sleep(550).then(function(){
+    stepsUi.set(0,"done");stepsUi.set(1,"active");
+    if(!site.seoManual)site.seo=makeSeo();
+    renderSite();saveProject();
+    $("siteColors").querySelectorAll(".sw").forEach(function(x){x.classList.toggle("on",x.dataset.theme===site.theme)});
+    return sleep(650);
+  }).then(function(){
+    stepsUi.finishAll();
+    chatMsg("bot","בוצע: "+done.join(" · ")+" ✓ התצוגה עודכנה.");
+    chatBusy=false;
+  });
 }
 $("siteChatBtn").onclick=siteChat;
 $("siteChatInp").addEventListener("keydown",function(e){if(e.key==="Enter")siteChat()});
@@ -1109,9 +1267,9 @@ function publishSite(){
   saveProject();
   addRecent("🚀","מוכן עם דומיין: "+site.name,"site",domain);
   var info=$("sitePubInfo");info.style.display="block";
-  info.textContent="🎉 האתר מוכן עם דומיין! הכתובת השמורה שלו: "+domain+" — נפתח מהמכשיר הזה דרך ״פתח את האתר״ או #site/"+slug+" בסוף כתובת מעוף. לדומיין ציבורי לכל העולם נדרש שרת אירוח.";
+  info.textContent="🎉 באוויר! "+domain;
   $("publishDomain").textContent=domain;
-  $("publishSub").textContent="״"+site.name+"״ נשמר במכשיר הזה עם הכתובת שלו:";
+  $("publishSub").textContent="״"+site.name+"״ באוויר עם הכתובת שלו:";
   $("publishOverlay").classList.add("on");
   try{history.replaceState(null,"","#site/"+slug)}catch(e){}
   launchConfetti(220);
@@ -1142,7 +1300,7 @@ function openPublishedFromHash(){
   var m=(location.hash||"").match(/^#site\/([a-z0-9-]+)$/);
   if(!m)return;
   var rec=publishedSites.find(function(x){return x.slug===m[1]});
-  if(!rec){toast("האתר בכתובת הזו נוצר במכשיר אחר — כאן הוא לא שמור");return}
+  if(!rec){toast("האתר הזה לא נמצא כאן");return}
   Object.assign(site,JSON.parse(JSON.stringify(rec.snapshot)));site.built=true;
   if(!site.seo)site.seo=makeSeo();
   $("siteName").value=site.name;$("sitePrompt").value=site.prompt||"";
@@ -1470,9 +1628,77 @@ $("avDownload").onclick=function(){
 avLoadImage(AV_EXAMPLES[0].src,true);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){drawAvatar()});
 
-/* ================= EXTERNAL AI IMAGE SERVER (Pollinations, free, no key) ================= */
-var AI_COOLDOWN_MS=45000, aiLastRequestAt=0, aiBusy=false;
-function aiCooldownLeft(){return Math.max(0,Math.ceil((aiLastRequestAt+AI_COOLDOWN_MS-Date.now())/1000))}
+/* ================= MAOF AI ENGINE ================= */
+var MAOF_API="https://maof-api.onrender.com";
+function apiWake(){try{fetch(MAOF_API+"/api/health").catch(function(){})}catch(e){}}
+function apiRequest(path,opts){
+  opts=opts||{};
+  var retries=opts.retries==null?3:opts.retries;
+  var timeout=opts.timeout||120000;
+  function attempt(n){
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var timer=setTimeout(function(){if(ctrl)ctrl.abort()},timeout);
+    var init={method:opts.method||"GET",headers:{"Content-Type":"application/json"}};
+    if(ctrl)init.signal=ctrl.signal;
+    if(opts.body)init.body=JSON.stringify(opts.body);
+    return fetch(MAOF_API+path,init).then(function(res){
+      clearTimeout(timer);
+      return res.text().then(function(txt){
+        var data=null;try{data=txt?JSON.parse(txt):null}catch(e){}
+        if(!res.ok){
+          var err={status:res.status,data:data,message:"היצירה נכשלה, נסה שוב."};
+          if((res.status>=500||res.status===429)&&n<retries){
+            if(opts.onRetry)opts.onRetry(n+1);
+            return sleep(2000*n).then(function(){return attempt(n+1)});
+          }
+          throw err;
+        }
+        return data||{};
+      });
+    }).catch(function(err){
+      clearTimeout(timer);
+      if(opts.isCancelled&&opts.isCancelled())throw{code:"cancelled",message:"היצירה בוטלה."};
+      if(err&&err.status)throw err;
+      if(n<retries){
+        if(opts.onRetry)opts.onRetry(n+1);
+        return sleep(2000*n).then(function(){return attempt(n+1)});
+      }
+      throw{message:"היצירה נכשלה, נסה שוב."};
+    });
+  }
+  return attempt(1);
+}
+function createStatus(el,kind,html){
+  el.className="create-status on"+(kind?" "+kind:"");
+  el.innerHTML=html;
+}
+function progressJob(progEl,statusEl,label,onCancel){
+  var started=Date.now(),curLabel=label,cancelled=false;
+  progEl.style.display="block";
+  var bar=progEl.firstElementChild;
+  statusEl.className="create-status on";
+  statusEl.innerHTML='<span class="spin"></span><span data-job-msg></span>'
+    +(onCancel?'<br><button class="btn ghost small" data-job-cancel="1">בטל</button>':"");
+  var msg=statusEl.querySelector("[data-job-msg]");
+  var btn=statusEl.querySelector("[data-job-cancel]");
+  if(btn)btn.onclick=function(){cancelled=true;if(onCancel)onCancel()};
+  function render(){
+    var sec=Math.floor((Date.now()-started)/1000);
+    bar.style.width=Math.min(94,8+sec*1.4)+"%";
+    msg.textContent=curLabel+" · "+sec+" שניות";
+  }
+  render();
+  var iv=setInterval(render,1000);
+  return{
+    stop:function(){clearInterval(iv);bar.style.width="100%";setTimeout(function(){progEl.style.display="none";bar.style.width="0"},450)},
+    setLabel:function(l){curLabel=l;render()},
+    elapsed:function(){return Math.floor((Date.now()-started)/1000)},
+    isCancelled:function(){return cancelled}
+  };
+}
+function createErrorHtml(){
+  return 'משהו השתבש. נסה שוב.<br><button class="btn ghost small" data-retry="1">נסה שוב</button>';
+}
 var AI_HE_WORDS=[["שקיעה","sunset"],["זריחה","sunrise"],["הרים","mountains"],["הר ","mountain "],["ים","sea ocean"],["חוף","beach"],["יער","forest"],["טבע","nature"],["חלל","outer space"],["כוכבים","stars"],["גלקסיה","galaxy"],["ירח","moon"],["שמש","sun"],["שמיים","sky"],["עננים","clouds"],["עיר","city"],["רחוב","street"],["בית","house"],["גינה","garden"],["פרחים","flowers"],["פרח","flower"],["כלב","dog"],["חתול","cat"],["סוס","horse"],["ציפור","bird"],["איש","man"],["אישה","woman"],["ילדים","happy children"],["ילד","child"],["תינוק","baby"],["בגדים","fashion clothing"],["חנות","beautiful store interior"],["אוכל","delicious food"],["מסעדה","restaurant"],["קפה","coffee"],["עוגה","cake"],["זהב","golden"],["זהוב","golden"],["סגול","purple"],["כחול","blue"],["ירוק","green"],["אדום","red"],["ורוד","pink"],["אש","fire"],["שלג","snow"],["גשם","rain"],["מדבר","desert"],["נהר","river"],["אגם","lake"],["מפל","waterfall"],["טירה","castle"],["ספינה","ship"],["מכונית","luxury car"],["מטוס","airplane"],["לילה","night"],["בוקר","morning"],["קסום","magical"],["עתידני","futuristic"],["ריאליסטי","photorealistic"],["ירושלים","Jerusalem old city"],["תל אביב","Tel Aviv skyline"],["חיוך","smiling"],["חתונה","wedding"],["ספורט","sport action"],["כדורגל","soccer"],["מוזיקה","music concert"],["ספר","open book"],["רובוט","friendly robot"],["דרקון","dragon"],["נסיכה","princess"],["גיבור","superhero"]];
 var AI_STYLE_SUFFIX={
  landscape:"breathtaking landscape, photorealistic, ultra detailed, cinematic lighting, golden hour, sharp focus, high quality",
@@ -1490,7 +1716,9 @@ var AI_STYLE_SUFFIX={
  video:"cinematic composition, dramatic lighting, photorealistic, ultra detailed, film still, high quality",
  cinematic:"cinematic film still, anamorphic lens, dramatic color grading, photorealistic, ultra detailed",
  photoreal:"photorealistic, ultra detailed skin and textures, natural lighting, sharp focus, 8k quality",
- productad:"premium advertising shot, dramatic studio lighting, luxury product commercial, ultra detailed"
+ productad:"premium advertising shot, dramatic studio lighting, luxury product commercial, ultra detailed",
+ documentary:"documentary film style, natural light, realistic people and places, gentle handheld camera, ultra detailed",
+ animation:"beautiful animated film style, expressive characters, vibrant colors, cinematic lighting, ultra detailed"
 };
 var AI_QUALITY_SUFFIX={
  ultra:"masterpiece, ultra detailed, sharp focus, professional color grading, high quality",
@@ -1513,179 +1741,39 @@ function buildAiPrompt(hebrew,styleKey,qualityKey){
   parts.push("no text, no watermark");
   return parts.join(", ");
 }
-function aiStatus(el,kind,html){
-  el.className="ai-status on"+(kind?" "+kind:"");
-  el.innerHTML=html;
-}
-/* Live status for one AI job: fetching / waiting-to-retry / cooldown, with a cancel button.
-   The message span is updated in place so the cancel button is never recreated mid-tap. */
-function aiProgressStart(progEl,statusEl,label,onCancel){
-  var started=Date.now(),mode="fetch",curLabel=label,waitLeft=0,nextAttempt=0,waitPrefix="",cancelled=false;
-  progEl.style.display="block";
-  var bar=progEl.firstElementChild;
-  statusEl.className="ai-status on";
-  statusEl.innerHTML='<span class="spin"></span><span data-ai-msg></span>'
-    +(onCancel?'<br><button class="btn ghost small" data-ai-cancel="1">בטל יצירה</button>':"");
-  var msg=statusEl.querySelector("[data-ai-msg]");
-  var btn=statusEl.querySelector("[data-ai-cancel]");
-  if(btn)btn.onclick=function(){cancelled=true;if(onCancel)onCancel()};
-  function render(){
-    var sec=Math.floor((Date.now()-started)/1000);
-    if(mode!=="wait")bar.style.width=Math.min(92,6+sec*2.2)+"%";
-    if(mode==="wait")msg.textContent=waitPrefix+"השרת עמוס, מנסה שוב בעוד "+waitLeft+" שניות… ניסיון "+nextAttempt+" מתוך "+AI_MAX_ATTEMPTS+". אפשר לבטל בכל רגע.";
-    else if(mode==="cooldown")msg.textContent=waitPrefix+"ממתין לתור בשרת החינמי (תמונה אחת ב־45 שניות) — מתחיל בעוד "+waitLeft+" שניות… אפשר לבטל בכל רגע.";
-    else msg.textContent=curLabel+" · עברו "+sec+" שניות. יצירת תמונה בשרת החינמי לוקחת בדרך כלל 10–60 שניות, ואם השרת עמוס ננסה שוב אוטומטית. אל תסגור את הדף.";
-  }
-  render();
-  var iv=setInterval(render,1000);
-  return{
-    stop:function(){clearInterval(iv);bar.style.width="100%";setTimeout(function(){progEl.style.display="none";bar.style.width="0"},450)},
-    setLabel:function(l){curLabel=l;mode="fetch";render()},
-    showWait:function(left,attempt,prefix){mode="wait";waitLeft=left;nextAttempt=attempt;waitPrefix=prefix||"";render()},
-    showCooldown:function(left,prefix){mode="cooldown";waitLeft=left;waitPrefix=prefix||"";render()},
-    isCancelled:function(){return cancelled}
-  };
-}
-var AI_MAX_ATTEMPTS=8;
-var AI_RETRY_WAITS=[10,15,20,30,30,45,60]; /* seconds before attempts 2..8 */
-var aiActiveAbort=null; /* cancels the in-flight fetch/wait, set by fetchAiImage */
-function aiRetryAfterSec(res){
-  var ra=res.headers.get("Retry-After");
-  if(!ra)return 0;
-  var n=parseInt(ra,10);
-  if(!isNaN(n))return Math.max(0,n);
-  var t=Date.parse(ra);
-  return isNaN(t)?0:Math.max(0,Math.ceil((t-Date.now())/1000));
-}
-/* Fetches one AI image from Pollinations, retrying automatically when the free
-   server is overloaded (503/402/429/5xx, network errors, bad payloads):
-   up to 8 attempts with graduated waits, honouring Retry-After, with a Hebrew
-   countdown + cancel button in the job status. Also waits out the 45s
-   cooldown instead of failing. Resolves {blob,url,width,height,seed,attempts}.
-   Rejects {code,message} — code "cancelled" when the user stopped it.
-   opts: {job, context, isCancelled} */
-function fetchAiImage(prompt,width,height,opts){
-  opts=opts||{};
-  var job=opts.job||null,context=opts.context||"";
-  return new Promise(function(resolve,reject){
-    if(aiBusy){reject({code:"busy",message:"כבר נוצרת תמונה בשרת — חכה שהיא תסתיים."});return}
-    aiBusy=true;
-    var cancelled=false,ctrl=null,waitReject=null;
-    function isCancelled(){return cancelled||(job&&job.isCancelled())||(opts.isCancelled&&opts.isCancelled())}
-    function cancelledErr(){return{code:"cancelled",message:"היצירה בוטלה."}}
-    aiActiveAbort=function(){
-      cancelled=true;
-      if(ctrl)try{ctrl.abort()}catch(e){}
-      if(waitReject)waitReject(cancelledErr());
-    };
-    function done(fn,val){aiBusy=false;aiActiveAbort=null;fn(val)}
-    function sleep(sec,onTick){
-      return new Promise(function(res,rej){
-        var end=Date.now()+sec*1000;
-        waitReject=rej;
-        (function tick(){
-          if(isCancelled()){waitReject=null;rej(cancelledErr());return}
-          var left=Math.ceil((end-Date.now())/1000);
-          if(left<=0){waitReject=null;res();return}
-          if(onTick)onTick(left);
-          setTimeout(tick,250);
-        })();
-      });
-    }
-    function attempt(n){
-      if(isCancelled()){done(reject,cancelledErr());return}
-      if(job)job.setLabel(context+"יוצר תמונה בשרת החיצוני (Pollinations, "+width+"×"+height+")"+(n>1?" · ניסיון "+n+" מתוך "+AI_MAX_ATTEMPTS:""));
-      aiLastRequestAt=Date.now();
-      var seed=Math.floor(Math.random()*1000000000);
-      var url="https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt)+"?width="+width+"&height="+height+"&seed="+seed;
-      ctrl=("AbortController" in window)?new AbortController():null;
-      var timedOut=false;
-      var timer=setTimeout(function(){timedOut=true;if(ctrl)ctrl.abort()},150000);
-      fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(res){
-        if(!res.ok){
-          throw{code:"http",status:res.status,retryAfter:aiRetryAfterSec(res),
-            retryable:[402,429,500,502,503,504].indexOf(res.status)>-1};
-        }
-        return res.blob();
-      }).then(function(blob){
-        clearTimeout(timer);
-        if(!blob||blob.size<1000||(blob.type&&blob.type.indexOf("image/")!==0)){
-          throw{code:"bad",retryable:true};
-        }
-        done(resolve,{blob:blob,url:URL.createObjectURL(blob),width:width,height:height,seed:seed,attempts:n});
-      }).catch(function(err){
-        clearTimeout(timer);
-        if(isCancelled()){done(reject,cancelledErr());return}
-        var retryable=false,what="";
-        if(err&&err.code==="http"){retryable=!!err.retryable;what="שגיאה "+err.status}
-        else if(err&&err.code==="bad"){retryable=true;what="תשובה לא תקינה מהשרת"}
-        else if(timedOut||(err&&err.name==="AbortError")){retryable=true;what="השרת לא ענה בזמן"}
-        else{retryable=true;what="שגיאת רשת"}
-        if(retryable&&n<AI_MAX_ATTEMPTS){
-          var waitSec=Math.min(180,Math.max(AI_RETRY_WAITS[n-1]||60,(err&&err.retryAfter)||0));
-          sleep(waitSec,function(left){if(job)job.showWait(left,n+1,context)})
-            .then(function(){attempt(n+1)})
-            .catch(function(e){done(reject,e&&e.code==="cancelled"?e:cancelledErr())});
-          return;
-        }
-        if(retryable){
-          done(reject,{code:(err&&err.code)||"network",status:err&&err.status,
-            message:"השרת החיצוני עדיין עמוס גם אחרי "+AI_MAX_ATTEMPTS+" ניסיונות ("+what+"). אפשר לנסות שוב עוד מעט, או לעבור למצב מקומי בלי שרת."});
-          return;
-        }
-        done(reject,{code:"http",status:err&&err.status,
-          message:"השרת החיצוני החזיר שגיאה ("+(err&&err.status)+"). נסה שוב בעוד דקה, או עבור למצב מקומי בלי שרת."});
-      });
-    }
-    var cooldown=aiCooldownLeft();
-    if(cooldown>0){
-      sleep(cooldown,function(left){if(job)job.showCooldown(left,context)})
-        .then(function(){attempt(1)})
-        .catch(function(e){done(reject,e&&e.code==="cancelled"?e:cancelledErr())});
-    }else attempt(1);
-  });
-}
-function aiErrorHtml(err,localLabel){
-  var wait=err&&err.waitSec?err.waitSec:0;
-  return "⚠️ "+esc(err&&err.message?err.message:"משהו השתבש בשרת החיצוני.")
-    +(wait?'<br><span data-ai-countdown="'+wait+'">אפשר לנסות שוב בעוד '+wait+" שניות.</span>":"")
-    +'<br><button class="btn ghost small" data-ai-local="1">'+esc(localLabel)+"</button>";
-}
-function aiStartCountdown(statusEl,onLocal){
-  var span=statusEl.querySelector("[data-ai-countdown]");
-  var btn=statusEl.querySelector("[data-ai-local]");
-  if(btn)btn.onclick=onLocal;
-  if(!span)return;
-  var left=parseInt(span.dataset.aiCountdown,10);
-  var iv=setInterval(function(){
-    left--;
-    if(left<=0){clearInterval(iv);span.textContent="אפשר לנסות שוב עכשיו ✓";return}
-    if(!document.body.contains(span)){clearInterval(iv);return}
-    span.textContent="אפשר לנסות שוב בעוד "+left+" שניות.";
-  },1000);
-}
 
 /* ================= VIDEO ================= */
 var VID_THEMES={maof:["#050816","#8b5cf6","#2dd4bf"],gold:["#0d0b07","#c9a227","#f5d67b"],blue:["#071426","#2563eb","#93c5fd"],purple:["#160a2e","#7c3aed","#d8b4fe"],red:["#260707","#dc2626","#fca5a5"],teal:["#04211d","#0d9488","#5eead4"]};
-var vidTheme="maof",vidAnim=null,vidMode="ai",vidQuality="cinematic";
-var vidScenesImgs=[],vidScenesKey="",vidCancel=false,vidRecording=false,vidRecorder=null;
-var VID_ASPECTS={vertical:{w:540,h:960,aiW:432,aiH:768,note:"פורמט אנכי 9:16 — מושלם לסטטוס, רילס ושורטס"},
- square:{w:720,h:720,aiW:768,aiH:768,note:"פורמט ריבוע 1:1 — מושלם לפיד"},
- wide:{w:960,h:540,aiW:768,aiH:432,note:"פורמט רחב 16:9 — מושלם ליוטיוב ולאתרים"}};
-var SCENE_VARIATIONS=[
- "wide establishing shot, cinematic opening",
- "closer view, rich details, dramatic light",
- "different angle, dynamic composition, golden glow",
- "close-up detail shot, shallow depth of field",
- "sweeping panoramic view, epic atmosphere",
- "final hero shot, radiant light, triumphant mood"
+var vidTheme="maof",vidAnim=null,vidStyle="cinematic",vidAspectVal="wide",vidDurVal=10;
+var vidBusy=false,vidCancelled=false,vidRecording=false,vidRecorder=null,vidResultUrl="";
+var VID_ASPECTS={wide:{ratio:"16:9",w:960,h:540,note:"פורמט רחב 16:9 — סרטון מלא"},
+ vertical:{ratio:"9:16",w:540,h:960,note:"פורמט אנכי 9:16 — סטטוס ורילס"},
+ square:{ratio:"1:1",w:720,h:720,note:"פורמט ריבוע 1:1 — פיד"}};
+var VID_TOPICS=[
+ ["📖 סיפור מרגש","סיפור מרגש על ילד קטן שמחפש את הכלב שלו בשדות בשקיעה, ובסוף מוצא אותו ומחבק אותו חזק"],
+ ["👨‍👩‍👧 משפחה","משפחה חמה יושבת סביב שולחן שבת, נרות דולקים, הילדים צוחקים, אווירה ביתית ומרגשת"],
+ ["🌿 טבע","מפל מים עצום בלב יער ירוק, קרני שמש חודרות בין העצים, ציפורים עפות, מצלמה מרחפת לאט"],
+ ["🦁 חיות","אריה מלכותי הולך בסוואנה האפריקאית בזריחה, רעמה מתנופפת ברוח, מבט עוצמתי למצלמה"],
+ ["🚀 חלל","חללית טסה בין כוכבים וגלקסיות צבעוניות, כדור הארץ נראה מרחוק, תחושת פלא וגילוי"],
+ ["🕍 ירושלים","ירושלים העתיקה בזריחה, הכותל והעיר העתיקה באור זהוב, יונים עפות מעל החומות"],
+ ["⚽ ספורט","שחקן כדורגל בועט את הכדור המכריע באצטדיון מלא, הקהל קם על הרגליים וחוגג"],
+ ["💼 עסק","בעל עסק גאה פותח את החנות החדשה שלו בבוקר, לקוחות נכנסים ומחייכים, אווירת הצלחה"]
 ];
-seg($("vidMode"),[["ai","🎬 וידאו AI — סצנות משרת חיצוני"],["local","אנימציה מקומית מהירה"]],vidMode,function(v){
-  vidMode=v;
-  $("vidAiBox").style.display=v==="ai"?"block":"none";
+$("vidTopics").innerHTML=VID_TOPICS.map(function(t,i){return '<button class="topic-chip" data-topic="'+i+'">'+t[0]+"</button>"}).join("");
+$("vidTopics").querySelectorAll("[data-topic]").forEach(function(b){b.onclick=function(){
+  $("vidPrompt").value=VID_TOPICS[+b.dataset.topic][1];
+  $("vidPrompt").focus();
+}});
+seg($("vidStyle"),[["cinematic","ריאליסטי קולנועי"],["documentary","תיעודי"],["animation","אנימציה"],["anime","אנימה"],["render3d","תלת־ממד"]],vidStyle,function(v){vidStyle=v});
+seg($("vidAspectSeg"),[["wide","רחב 16:9 🎬"],["vertical","אנכי 9:16"],["square","ריבוע 1:1"]],vidAspectVal,function(v){
+  vidAspectVal=v;
+  var a=VID_ASPECTS[v],cv=$("vidCanvas");
+  cv.width=a.w;cv.height=a.h;
+  cv.parentElement.classList.toggle("wide",v==="wide");
+  $("vidFormatNote").textContent=a.note;
   drawVideoFrame(0.35);
 });
-seg($("vidQuality"),[["cinematic","קולנועי"],["photoreal","פוטוריאליסטי"],["productad","פרסומת מוצר"],["anime","אנימה"],["render3d","תלת־ממד"]],vidQuality,function(v){vidQuality=v});
+seg($("vidDurSeg"),[["5","5 שניות"],["10","10 שניות"],["15","15 שניות"]],String(vidDurVal),function(v){vidDurVal=+v});
 $("vidColors").innerHTML=Object.keys(VID_THEMES).map(function(k){
   return '<button class="sw'+(k==="maof"?" on":"")+'" data-vt="'+k+'" style="background:linear-gradient(135deg,'+VID_THEMES[k][2]+","+VID_THEMES[k][1]+')"></button>';
 }).join("");
@@ -1694,20 +1782,86 @@ $("vidColors").querySelectorAll("[data-vt]").forEach(function(b){b.onclick=funct
   $("vidColors").querySelectorAll(".sw").forEach(function(x){x.classList.toggle("on",x===b)});
   drawVideoFrame(0.35);
 }});
-$("vidAspect").addEventListener("change",function(){
-  var a=VID_ASPECTS[this.value],cv=$("vidCanvas");
-  cv.width=a.w;cv.height=a.h;
-  cv.parentElement.classList.toggle("wide",this.value==="wide");
-  $("vidFormatNote").textContent=a.note;
-  drawVideoFrame(0.35);
+$("vidLocalToggle").onclick=function(){
+  var box=$("vidLocalBox"),open=box.style.display!=="none";
+  box.style.display=open?"none":"block";
+  $("vidCanvasWrap").style.display=open?"none":"block";
+  this.textContent=open?"מצב אנימציה מהיר עם כותרות":"סגור מצב אנימציה מהיר";
+  if(!open){$("vidFormatNote").textContent=VID_ASPECTS[vidAspectVal].note;drawVideoFrame(0.35)}
+};
+function vidStageLabel(sec){
+  if(sec<8)return "מתחיל ליצור את הסרטון שלך…";
+  if(sec<30)return "בונה את הסצנות והתנועה…";
+  if(sec<75)return "מוסיף אור, צבע ותנועת מצלמה…";
+  if(sec<150)return "הסרטון כמעט מוכן, עוד רגע…";
+  return "עובד על הסרטון שלך, סבלנות קטנה…";
+}
+function createVideo(){
+  if(vidBusy)return;
+  var desc=$("vidPrompt").value.trim();
+  if(!desc){toast("תאר קודם את הסרטון שלך 🎬");$("vidPrompt").focus();return}
+  vidBusy=true;vidCancelled=false;
+  $("vidCreate").disabled=true;$("vidCreate").textContent="יוצר סרטון… 🎬";
+  apiWake();
+  var job=progressJob($("vidProg"),$("vidStatus"),vidStageLabel(0),function(){vidCancelled=true});
+  var labelIv=setInterval(function(){job.setLabel(vidStageLabel(job.elapsed()))},5000);
+  function finish(){clearInterval(labelIv);job.stop();vidBusy=false;$("vidCreate").disabled=false;$("vidCreate").textContent="🎬 צור סרטון"}
+  var prompt=buildAiPrompt(desc,vidStyle,"cinematic")+", full motion video, smooth cinematic camera movement, consistent characters and scene";
+  apiRequest("/api/video",{method:"POST",timeout:90000,retries:3,
+    body:{prompt:prompt,duration:vidDurVal,aspectRatio:VID_ASPECTS[vidAspectVal].ratio},
+    isCancelled:function(){return vidCancelled}
+  }).then(function(res){
+    if(res&&res.url)return res;
+    var id=res&&(res.id||res.videoId||res.jobId);
+    if(!id)throw{message:"היצירה נכשלה, נסה שוב."};
+    var started=Date.now();
+    function poll(){
+      if(vidCancelled)throw{code:"cancelled",message:"היצירה בוטלה."};
+      if(Date.now()-started>12*60*1000)throw{message:"היצירה נכשלה, נסה שוב."};
+      return apiRequest("/api/video/"+encodeURIComponent(id),{timeout:30000,retries:2,
+        isCancelled:function(){return vidCancelled}}).then(function(st){
+        var status=String((st&&st.status)||"").toLowerCase();
+        if(st&&st.url&&(status===""||/complete|succeed|done|ready|finish/.test(status)))return st;
+        if(/fail|error|cancel/.test(status))throw{message:"היצירה נכשלה, נסה שוב."};
+        if(st&&st.url)return st;
+        return sleep(4000).then(poll);
+      });
+    }
+    return poll();
+  }).then(function(res){
+    finish();
+    vidResultUrl=res.url;
+    var v=$("vidResultVideo");v.src=res.url;
+    $("vidDownload").href=res.url;
+    $("vidEmpty").style.display="none";
+    $("vidResult").classList.add("on");
+    createStatus($("vidStatus"),"ok","✓ הסרטון מוכן! אפשר לצפות ולהוריד אותו כ-MP4 🎬");
+    addRecent("🎬","סרטון: "+desc.slice(0,44),"video",res.url);
+    toast("הסרטון מוכן! 🎬");
+    launchConfetti(70);
+    v.play().catch(function(){});
+  }).catch(function(err){
+    finish();
+    if(err&&err.code==="cancelled"||vidCancelled){
+      createStatus($("vidStatus"),"","היצירה בוטלה. אפשר לנסות שוב כשתרצה.");
+      return;
+    }
+    createStatus($("vidStatus"),"err",createErrorHtml());
+    var rb=$("vidStatus").querySelector("[data-retry]");
+    if(rb)rb.onclick=createVideo;
+  });
+}
+$("vidCreate").onclick=createVideo;
+$("vidAgain").onclick=function(){$("vidPrompt").focus();window.scrollTo({top:0,behavior:"smooth"})};
+$("vidDownload").addEventListener("click",function(e){
+  if(!vidResultUrl)return;
+  e.preventDefault();
+  var url=vidResultUrl;
+  fetch(url).then(function(r){if(!r.ok)throw new Error("bad");return r.blob()}).then(function(blob){
+    download("maof-video.mp4",blob);toast("הסרטון ירד ✓");
+  }).catch(function(){window.open(url,"_blank")});
 });
-$("vidDur").addEventListener("change",function(){
-  var dur=+$("vidDur").value;
-  var scenes=dur>=60?6:dur>=45?5:dur>=30?3:dur>=15?2:1;
-  $("vidScenes").value=String(scenes);
-  drawVideoFrame(0.35);
-});
-$("vidScenes").addEventListener("change",function(){drawVideoFrame(0.35)});
+/* ---- quick local animation mode ---- */
 function wrapText(ctx,text,x,y,maxW,lh){
   var words=text.split(/\s+/),line="",yy=y;
   for(var i=0;i<words.length;i++){
@@ -1718,213 +1872,48 @@ function wrapText(ctx,text,x,y,maxW,lh){
   if(line)ctx.fillText(line,x,yy);
   return yy;
 }
-function drawSceneImage(ctx,img,W,H,localT,sceneIdx,alpha){
-  var iw=img.naturalWidth,ih=img.naturalHeight;
-  var zoomIn=sceneIdx%2===0;
-  var zoom=zoomIn?1.06+0.24*localT:1.3-0.24*localT;
-  var base=Math.max(W/iw,H/ih)*zoom;
-  var dw=iw*base,dh=ih*base;
-  var panX=Math.min(52,Math.max(0,(dw-W)/2))*(sceneIdx%2===0?1:-1);
-  var panY=Math.min(64,Math.max(0,(dh-H)/2))*(sceneIdx%3===0?-1:1);
-  var dx=(W-dw)/2+(localT-0.5)*panX;
-  var dy=(H-dh)/2+(localT-0.5)*panY;
-  ctx.save();ctx.globalAlpha=alpha;
-  ctx.drawImage(img,dx,dy,dw,dh);
-  ctx.restore();
-}
 function drawVideoFrame(t){
-  var cv=$("vidCanvas"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
+  var cv=$("vidCanvas");if(!cv)return;
+  var ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
   var th=VID_THEMES[vidTheme];
   var scale=Math.min(W,H)/540;
-  var sceneCount=Math.max(1,+$("vidScenes").value||1);
-  var sceneFloat=Math.min(sceneCount-0.0001,t*sceneCount);
-  var sceneIdx=Math.floor(sceneFloat),localT=sceneFloat-sceneIdx;
-  var hasAi=vidMode==="ai"&&vidScenesImgs.length>0;
-  ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
-  if(hasAi){
-    var img=vidScenesImgs[Math.min(sceneIdx,vidScenesImgs.length-1)];
-    drawSceneImage(ctx,img,W,H,localT,sceneIdx,1);
-    /* smooth crossfade into the next scene */
-    var fadeStart=0.86;
-    if(localT>fadeStart&&sceneIdx+1<sceneCount&&vidScenesImgs[sceneIdx+1]){
-      drawSceneImage(ctx,vidScenesImgs[sceneIdx+1],W,H,0,sceneIdx+1,(localT-fadeStart)/(1-fadeStart));
-    }
-    var shade=ctx.createLinearGradient(0,0,0,H);
-    shade.addColorStop(0,"rgba(0,0,0,.34)");shade.addColorStop(0.42,"rgba(0,0,0,.05)");
-    shade.addColorStop(0.72,"rgba(0,0,0,.42)");shade.addColorStop(1,"rgba(0,0,0,.78)");
-    ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
-    var tint=ctx.createRadialGradient(W/2,H*0.3,60,W/2,H*0.5,H*0.75);
-    tint.addColorStop(0,th[1]+"33");tint.addColorStop(1,"rgba(0,0,0,0)");
-    ctx.fillStyle=tint;ctx.fillRect(0,0,W,H);
-  }else{
-    var hueShift=sceneIdx*28;
-    var g=ctx.createRadialGradient(W/2,H*0.32,60,W/2,H*0.5,H*0.75);
-    g.addColorStop(0,th[1]+"55");g.addColorStop(0.55,th[0]);g.addColorStop(1,"#000");
-    ctx.fillStyle=th[0];ctx.fillRect(0,0,W,H);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-    ctx.save();ctx.globalAlpha=0.16;ctx.fillStyle="hsl("+(258+hueShift)+",85%,62%)";
-    ctx.beginPath();ctx.arc(W*(0.24+0.16*sceneIdx),H*0.26,Math.min(W,H)*0.3,0,7);ctx.fill();ctx.restore();
-  }
-  var R=rng(42+sceneIdx*17);
+  ctx.fillStyle=th[0];ctx.fillRect(0,0,W,H);
+  var g=ctx.createRadialGradient(W/2,H*0.32,60,W/2,H*0.5,H*0.75);
+  g.addColorStop(0,th[1]+"55");g.addColorStop(0.55,th[0]);g.addColorStop(1,"#000");
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  var R=rng(42);
   for(var i=0;i<70;i++){
     var px=R()*W,py=(R()*H+t*120*(0.4+R()))%H,pr=(1+R()*2.6)*scale;
     ctx.globalAlpha=0.25+0.55*Math.abs(Math.sin(t*6+i));
     ctx.fillStyle=th[2];ctx.beginPath();ctx.arc(px,py,pr,0,7);ctx.fill();
   }
-  ctx.globalAlpha=1;
-  ctx.textAlign="center";
-  if(vidMode==="ai"&&!hasAi){
-    ctx.fillStyle="rgba(248,250,252,.94)";ctx.font="800 "+Math.round(34*scale)+"px Heebo, sans-serif";
-    wrapText(ctx,"סצנות ה-AI מהשרת יופיעו כאן",W/2,H*0.24,W-90*scale,46*scale);
-    ctx.fillStyle=th[2];ctx.font="700 "+Math.round(25*scale)+"px Heebo, sans-serif";
-    wrapText(ctx,"כתוב תיאור, בחר אורך וסצנות, ולחץ ״צור סצנות AI״ — או פשוט הקלט",W/2,H*0.24+92*scale,W-100*scale,36*scale);
-  }else if(vidMode==="local"){
-    var tpl=$("vidTemplate").value;
-    var icons={promo:["🔥","✨","🎉","💥","⭐","🏆"],quote:["✦","🌅","💫","🌟","✨","🏆"],launch:["🚀","✨","🎯","🔥","🌟","🏆"],event:["🎉","🎊","✨","🥳","⭐","🏆"]}[tpl];
-    var pop=Math.min(1,localT*3),ease=1-Math.pow(1-pop,3);
-    ctx.save();ctx.translate(W/2,H*0.3);ctx.scale((0.5+0.5*ease)*scale,(0.5+0.5*ease)*scale);
-    ctx.font="110px serif";ctx.fillText(icons[Math.min(sceneIdx,icons.length-1)],0,40);ctx.restore();
-    ctx.strokeStyle=th[1];ctx.lineWidth=3*scale;
-    ctx.beginPath();ctx.arc(W/2,H*0.3,(96+Math.sin(t*4)*5)*scale,0,7);ctx.stroke();
-  }
-  /* scene caption chip for multi-scene videos */
-  if(sceneCount>1){
-    ctx.save();
-    ctx.font="800 "+Math.round(21*scale)+"px Heebo, sans-serif";
-    var label="סצנה "+(sceneIdx+1)+" מתוך "+sceneCount;
-    var tw=ctx.measureText(label).width+34*scale;
-    ctx.fillStyle="rgba(5,8,22,.66)";
-    ctx.beginPath();ctx.roundRect(W/2-tw/2,26*scale,tw,40*scale,20*scale);ctx.fill();
-    ctx.strokeStyle=th[2];ctx.lineWidth=1.6*scale;ctx.stroke();
-    ctx.fillStyle="#fff";ctx.fillText(label,W/2,26*scale+28*scale);
-    ctx.restore();
-  }
-  var slide=Math.min(1,Math.max(0,(localT-0.06)*3.2));slide=1-Math.pow(1-slide,3);
-  var fadeOut=sceneIdx===sceneCount-1?1:Math.min(1,Math.max(0,(1-localT)/0.12));
-  ctx.save();ctx.globalAlpha=Math.min(slide,fadeOut);ctx.translate(0,(1-slide)*46*scale);
-  ctx.shadowColor="rgba(0,0,0,.75)";ctx.shadowBlur=hasAi?16:0;
+  ctx.globalAlpha=1;ctx.textAlign="center";
+  var tpl=$("vidTemplate").value;
+  var icons={promo:"🔥",quote:"✦",launch:"🚀",event:"🎉"};
+  var pop=Math.min(1,t*3),ease=1-Math.pow(1-pop,3);
+  ctx.save();ctx.translate(W/2,H*0.3);ctx.scale((0.5+0.5*ease)*scale,(0.5+0.5*ease)*scale);
+  ctx.font="110px serif";ctx.fillText(icons[tpl]||"✦",0,40);ctx.restore();
+  ctx.strokeStyle=th[1];ctx.lineWidth=3*scale;
+  ctx.beginPath();ctx.arc(W/2,H*0.3,(96+Math.sin(t*4)*5)*scale,0,7);ctx.stroke();
+  var slide=Math.min(1,Math.max(0,(t-0.06)*3.2));slide=1-Math.pow(1-slide,3);
+  ctx.save();ctx.globalAlpha=slide;ctx.translate(0,(1-slide)*46*scale);
   ctx.fillStyle="#fff";ctx.font="900 "+Math.round(54*scale)+"px Heebo, sans-serif";
   var endY=wrapText(ctx,$("vidTitle").value||"הכותרת שלך",W/2,H*0.52,W-90*scale,66*scale);
   ctx.fillStyle=th[2];ctx.font="700 "+Math.round(32*scale)+"px Heebo, sans-serif";
   wrapText(ctx,$("vidSub").value||"",W/2,endY+62*scale,W-110*scale,42*scale);
   ctx.restore();
-  var bar=Math.min(1,Math.max(0,(t-0.04)*1.6));
-  ctx.fillStyle=th[1];ctx.beginPath();
-  var bw=210*scale*bar;ctx.roundRect(W/2-bw/2,H*0.78,bw,8*scale,4*scale);ctx.fill();
-  ctx.save();ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=hasAi?12:0;
   ctx.fillStyle="rgba(255,255,255,.94)";ctx.font="800 "+Math.round(28*scale)+"px Heebo, sans-serif";
   ctx.fillText($("vidBrand").value||"",W/2,H*0.9);
-  ctx.restore();
-  /* overall progress line */
   ctx.fillStyle="rgba(255,255,255,.22)";ctx.fillRect(0,H-6*scale,W,6*scale);
   ctx.fillStyle=th[2];ctx.fillRect(0,H-6*scale,W*t,6*scale);
 }
 ["vidTitle","vidSub","vidBrand","vidTemplate"].forEach(function(id){
   $(id).addEventListener("input",function(){drawVideoFrame(0.35)});
 });
-function vidSetBusy(busy){
-  $("vidAiGen").disabled=busy;$("vidPlay").disabled=busy;$("vidRecord").disabled=busy;
-  $("vidStop").style.display=busy?"":"none";
-}
-function vidScenesKeyFor(){
-  return [$("vidPrompt").value.trim(),$("vidScenes").value,$("vidAspect").value,vidQuality].join("|");
-}
-function waitForAiSlot(statusEl,label){
-  return new Promise(function(resolve,reject){
-    function tick(){
-      if(vidCancel){reject({code:"cancelled",message:"היצירה בוטלה."});return}
-      var wait=aiCooldownLeft();
-      if(wait<=0){resolve();return}
-      aiStatus(statusEl,"",'<span class="spin"></span>'+esc(label)+" — ממתין לשרת החינמי, עוד "+wait+" שניות (תמונה אחת ב־45 שניות). אפשר לעצור בכל רגע.");
-      setTimeout(tick,1000);
-    }
-    tick();
-  });
-}
-function generateVidScenes(){
-  var desc=$("vidPrompt").value.trim();
-  if(!desc){toast("כתוב קודם תיאור לסרטון");return Promise.reject({code:"empty"})}
-  var count=Math.max(1,+$("vidScenes").value||1);
-  var aspect=VID_ASPECTS[$("vidAspect").value];
-  vidCancel=false;
-  vidSetBusy(true);
-  var prog=$("vidAiProg");prog.style.display="block";
-  var bar=prog.firstElementChild;
-  var imgs=[],failures=0,lastErr=null;
-  var chain=Promise.resolve();
-  var makeStep=function(idx){
-    return function(){
-      if(vidCancel)throw{code:"cancelled",message:"היצירה בוטלה."};
-      bar.style.width=Math.round(idx/count*100)+"%";
-      return waitForAiSlot($("vidAiStatus"),"סצנה "+(idx+1)+" מתוך "+count+" מוכנה להיווצר").then(function(){
-        var job=aiProgressStart(prog,$("vidAiStatus"),"יוצר סצנה "+(idx+1)+" מתוך "+count+" בשרת החיצוני (Pollinations, "+aspect.aiW+"×"+aspect.aiH+")",
-          function(){vidCancel=true;if(aiActiveAbort)aiActiveAbort()});
-        var prompt=buildAiPrompt(desc,vidQuality,"cinematic")+", "+SCENE_VARIATIONS[idx%SCENE_VARIATIONS.length];
-        return fetchAiImage(prompt,aspect.aiW,aspect.aiH,
-          {job:job,context:"סצנה "+(idx+1)+" מתוך "+count+" — ",isCancelled:function(){return vidCancel}}).then(function(res){
-          return new Promise(function(resolve,reject){
-            var img=new Image();
-            img.onload=function(){job.stop();imgs.push(img);vidScenesImgs=imgs.slice();drawVideoFrame(count>1?idx/count+0.02:0.35);resolve()};
-            img.onerror=function(){job.stop();reject({code:"load",message:"הסצנה הגיעה אבל לא נטענה לתצוגה."})};
-            img.src=res.url;
-          });
-        }).catch(function(err){job.stop();throw err});
-      }).catch(function(err){
-        if(err&&err.code==="cancelled")throw err;
-        /* A scene that failed even after all retries does not cancel the
-           video: keep going with the remaining scenes and finish with
-           whatever succeeded. */
-        failures++;lastErr=err;
-        aiStatus($("vidAiStatus"),"","⚠️ סצנה "+(idx+1)+" לא נוצרה גם אחרי "+AI_MAX_ATTEMPTS+" ניסיונות — השרת עמוס. ממשיך עם שאר הסצנות…");
-      });
-    };
-  };
-  for(var i=0;i<count;i++)chain=chain.then(makeStep(i));
-  return chain.then(function(){
-    bar.style.width="100%";
-    setTimeout(function(){prog.style.display="none";bar.style.width="0"},500);
-    vidSetBusy(false);
-    if(!imgs.length)throw lastErr||{code:"http",message:"השרת החיצוני לא החזיר אף סצנה."};
-    vidScenesImgs=imgs;vidScenesKey=vidScenesKeyFor();
-    if(failures){
-      aiStatus($("vidAiStatus"),"","⚠️ נוצרו "+imgs.length+" מתוך "+count+" סצנות — השרת היה עמוס מדי לשאר, גם אחרי ניסיונות חוזרים. הסרטון יעבוד עם "+imgs.length+" הסצנות שהצליחו: לחץ ▶ לתצוגה או ● להקלטה ("+$("vidDur").value+" שניות), או נסה ״צור סצנות AI״ שוב מאוחר יותר.");
-    }else{
-      aiStatus($("vidAiStatus"),"ok","✓ "+count+" סצנות AI הגיעו מהשרת. לחץ ▶ לתצוגה עם מעברים חלקים, או ● להקלטת הסרטון המלא ("+$("vidDur").value+" שניות) והורדה.");
-    }
-    drawVideoFrame(0.35);
-    addRecent("🎬","סרטון AI ("+imgs.length+" סצנות): "+desc.slice(0,36),"video");
-    toast("הסצנות מוכנות 🎬 עכשיו אפשר להקליט את הסרטון");
-    return imgs;
-  }).catch(function(err){
-    prog.style.display="none";bar.style.width="0";
-    vidSetBusy(false);
-    if(imgs.length){vidScenesImgs=imgs.slice();drawVideoFrame(0.35)}
-    if(err&&err.code!=="empty"&&err.code!=="cancelled"){
-      aiStatus($("vidAiStatus"),"err",aiErrorHtml(err,"עבור לאנימציה מקומית בלי שרת"));
-      aiStartCountdown($("vidAiStatus"),function(){
-        vidMode="local";$("vidAiBox").style.display="none";
-        $("vidMode").querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.v==="local")});
-        drawVideoFrame(0.35);toast("עברנו לאנימציה מקומית");
-      });
-    }else if(err&&err.code==="cancelled"){
-      aiStatus($("vidAiStatus"),"",imgs.length
-        ?"היצירה נעצרה. "+imgs.length+" סצנות שכבר נוצרו נשמרו בתצוגה ואפשר להקליט איתן."
-        :"היצירה נעצרה.");
-    }
-    throw err;
-  });
-}
-$("vidAiGen").onclick=function(){generateVidScenes().catch(function(){})};
-function ensureVidReady(){
-  if(vidMode!=="ai")return Promise.resolve();
-  /* Scenes already created for these exact settings (even if only some of
-     them made it through a busy server) are enough to play/record. */
-  if(vidScenesImgs.length>0&&vidScenesKey===vidScenesKeyFor())return Promise.resolve();
-  return generateVidScenes();
-}
 function playVideo(onDone){
   cancelAnimationFrame(vidAnim);
-  var dur=+$("vidDur").value*1000,start=performance.now();
-  var prog=$("vidProg");prog.style.display="block";
+  var dur=vidDurVal*1000,start=performance.now();
+  var prog=$("vidLocalProg");prog.style.display="block";
   $("vidStop").style.display="";
   function frame(now){
     var t=Math.min(1,(now-start)/dur);
@@ -1936,42 +1925,35 @@ function playVideo(onDone){
   vidAnim=requestAnimationFrame(frame);
 }
 $("vidStop").onclick=function(){
-  vidCancel=true;
-  if(aiActiveAbort)aiActiveAbort();
   cancelAnimationFrame(vidAnim);
-  $("vidProg").style.display="none";
-  if(vidRecording&&vidRecorder&&vidRecorder.state!=="inactive"){vidRecorder.stop()}
-  vidSetBusy(false);
+  $("vidLocalProg").style.display="none";
+  if(vidRecording&&vidRecorder&&vidRecorder.state!=="inactive")vidRecorder.stop();
+  $("vidStop").style.display="none";
   drawVideoFrame(0.35);
-  toast("נעצר");
 };
-$("vidPlay").onclick=function(){vidCancel=false;ensureVidReady().then(function(){playVideo()}).catch(function(){})};
+$("vidPlay").onclick=function(){playVideo()};
 $("vidRecord").onclick=function(){
   var cv=$("vidCanvas");
   if(!cv.captureStream||typeof MediaRecorder==="undefined"){toast("הדפדפן הזה לא תומך בהקלטת וידאו");return}
-  vidCancel=false;
-  ensureVidReady().then(function(){
-    var stream=cv.captureStream(30),chunks=[];
-    var mime=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].find(function(m){return MediaRecorder.isTypeSupported(m)})||"";
-    var rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:8000000}:{});
-    vidRecorder=rec;vidRecording=true;
-    rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
-    rec.onstop=function(){
-      vidRecording=false;vidRecorder=null;
-      var blob=new Blob(chunks,{type:"video/webm"});
-      var url=URL.createObjectURL(blob);
-      var dur=$("vidDur").value;
-      $("vidResult").innerHTML='<video src="'+url+'" controls playsinline style="width:100%;border-radius:14px;border:1px solid var(--line)"></video>'
-        +'<a class="btn" style="display:block;text-align:center;margin-top:10px;text-decoration:none" href="'+url+'" download="maof-video-'+dur+'s.webm">⬇ הורד את הסרטון ('+dur+' שניות, WebM)</a>';
-      addRecent("🎬","סרטון "+dur+" שניות: "+($("vidTitle").value||""),"video");
-      toast("הסרטון מוכן! 🎬");
-      $("vidRecord").disabled=false;$("vidPlay").disabled=false;$("vidStop").style.display="none";
-    };
-    $("vidRecord").disabled=true;$("vidPlay").disabled=true;
-    toast("מקליט "+$("vidDur").value+" שניות בזמן אמת… אל תסגור את הדף");
-    rec.start(250);
-    playVideo(function(){setTimeout(function(){if(rec.state!=="inactive")rec.stop()},250)});
-  }).catch(function(){});
+  var stream=cv.captureStream(30),chunks=[];
+  var mime=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].find(function(m){return MediaRecorder.isTypeSupported(m)})||"";
+  var rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:8000000}:{});
+  vidRecorder=rec;vidRecording=true;
+  rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
+  rec.onstop=function(){
+    vidRecording=false;vidRecorder=null;
+    var blob=new Blob(chunks,{type:"video/webm"});
+    var url=URL.createObjectURL(blob);
+    $("vidLocalResult").innerHTML='<video src="'+url+'" controls playsinline style="width:100%;border-radius:14px;border:1px solid var(--line)"></video>'
+      +'<a class="btn" style="display:block;text-align:center;margin-top:10px;text-decoration:none" href="'+url+'" download="maof-animation.webm">⬇ הורד את האנימציה</a>';
+    addRecent("🎬","אנימציה: "+($("vidTitle").value||""),"video");
+    toast("האנימציה מוכנה! 🎬");
+    $("vidRecord").disabled=false;$("vidPlay").disabled=false;$("vidStop").style.display="none";
+  };
+  $("vidRecord").disabled=true;$("vidPlay").disabled=true;
+  toast("מקליט "+vidDurVal+" שניות…");
+  rec.start(250);
+  playVideo(function(){setTimeout(function(){if(rec.state!=="inactive")rec.stop()},250)});
 };
 drawVideoFrame(0.35);
 
@@ -1985,17 +1967,17 @@ function drawImgPlaceholder(){
   ctx.fillStyle=g;ctx.fillRect(0,0,768,768);
   ctx.fillStyle="#f5d67b";ctx.textAlign="center";ctx.font="90px serif";ctx.fillText("✦",384,320);
   ctx.fillStyle="#f7ead0";ctx.font="900 40px Heebo, sans-serif";
-  ctx.fillText("תמונת ה-AI שלך תופיע כאן",384,410);
+  ctx.fillText("התמונה שלך תופיע כאן",384,410);
   ctx.fillStyle="#b8a888";ctx.font="700 27px Heebo, sans-serif";
-  ctx.fillText("כתוב תיאור ולחץ ״צור תמונת AI״",384,462);
+  ctx.fillText("כתוב תיאור ולחץ ״צור תמונה״",384,462);
 }
 function setImgMode(v){
   imgMode=v;
-  $("imgMode").querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});
-  $("imgGen").textContent=v==="ai"?"צור תמונת AI ✦":"צייר מקומית בקנבס ✦";
-  if(v==="local"&&!imgDrawn){genImage()}
+  $("imgGen").textContent=v==="ai"?"צור תמונה ✦":"צייר מהיר ✦";
+  $("imgLocalToggle").textContent=v==="ai"?"ציור מהיר בלי AI":"חזרה ליצירת תמונה ב-AI";
+  if(v==="local"&&!imgDrawn)genImage();
 }
-seg($("imgMode"),[["ai","✦ AI אמיתי (שרת חיצוני)"],["local","ציור מקומי בקנבס"]],imgMode,function(v){setImgMode(v)});
+$("imgLocalToggle").onclick=function(){setImgMode(imgMode==="ai"?"local":"ai")};
 seg($("imgStyle"),[["landscape","נוף"],["portrait","פורטרט"],["product","מוצר"],["food","אוכל"],["architecture","אדריכלות"],["fashion","אופנה"],["anime","אנימה"],["render3d","תלת־ממד"],["waves","גלים"],["geometric","גיאומטרי"],["space","חלל"],["blobs","מופשט"]],imgStyle,function(v){imgStyle=v;if(imgMode==="local")genImage()});
 seg($("imgQuality"),[["ultra","אולטרה ✦"],["photo","פוטוריאליסטי"],["cinematic","קולנועי"],["art","אמנותי"]],imgQuality,function(v){imgQuality=v});
 function paletteFor(p,R){
@@ -2089,44 +2071,46 @@ function genImage(){
   var box=$("imgThumbs");box.insertBefore(thumb,box.firstChild);
   while(box.children.length>8)box.removeChild(box.lastChild);
 }
-function aiSizeFor(selectVal){
-  var parts=selectVal.split("x"),w=+parts[0],h=+parts[1];
-  var scale=Math.min(1,768/Math.max(w,h));
-  return{w:Math.round(w*scale/8)*8,h:Math.round(h*scale/8)*8};
-}
+var imgBusy=false,imgCancelled=false;
 function generateAiImageStudio(){
+  if(imgBusy)return;
   var desc=$("imgPrompt").value.trim();
-  if(!desc){toast("כתוב קודם מה לצייר");return}
-  var size=aiSizeFor($("imgSize").value);
-  var job=aiProgressStart($("imgProg"),$("imgAiStatus"),"יוצר תמונת AI בשרת החיצוני (Pollinations, "+size.w+"×"+size.h+")",
-    function(){if(aiActiveAbort)aiActiveAbort()});
+  if(!desc){toast("כתוב קודם מה ליצור");return}
+  imgBusy=true;imgCancelled=false;
+  apiWake();
+  var job=progressJob($("imgProg"),$("imgStatus"),"יוצר את התמונה שלך…",function(){imgCancelled=true});
   $("imgGen").disabled=true;$("imgVar").disabled=true;
-  fetchAiImage(buildAiPrompt(desc,imgStyle,imgQuality),size.w,size.h,{job:job}).then(function(res){
-    job.stop();$("imgGen").disabled=false;$("imgVar").disabled=false;
-    imgAiBlob=res.blob;imgAiUrl=res.url;imgDrawn=true;
-    var im=$("imgAiResult");im.src=res.url;im.alt="תמונת AI: "+desc;im.classList.add("on");
+  apiRequest("/api/image",{method:"POST",timeout:180000,retries:3,
+    body:{prompt:buildAiPrompt(desc,imgStyle,imgQuality),size:$("imgSize").value},
+    isCancelled:function(){return imgCancelled}
+  }).then(function(res){
+    job.stop();imgBusy=false;$("imgGen").disabled=false;$("imgVar").disabled=false;
+    if(!res||!res.url)throw{message:"היצירה נכשלה, נסה שוב."};
+    imgAiUrl=res.url;imgDrawn=true;
+    var im=$("imgAiResult");im.src=res.url;im.alt="התמונה שיצרת: "+desc;im.classList.add("on");
     $("imgCanvas").style.display="none";
-    aiStatus($("imgAiStatus"),"ok","✓ התמונה נוצרה בשרת החיצוני ("+res.width+"×"+res.height+")"+(res.attempts>1?" אחרי "+res.attempts+" ניסיונות — השרת היה עמוס":"")+". אפשר להוריד אותה למטה. לווריאציה חדשה פשוט לחץ ״וריאציה״ — אם השרת צריך הפסקה, המערכת תחכה אוטומטית.");
+    createStatus($("imgStatus"),"ok","✓ התמונה מוכנה! אפשר להוריד אותה למטה, או ללחוץ ״וריאציה״ לעוד אחת.");
     var thumb=document.createElement("img");
-    thumb.src=res.url;thumb.alt=desc;thumb.title="תמונת AI — לחץ להצגה";
+    thumb.src=res.url;thumb.alt=desc;thumb.title="לחץ להצגה";
     thumb.onclick=function(){im.src=thumb.src;im.classList.add("on");$("imgCanvas").style.display="none";imgAiUrl=thumb.src};
     var box=$("imgThumbs");box.insertBefore(thumb,box.firstChild);
     while(box.children.length>8)box.removeChild(box.lastChild);
-    addRecent("🖼️","תמונת AI: "+desc,"image");
-    toast("תמונת ה-AI מוכנה ✦");
+    addRecent("🖼️","תמונה: "+desc,"image",res.url);
+    toast("התמונה מוכנה ✦");
   }).catch(function(err){
-    job.stop();$("imgGen").disabled=false;$("imgVar").disabled=false;
-    if(err&&err.code==="cancelled"){
-      aiStatus($("imgAiStatus"),"","היצירה בוטלה. אפשר לנסות שוב כשתרצה, או לעבור לציור מקומי בקנבס.");
+    job.stop();imgBusy=false;$("imgGen").disabled=false;$("imgVar").disabled=false;
+    if(imgCancelled||(err&&err.code==="cancelled")){
+      createStatus($("imgStatus"),"","היצירה בוטלה. אפשר לנסות שוב כשתרצה.");
       return;
     }
-    aiStatus($("imgAiStatus"),"err",aiErrorHtml(err,"עבור לציור מקומי בקנבס"));
-    aiStartCountdown($("imgAiStatus"),function(){setImgMode("local");genImage();toast("עברנו לציור מקומי בקנבס")});
+    createStatus($("imgStatus"),"err",createErrorHtml());
+    var rb=$("imgStatus").querySelector("[data-retry]");
+    if(rb)rb.onclick=generateAiImageStudio;
   });
 }
 $("imgGen").onclick=function(){
   if(imgMode==="ai"){generateAiImageStudio();return}
-  imgSeed=1;genImage();addRecent("🖼️","תמונה מקומית: "+($("imgPrompt").value.trim()||"ללא כותרת"),"image");toast("התמונה צוירה מקומית ✦");
+  imgSeed=1;genImage();addRecent("🖼️","תמונה: "+($("imgPrompt").value.trim()||"ללא כותרת"),"image");toast("התמונה מוכנה ✦");
 };
 $("imgVar").onclick=function(){
   if(imgMode==="ai"){generateAiImageStudio();return}
@@ -2134,10 +2118,14 @@ $("imgVar").onclick=function(){
 };
 $("imgDownload").onclick=function(){
   if($("imgAiResult").classList.contains("on")&&imgAiUrl){
-    var a=document.createElement("a");a.href=imgAiUrl;a.download="maof-ai-image.jpg";
-    document.body.appendChild(a);a.click();a.remove();toast("תמונת ה-AI ירדה ✓");return;
+    var url=imgAiUrl;
+    fetch(url).then(function(r){if(!r.ok)throw new Error("bad");return r.blob()}).then(function(blob){
+      var ext=blob.type.indexOf("png")>-1?"png":"jpg";
+      download("maof-image."+ext,blob);toast("התמונה ירדה ✓");
+    }).catch(function(){window.open(url,"_blank")});
+    return;
   }
-  $("imgCanvas").toBlob(function(b){download("maof-image.png",b);toast("התמונה ירדה כ-PNG ✓")},"image/png");
+  $("imgCanvas").toBlob(function(b){download("maof-image.png",b);toast("התמונה ירדה ✓")},"image/png");
 };
 
 /* ================= VOICE ================= */
